@@ -260,13 +260,37 @@ const tray = () => {
 };
 
 /* ─── вкладки ─── */
-const TABS = [['presets','Наборы',()=>D.presets.length],['styles','Стили',()=>D.styles.length],['motion','Движение',()=>MOTION.length+EASE.length+DATA.length+TEXT.length],['ideas','Идеи',()=>D.ideas.length],['fonts','Шрифты',()=>D.fonts.length],['resources','Ресурсы',()=>D.resources.length],['3d','3D',()=>SCENES.length]];
+const TABS = [['presets','Наборы',()=>D.presets.length],['styles','Стили',()=>D.styles.length],['motion','Движение',()=>MOTION.length+EASE.length+DATA.length+TEXT.length],['ideas','Идеи',()=>D.ideas.length],['tricks','Приёмы',()=>D.resources.filter(r=>r.steal_ru||r.steal_this).length],['fonts','Шрифты',()=>D.fonts.length],['resources','Ресурсы',()=>D.resources.length],['3d','3D',()=>SCENES.length]];
 const tab = () => (location.hash.slice(1) || 'presets');
 const nav = () => $('#tabs').innerHTML = TABS.map(([k,n,c]) => `<a href="#${k}" ${tab()===k?'aria-current="page"':''}>${n}<span>${c()}</span></a>`).join('');
 const match = (...xs) => !query || xs.join(' ').toLowerCase().includes(query);
 const card = (id, top, title, desc, extra='') => `<div class="card${picked.includes(id)?' sel':''}" data-open="${id}" role="button" tabindex="0">${pickBtn(id)}${top}<div class="body"><span class="code">${id}</span><span class="t">${esc(title)}</span>${desc?`<span class="d">${esc(desc)}</span>`:''}${extra}</div></div>`;
 
+const THEMES = [
+ ['Переходы и смена сцен', /transition|morph|wipe|reveal|mask|clip-path|переход|маск|шторк|cut between|page turn|flip/i],
+ ['Типографика и текст', /typograph|type |font|letter|word|headline|kinetic|text|шрифт|заголов|слов|букв/i],
+ ['Данные и графики', /chart|data|graph|number|counter|odometer|stat|bar |map|диаграм|график|данн|цифр|счётчик/i],
+ ['3D, свет, материалы', /3d|blender|render|lighting|light|material|shader|hdri|texture|camera|three|рендер|свет|материал|камер/i],
+ ['Цвет и палитра', /colou?r|palette|gradient|duotone|tint|hue|цвет|палитр|градиент/i],
+ ['Композиция и сетка', /grid|layout|composition|bento|whitespace|column|crop|frame|сетк|компози|кадр/i],
+ ['Движение и тайминг', /ease|easing|spring|timing|stagger|loop|animat|motion|bounce|parallax|scroll|анимац|движен|пружин|тайминг/i],
+ ['Фото, иллюстрация, фактура', /photo|illustrat|collage|grain|noise|paper|hand|sketch|scan|фото|иллюстр|коллаж|зерн|бумаг|рук/i],
+ ['Звук и ритм', /sound|audio|music|beat|sfx|звук|музык|ритм/i],
+ ['Сторителлинг и структура', /story|narrative|structure|slide|deck|pitch|audience|message|сюжет|истори|структур|слайд|аудитор/i],
+];
+const theme = t => (THEMES.find(([,re]) => re.test(t)) || ['Разное'])[0];
 const views = {
+  tricks(){
+    const th = filt.theme;
+    const all = D.resources.filter(r => r.steal_ru || r.steal_this).map(r => ({r, t: r.steal_ru || r.steal_this}));
+    all.forEach(x => x.th = theme(x.t));
+    const names = [...THEMES.map(t => t[0]), 'Разное'];
+    const list = all.filter(x => (!th || x.th === th) && match(x.t, x.r.name, x.r.id));
+    const bar = `<div class="bar"><button class="chip" data-th="" aria-pressed="${!th}">Все</button>${names.map(n => `<button class="chip" data-th="${esc(n)}" aria-pressed="${th===n}">${esc(n)} <span style="opacity:.6">${all.filter(x=>x.th===n).length}</span></button>`).join('')}<span class="count">${list.length}</span></div>`;
+    return bar + `<p style="color:var(--ink2);margin:0 0 14px;max-width:72ch">Конкретные приёмы, подсмотренные на изученных сайтах. Код справа — источник: добавьте его в бриф, и Claude поймёт, о чём речь.</p>` +
+      `<div style="columns:2 360px;column-gap:28px">${list.slice(0, filt.more || 200).map(x => `<div style="break-inside:avoid;border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:flex-start"><div style="flex:1"><div>${esc(x.t)}</div><button data-open="${x.r.id}" style="all:unset;cursor:pointer;color:var(--ink2);font-size:13px;margin-top:4px;display:inline-block"><b class="code">${x.r.id}</b> ${esc(x.r.name)}</button></div><span class="inline">${pickBtn(x.r.id)}</span></div>`).join('')}</div>` +
+      (list.length > (filt.more||200) ? `<p style="text-align:center;margin-top:20px"><button class="btn" data-more>Показать ещё</button></p>` : '');
+  },
   presets(){
     const list = D.presets.filter(p => match(p.id,p.title,p.when,p.how,...p.codes.map(label)));
     return `<p style="color:var(--ink2);max-width:72ch;margin:0 0 18px">Готовые сочетания под типовые заказы: стиль, идеи, переходы, шрифты, 3D и референсы. Возьмите набор целиком или отдельные коды — потом поменяйте что угодно.</p>
@@ -408,10 +432,11 @@ document.addEventListener('click', e => {
   if (p) { e.stopPropagation(); togglePick(p.dataset.pick); if (p.closest('#detail')) p.textContent = picked.includes(p.dataset.pick)?'Убрать из брифа':'Добавить в бриф'; return; }
   if (e.target.closest('#closeD')) { $('#detail').hidden = true; return; }
   const ta = e.target.closest('[data-takeall]'); if (ta) { const p = D.presets.find(x => x.id === ta.dataset.takeall); [p.id, ...p.codes].forEach(c => { if (!picked.includes(c)) togglePick(c); }); render(); return; }
+  const tm = e.target.closest('[data-th]'); if (tm) { filt.theme = tm.dataset.th || null; filt.more = 0; render(); return; }
   const lv = e.target.closest('[data-level]'); if (lv) { filt.level = lv.dataset.level || null; render(); return; }
   const ct = e.target.closest('[data-cat]'); if (ct) { filt.cat = ct.dataset.cat || null; filt.more = 0; render(); return; }
   if (e.target.closest('[data-shot]')) { filt.shot = !filt.shot; filt.more = 0; render(); return; }
-  if (e.target.closest('[data-more]')) { filt.more = (filt.more||120) + 120; render(); return; }
+  if (e.target.closest('[data-more]')) { filt.more = (filt.more||(tab()==='tricks'?200:120)) + (tab()==='tricks'?200:120); render(); return; }
   const c = e.target.closest('[data-open]');
   if (c) { if (/^(M|E|D|W)\d/.test(c.dataset.open)) play(c); else open(c.dataset.open); }
 });
