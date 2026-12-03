@@ -8,6 +8,7 @@ Reference library for generations.
 - [`subframe-motion/`](subframe-motion) — 309 React animation examples from [subframe.com/motion](https://www.subframe.com/motion): source code, previews, motion/look descriptions and tags.
 - [`fliki-claude-motion-graphics/`](fliki-claude-motion-graphics) — 83 motion graphics videos made with Claude, from [fliki.ai](https://fliki.ai/features/claude-motion-graphics): the creators' exact prompts, short briefs, categories and links to the original posts.
 - [`ansphare/`](ansphare) — 267 видео с дизайном и анимациями из [ansphare.com](https://ansphare.com) (моушн, UI, веб, иллюстрация, 3D, брендинг, печать): автор, пост, прямая ссылка на mp4 + [способ повторить любое с Claude](ansphare/method.md) и разбор, что внутри платного «Prompt».
+- [`design-atlas/`](design-atlas) — база для презентаций и анимаций «не как ИИ»: плейбук, 32 стиля, система движения, 43 концепта, шрифты с кириллицей, каталог 700+ изученных ресурсов со скриншотами, стартовый движок слайдов и Blender-сцены для 3D-картинок.
 
 ## Plugins
 
