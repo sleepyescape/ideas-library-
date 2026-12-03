@@ -1,6 +1,6 @@
 # Blender: 3D-картинки без «ИИ-вида»
 
-`atlas3d.py` — 6 готовых сцен, рендер в облаке без видеокарты (Cycles CPU, AgX, денойз OIDN).
+`atlas3d.py` — 9 готовых сцен, рендер в облаке без видеокарты (Cycles CPU, AgX, денойз OIDN).
 `post.py` — «плёночная» доводка: зерно, виньетка, лёгкая аберрация.
 
 ## Установка (один раз за сессию)
@@ -22,6 +22,9 @@ $P atlas3d.py type  --out t2.png   --text "ИДЕЯ" --material chrome --font fo
 $P atlas3d.py bars  --out b.png    --data "12,18,9,27,35,22,15"
 $P atlas3d.py glass --out g.png --transparent       # PNG с прозрачным фоном для слайда
 $P atlas3d.py paper --out p.png
+$P atlas3d.py phone --out ph.png --image screenshot.png   # скриншот телефона 390×844
+$P atlas3d.py product --out pr.png --palette "#D9D4CC,#B98A5E,#2B2A28,#F2EDE4"
+$P atlas3d.py coins --out c.png --data "8,14,11,22,17"
 $P atlas3d.py iso   --out frames/ --frames 60 --res 1280x720 --samples 40   # облёт ±5°
 ffmpeg -framerate 30 -i frames/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 orbit.mp4
 $P post.py iso.png iso.jpg --grain 0.035 --vignette 0.25 --ca 1.0
@@ -40,6 +43,9 @@ $P post.py iso.png iso.jpg --grain 0.035 --vignette 0.25 --ca 1.0
 | `bars` | 3D-столбики из данных, лидер окрашен | «данные как предметы» |
 | `glass` | стеклянные формы с градиентом, прозрачный фон | наложение поверх слайда |
 | `paper` | слои вырезанной бумаги | «бумажный театр», заставки |
+| `phone` | телефон с вашим скриншотом (`--image`, портрет 9:19.5) | продукт, приложение, «живой экран» |
+| `product` | бутылка/ваза и чашка, полосы света на глазури | product shot, упаковка, премиум |
+| `coins` | стопки монет по `--data`, подписи | бюджет, выручка, экономия |
 
 ## Почему не выглядит как генерация
 

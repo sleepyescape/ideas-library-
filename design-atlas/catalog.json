@@ -1187,6 +1187,2051 @@
   "shot": "shots/color-khroma.jpg"
  },
  {
+  "name": "OKLCH picker",
+  "url": "https://oklch.com/#0.7,0.1,357,100",
+  "category": "color",
+  "status": "ok",
+  "what": "Evil Martians' OKLCH colour picker/converter: L/C/H/alpha sliders with live gamut graphs, 3D OKLCH model, sRGB/P3/Rec2020 toggles; converts any hex/rgb/hsl to oklch(), lab, lch, display-p3.",
+  "visual_style": "Light lavender-grey UI, Martian Mono everywhere, gradient slider tracks showing the gamut edge; tool-like, technical, no decoration.",
+  "signature": "Slider tracks are rendered gradients that show exactly where a colour falls out of sRGB/P3 gamut.",
+  "steal_this": "Build presentation palettes in OKLCH: keep L fixed and rotate H for equal-weight accent sets; push C into P3 for screen-only decks; copy the 'Figma P3' value for Figma files.",
+  "license_or_price": "Free, open source (MIT, github.com/evilmartians/oklch-picker).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Why OKLCH is better than RGB and HSL",
+    "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl",
+    "why": "Clear argument for perceptual colour in CSS"
+   },
+   {
+    "name": "Harmonizer (OKLCH + APCA palettes)",
+    "url": "https://harmonizer.evilmartians.com/",
+    "why": "Palette builder with consistent contrast"
+   }
+  ],
+  "shot": "shots/color-oklch-picker.jpg"
+ },
+ {
+  "name": "Radix colors",
+  "url": "https://www.radix-ui.com/colors",
+  "category": "color",
+  "status": "ok",
+  "what": "Radix Colors: open-source 12-step colour scales (gray, mauve, slate, sage, olive, sand + ~20 hues), each step mapped to a UI role (backgrounds 1-2, components 3-5, borders 6-8, solids 9-10, text 11-12), light and dark, plus custom palette generator.",
+  "visual_style": "Soft pastel gradient wash behind a large serif headline (Adobe Text Pro) over Untitled Sans; the scale grid itself is the hero.",
+  "signature": "Role-numbered steps: you pick 'step 3 for hover bg, step 11 for low-contrast text' instead of guessing.",
+  "steal_this": "Use the tinted greys (mauve/sage/sand) instead of neutral grey to make a deck feel warmer and less 'default'; assign slide roles to steps (bg=1, cards=3, rules=6, accent=9, text=12).",
+  "license_or_price": "Free, MIT (WorkOS).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Custom palette",
+    "url": "https://www.radix-ui.com/colors/custom",
+    "why": "Generate a 12-step scale from your brand hex"
+   }
+  ],
+  "shot": "shots/color-radix-colors.jpg"
+ },
+ {
+  "name": "Tailwind colors",
+  "url": "https://tailwindcss.com/docs/colors",
+  "category": "color",
+  "status": "ok",
+  "what": "Tailwind CSS v4 docs page for the default colour palette: 22 hues × 11 steps (50–950), now defined in OKLCH, with guidance on customising and theme variables.",
+  "visual_style": "Docs layout, Inter, swatch matrix.",
+  "signature": "Full default palette expressed in oklch() values.",
+  "steal_this": "A safe, balanced swatch matrix to sample from when a client has no brand colours; the 50/950 ends make good slide backgrounds/ink.",
+  "license_or_price": "Free, MIT.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": null
+ },
+ {
+  "name": "Leonardo contrast",
+  "url": "https://leonardocolor.io/",
+  "category": "color",
+  "status": "ok",
+  "what": "Adobe's Leonardo: generates colour themes from target contrast ratios; adaptive light/dark themes, colour scales for dataviz, and a toolbox of contrast/CVD checks; JS API.",
+  "visual_style": "Adobe Spectrum UI, light grey, utilitarian.",
+  "signature": "You specify contrast ratios (e.g. 3:1, 4.5:1, 7:1) and it outputs the swatches.",
+  "steal_this": "For decks shown on projectors, generate the theme by contrast targets so text and chart colours survive washed-out screens; use 'Create datavis colors' for chart series.",
+  "license_or_price": "Free, open source (Apache 2.0).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Colour scales for data visualization",
+    "url": "https://leonardocolor.io/scales.html",
+    "why": "Perceptually even sequential/diverging scales"
+   },
+   {
+    "name": "Adaptive theme",
+    "url": "https://leonardocolor.io/theme.html",
+    "why": "Light/dark from one config"
+   }
+  ],
+  "shot": "shots/color-leonardo-contrast.jpg"
+ },
+ {
+  "name": "Colorbox",
+  "url": "https://colorbox.io/?c0=%7Ep%24s%24%3D11%7Ep%24h%24st%24%3D220%7Ep%24h%24e%24%3D240%7Ep%24h%24c%24%3Deqo%7Ep%24sa%24st%24%3D0.08%7Ep%24sa%24e%24%3D1%7Ep%24sa%24r%24%3D1%7Ep%24sa%24c%24%3Deqo%7Ep%24b%24st%24%3D1%7Ep%24b%24e%24%3D0.2%7Ep%24b%24c%24%3Deqti%7Ep%24m%24%3Dok%7Ep%24_savedBrightnessCurve%24%3Deqti%7Ep%24li%24st%24%3D96%7Ep%24li%24e%24%3D20%7Ep%24li%24c%24%3Dl%7Ep%24ch%24st%24%3D0.015%7Ep%24ch%24e%24%3D0.264%7Ep%24ch%24r%24%3D1.3%7Ep%24ch%24c%24%3Dl%7Ep%24oh%24st%24%3D264%7Ep%24oh%24e%24%3D264%7Ep%24oh%24c%24%3Dl%7Eo%24n%24%3DBlue%7Eo%24ms%24%3D0%2C1%7Eo%24ro%24%3Dcw%7Eo%24gm%24%3Ddp3&ly=g&ns=df",
+  "category": "color",
+  "status": "ok",
+  "what": "Colorbox (originally by Lyft design): builds full colour scales from hue/saturation/brightness curves in OKLCH or HSV, checks WCAG contrast in light and dark, exports CSS/Tailwind/Figma/JSON; new 3D visualiser of the palette in colour space.",
+  "visual_style": "Geist font, white minimal app with dense right-hand control panel; colour ramp is the only colour on screen.",
+  "signature": "Easing curves (linear, ease-in-quad etc.) applied separately to hue, saturation and brightness of a ramp.",
+  "steal_this": "Shape ramps with curves rather than equal steps—hue shifting slightly toward warm in lights and cool in darks reads more 'painted' and less generated.",
+  "license_or_price": "Free, no account needed; optional free sign-in to save.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-colorbox.jpg"
+ },
+ {
+  "name": "Color Hunt",
+  "url": "https://colorhunt.co/",
+  "category": "color",
+  "status": "ok",
+  "what": "Color Hunt by Gal Shir: daily hand-picked 4-colour palettes with likes, tags (pastel, vintage, retro, neon, earth, coffee…), collections and a Chrome extension.",
+  "visual_style": "White grid of stacked 4-band palette cards; minimal Inter labels.",
+  "signature": "Strictly 4 colours per palette, curated and tagged by mood/season.",
+  "steal_this": "Quick mood-board for a deck: pick a tag (e.g. 'vintage', 'earth') and use the 4 bands as bg / surface / accent / ink.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Popular palettes",
+    "url": "https://colorhunt.co/popular",
+    "why": "Most-liked combinations"
+   },
+   {
+    "name": "Vintage tag",
+    "url": "https://colorhunt.co/palettes/vintage",
+    "why": "Non-'AI' muted palettes"
+   }
+  ],
+  "shot": "shots/color-color-hunt.jpg"
+ },
+ {
+  "name": "Pantone color of the year",
+  "url": "https://www.pantone.com/color-of-the-year",
+  "category": "color",
+  "status": "partial",
+  "what": "Pantone Color of the Year hub: current campaign (2027 reveal events in Miami, Shanghai, Seoul, Mumbai in December 2026), history of past colours since Cerulean (2000), and explanations of how the colour is selected.",
+  "visual_style": "Black/white Helvetica Now site, large lifestyle photography and video; screenshot covered by cookie + region modal.",
+  "signature": "Yearly single-colour cultural statement with full campaign art direction.",
+  "steal_this": "Trend-anchored accent: use the current/previous Color of the Year as a single accent on a neutral deck to look 'of the moment'; past colours list is a neat timeline reference.",
+  "license_or_price": "Free to view; Pantone guides and Connect are paid.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-pantone-color-of-the-year.jpg"
+ },
+ {
+  "name": "Paletton",
+  "url": "https://paletton.com/#uid=1000u0kllllaFw0g0qFqFg0w0aF",
+  "category": "color",
+  "status": "ok",
+  "what": "Paletton (ex Color Scheme Designer, since 2002): colour-wheel tool for mono/adjacent/triad/tetrad schemes with fine-tune, vision-deficiency simulation, preview and export.",
+  "visual_style": "Dark charcoal early-2000s app UI, Times New Roman fallback, heavy ads above the fold.",
+  "signature": "Classic interactive colour wheel with complementary/triad toggles.",
+  "steal_this": "Teaching aid for harmony types; the vision-simulation preview is useful to check a deck for colour-blind viewers.",
+  "license_or_price": "Free, ad-supported.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-paletton.jpg"
+ },
+ {
+  "name": "Accessible palette",
+  "url": "https://accessiblepalette.com/",
+  "category": "color",
+  "status": "ok",
+  "what": "Accessible Palette (Eugene Fedorenko/Wildbit): build colour systems in CIELAB/LCh with consistent lightness per step, showing WCAG 2 and WCAG 3 (APCA-like) contrast for every swatch; shift hue range across steps.",
+  "visual_style": "Dense table of swatch columns with numbers; Inter; dark header strip.",
+  "signature": "Same lightness across every hue at a given step, so a '500' red and a '500' green feel equally heavy.",
+  "steal_this": "For charts and category colours in slides, match lightness across hues so no series dominates by accident.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Stop using HSL for color systems",
+    "url": "https://www.wildbit.com/blog/accessible-palette-stop-using-hsl-for-color-systems",
+    "why": "Explains the method"
+   }
+  ],
+  "shot": "shots/color-accessible-palette.jpg"
+ },
+ {
+  "name": "WebAIM contrast",
+  "url": "https://webaim.org/resources/contrastchecker/",
+  "category": "color",
+  "status": "ok",
+  "what": "WebAIM contrast checker: foreground/background hex with alpha and lightness slider; reports ratio and WCAG AA/AAA pass/fail for normal text, large text and UI graphics.",
+  "visual_style": "Plain institutional site.",
+  "signature": "Permalink with colours in the URL for sharing a check.",
+  "steal_this": "Final sanity check of slide text on coloured backgrounds; 4.5:1 for body, 3:1 for large headings.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": null
+ },
+ {
+  "name": "Gradient generator CSS",
+  "url": "https://cssgradient.io/",
+  "category": "color",
+  "status": "ok",
+  "what": "CSS Gradient by Designstripe: linear/radial gradient builder with stops and CSS output, plus colour-shades pages, gradient backgrounds, swatches and blog articles on gradients.",
+  "visual_style": "Light UI, bold black geometric headline, editor with teal→green→yellow default gradient.",
+  "signature": "Copy-ready CSS with fallback colour.",
+  "steal_this": "Quick CSS gradients for web-based decks; but avoid default 3-stop rainbow — pick two near hues for a premium feel.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Gradient examples (Stripe, Instagram)",
+    "url": "https://cssgradient.io/blog/css-gradient-examples/",
+    "why": "Real-world gradient brand uses"
+   }
+  ],
+  "shot": "shots/color-gradient-generator-css.jpg"
+ },
+ {
+  "name": "Mesh gradients LS",
+  "url": "https://colorflow.ls.graphics/",
+  "category": "color",
+  "status": "ok",
+  "what": "The old LS Graphics mesh-gradient pack page now redirects to ColorFlow: free WebGL mesh-gradient editor with movable control points, choice of blend space (RGB, OKLab, LCH…), film grain, progressive blur, chromatic aberration, glass distortion, animation, interactive embed and video export; Framer and Figma plugins.",
+  "visual_style": "Hero is a big glowing violet-blue mesh gradient behind white Inter 60px headline; left rail of premade mesh thumbnails.",
+  "signature": "Mesh gradients blended in OKLab/LCH (no muddy midpoints) plus grain + aberration stack.",
+  "steal_this": "Animated mesh backgrounds exported as video for title slides; always add grain and blend in OKLab to avoid the flat 'AI gradient' look.",
+  "license_or_price": "Free (stated 'Completely free. Forever.').",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "ColorFlow Figma plugin",
+    "url": "https://www.figma.com/community/plugin/1613867457443153377/colorflow-mesh-gradient-editor-with-animation-effec",
+    "why": "Mesh gradients inside Figma"
+   },
+   {
+    "name": "ColorFlow Framer plugin",
+    "url": "https://www.framer.com/marketplace/plugins/colorflow-mesh-gradient/",
+    "why": "Live embed in Framer sites"
+   }
+  ],
+  "shot": "shots/color-mesh-gradients-ls.jpg"
+ },
+ {
+  "name": "Grainy gradients",
+  "url": "https://grainy-gradients.vercel.app/",
+  "category": "color",
+  "status": "failed: Vercel deployment paused ('This deployment is temporarily paused')",
+  "what": "Grainy Gradients demo by Jimmy Chion (CSS-Tricks article companion) — the playground site was unavailable.",
+  "visual_style": "",
+  "signature": "",
+  "steal_this": "Technique still documented in the CSS-Tricks article 'Grainy Gradients': SVG feTurbulence noise layered over a CSS gradient with contrast/brightness filters.",
+  "license_or_price": "",
+  "cyrillic": null,
+  "featured": [],
+  "shot": null
+ },
+ {
+  "name": "fffuel",
+  "url": "https://www.fffuel.co/",
+  "category": "color",
+  "status": "ok",
+  "what": "fffuel: ~40 free browser generators with triple-letter names — cccolor, pppalette, hhhue, ssshape blobs, gggrain grainy gradients, nnnoise, ffflux fluid gradients, uuunion mesh-like gradients, sssurf waves, llline, oooscillate, cccoil spirals, rrrepeat patterns, mmmotif isometric patterns, hhholographic, wwwatercolor, tttexture and more; export SVG/PNG.",
+  "visual_style": "Lavender background, bright candy-coloured tile grid, Space Grotesk headings, playful.",
+  "signature": "Each tool a one-screen SVG generator with randomize and sliders.",
+  "steal_this": "gggrain + nnnoise for textured backgrounds; ffflux/uuunion for soft gradient fields; oooscillate/llline for line-art section dividers in decks.",
+  "license_or_price": "Free; outputs free to use incl. commercial (per site).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "gggrain",
+    "url": "https://www.fffuel.co/gggrain/",
+    "why": "Grainy gradient generator (replacement for the paused grainy-gradients demo)"
+   },
+   {
+    "name": "nnnoise",
+    "url": "https://www.fffuel.co/nnnoise/",
+    "why": "Noise texture overlay"
+   },
+   {
+    "name": "ffflux",
+    "url": "https://www.fffuel.co/ffflux/",
+    "why": "Fluid SVG gradients"
+   },
+   {
+    "name": "oooscillate",
+    "url": "https://www.fffuel.co/oooscillate/",
+    "why": "Curvy line patterns"
+   }
+  ],
+  "shot": "shots/color-fffuel.jpg"
+ },
+ {
+  "name": "Haikei",
+  "url": "https://haikei.app/",
+  "category": "color",
+  "status": "ok",
+  "what": "Haikei (z creative labs): web app with generators for layered/stacked waves, blobs, peaks, steps, grids, gradients, symbol scatter etc.; randomize and export SVG/PNG; absorbed Get Waves and Blobmaker.",
+  "visual_style": "Near-black landing with violet accent button, big bold system-font headline, demo video of generator.",
+  "signature": "Dice button generates a new data-driven shape every time.",
+  "steal_this": "Layered waves/blob scenes as section backgrounds; keep 2–3 tones from the deck palette so it doesn't look stock.",
+  "license_or_price": "Free tier; paid plan for extra generators/features.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Generators list",
+    "url": "https://haikei.app/generators/",
+    "why": "All generator types"
+   }
+  ],
+  "shot": "shots/color-haikei.jpg"
+ },
+ {
+  "name": "SVG backgrounds",
+  "url": "https://www.svgbackgrounds.com/",
+  "category": "color",
+  "status": "ok",
+  "what": "SVG Backgrounds by Matt Visiwig: copy-paste customisable SVG backgrounds, patterns, animated backgrounds, dividers, icons and illustrations; free set plus pro collections.",
+  "visual_style": "Deep plum (#330033/#440044) brand colours, Webflow + GSAP, collection cards with thumbnails.",
+  "signature": "Tiny-file-size SVG patterns you recolour inline before copying.",
+  "steal_this": "'Fades and Halftones' and 'Geometric Line Art' collections for subtle slide textures.",
+  "license_or_price": "Free selection; Pro subscription for full library.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-svg-backgrounds.jpg"
+ },
+ {
+  "name": "BGJar",
+  "url": "https://bgjar.com/",
+  "category": "color",
+  "status": "ok",
+  "what": "BGJar: free SVG background generator with ~40 presets (simple shiny, meteor, waves, circuit board, contour lines, sound wave, glowing stars, mass circles…).",
+  "visual_style": "Dated Bootstrap page, ad-heavy, navy header.",
+  "signature": "Preset-driven backgrounds incl. animated ones.",
+  "steal_this": "Contour Line and Circuit Board presets for tech-themed deck backgrounds; usable but looks generic if left at defaults.",
+  "license_or_price": "Free (with credits/licence page).",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-bgjar.jpg"
+ },
+ {
+  "name": "Get waves",
+  "url": "https://getwaves.io/",
+  "category": "color",
+  "status": "ok",
+  "what": "Get Waves: SVG wave section-divider generator (curve type, complexity, randomize, download); now part of Haikei; Figma plugin available.",
+  "visual_style": "Light grey, GT Walsheim bold headline, single blue wave at bottom.",
+  "signature": "One-click random wave SVG.",
+  "steal_this": "Wave dividers between deck sections — sparingly.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Get Waves Figma plugin",
+    "url": "https://www.figma.com/c/plugin/745619465174154496/Get-Waves",
+    "why": "Generate in Figma"
+   }
+  ],
+  "shot": "shots/color-get-waves.jpg"
+ },
+ {
+  "name": "Blobmaker",
+  "url": "https://www.blobmaker.app/",
+  "category": "color",
+  "status": "ok",
+  "what": "Blobmaker: generates random organic SVG blobs by complexity and contrast; copy code or download; now part of Haikei.",
+  "visual_style": "White page with a single hot-pink blob and small control bar.",
+  "signature": "Two sliders (points, contrast) + dice.",
+  "steal_this": "Soft blob masks for photo crops on slides.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-blobmaker.jpg"
+ },
+ {
+  "name": "MagicPattern tools",
+  "url": "https://www.magicpattern.design/tools",
+  "category": "color",
+  "status": "ok",
+  "what": "MagicPattern: 30+ browser tools — Shader Gradient Editor (liquid/silk/streaked/grainy shader backgrounds exported as PNG/JPG/MP4/WebM), 3D perspective neon grid, halftone generator, Dieter-dots, CSS patterns, blobs, gradients, image effects, Figma plugins.",
+  "visual_style": "Light grey catalogue, Inter 800 headline, tool cards with screenshot thumbs, electric-blue CTA.",
+  "signature": "Shader gradient editor that exports video loops with dithering and wave distortion.",
+  "steal_this": "Export a 10-s shader-gradient MP4 in brand colours as a looping title-slide background; halftone generator for editorial photo treatments.",
+  "license_or_price": "Many tools free; Pro subscription for some exports/features.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Shader Gradient Editor",
+    "url": "https://www.magicpattern.design/tools/shader-background-generator",
+    "why": "Animated gradient backgrounds to MP4/WebM"
+   }
+  ],
+  "shot": "shots/color-magicpattern-tools.jpg"
+ },
+ {
+  "name": "Hero patterns",
+  "url": "https://heropatterns.com/",
+  "category": "color",
+  "status": "ok",
+  "what": "Hero Patterns by Steve Schoger: ~90 repeatable SVG background patterns (Jigsaw, Topography, Graph Paper, Texture, Bamboo, Circuit…) with foreground/background colour and opacity controls, copy as CSS.",
+  "visual_style": "Clean white Roboto Light page, lavender sample panel.",
+  "signature": "Low-opacity monochrome tile patterns, copy-ready CSS data URIs.",
+  "steal_this": "Topography or Graph Paper at 5–8% opacity as subtle slide texture.",
+  "license_or_price": "Free (CC BY 4.0).",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-hero-patterns.jpg"
+ },
+ {
+  "name": "Pattern monster",
+  "url": "https://pattern.monster/",
+  "category": "color",
+  "status": "ok",
+  "what": "Pattern Monster: 476 customisable repeatable SVG patterns (waves, triangles, Memphis, hexagons, brick…) with 2–5 colours, scale, stroke, rotation; exports CSS/SVG/PNG; API and MCP in Pro.",
+  "visual_style": "Dark zinc UI, Nunito, collection tiles.",
+  "signature": "MIT-licensed pattern set with an MCP server for AI tools.",
+  "steal_this": "Memphis-style patterns for playful decks; lock colours to 2 palette tones.",
+  "license_or_price": "Free core (MIT); Pro paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Collections",
+    "url": "https://pattern.monster/collections",
+    "why": "Grouped pattern families"
+   }
+  ],
+  "shot": "shots/color-pattern-monster.jpg"
+ },
+ {
+  "name": "Transparent textures",
+  "url": "https://www.transparenttextures.com/",
+  "category": "color",
+  "status": "ok",
+  "what": "Transparent Textures: hundreds of transparent PNG tile textures (paper, fabric, asphalt, grunge, arabesque…) from Subtle Patterns contributors; pick a background colour, preview, grab CSS.",
+  "visual_style": "Crimson background demo with tile cards; Proxima Nova thin headings; old-school 2013 web.",
+  "signature": "Textures are transparent so they tint to any colour underneath.",
+  "steal_this": "Paper or fabric overlay on solid colour slides to kill the 'flat digital' look.",
+  "license_or_price": "Free (contributors credited).",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-transparent-textures.jpg"
+ },
+ {
+  "name": "Lost and taken textures",
+  "url": "https://lostandtaken.com/",
+  "category": "color",
+  "status": "partial",
+  "what": "Lost and Taken: library of free texture photos (grunge, paper, watercolor, film, paint, etc.); page shows a large consent/ad modal and is ad-heavy.",
+  "visual_style": "Grey Roboto blog layout, category tiles (Grunge, Paint, Watercolor, Film).",
+  "signature": "High-res scanned real-world textures.",
+  "steal_this": "Real scanned paper/film textures as overlays (multiply/screen) for analog feel.",
+  "license_or_price": "Free (site licence).",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-lost-and-taken-textures.jpg"
+ },
+ {
+  "name": "Rawpixel public domain",
+  "url": "https://www.rawpixel.com/category/53/public-domain?filter=all&sort=trending",
+  "category": "color",
+  "status": "ok",
+  "what": "rawpixel Public Domain: CC0 vintage scans enhanced from antique books and plates — botanicals (Redouté), birds, Japanese prints, ornaments, Rijksmuseum plates, Carol M. Highsmith photos, Egyptian art.",
+  "visual_style": "White grid of high-res thumbnails, Helvetica Neue.",
+  "signature": "Cleaned, high-res CC0 chromolithographs grouped into collections.",
+  "steal_this": "Botanical or natural-history plates as editorial imagery instead of AI art; cut out and collage.",
+  "license_or_price": "Public domain items are CC0 (free account may be needed to download high-res); rest of site paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "La Botanique by Pierre-Joseph Redouté",
+    "url": "https://www.rawpixel.com/category/53/public-domain",
+    "why": "Classic botanical plates"
+   }
+  ],
+  "shot": "shots/color-rawpixel-public-domain.jpg"
+ },
+ {
+  "name": "Halftone generator? Dither it",
+  "url": "https://ditherit.com/",
+  "category": "color",
+  "status": "ok",
+  "what": "Dither it!: browser-local image dithering — Floyd-Steinberg, Atkinson, Bayer ordered, custom palettes, pixel scale, animated GIF and batch support.",
+  "visual_style": "Clean Public Sans UI, demo images with CMY dots and dithered frog.",
+  "signature": "Local processing, palette import/export, Atkinson (classic Mac) look.",
+  "steal_this": "1-bit or 4-colour dithered photos for a retro-tech or zine-style deck.",
+  "license_or_price": "Free; donations.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-halftone-generator-dither-it.jpg"
+ },
+ {
+  "name": "Photomosh",
+  "url": "https://moshpro.app/",
+  "category": "color",
+  "status": "ok",
+  "what": "Photomosh is now Mosh / Mosh-Pro: real-time glitch and video effects mixer for image, video, GIF — 70+ effects, modulators, audio-reactive, keyframes, MIDI, 4K export (Pro), webcam recording.",
+  "visual_style": "Near-black page with acid-yellow accent, full-bleed effect videos.",
+  "signature": "Stackable real-time glitch effects with audio-reactive modulation.",
+  "steal_this": "Glitch/datamosh transitions or textured stills for music/tech presentations; free web version limited to 1024px/10s with watermark.",
+  "license_or_price": "Free web app (watermark, limits); Mosh-Pro monthly/yearly/lifetime.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-photomosh.jpg"
+ },
+ {
+  "name": "Duotone (Spotify)",
+  "url": "https://duotone.shapefactory.co/?f=10c5f8&t=6736dd&q=_",
+  "category": "color",
+  "status": "ok",
+  "what": "Duotone by ShapeFactory: apply two-colour (Spotify-style) duotone to stock or uploaded images; preset colour pairs; download.",
+  "visual_style": "Dark UI, masonry of cyan/violet duotone images.",
+  "signature": "Instant highlight/shadow two-colour mapping.",
+  "steal_this": "Unify mismatched photos in a deck with one brand duotone.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-duotone-spotify.jpg"
+ },
+ {
+  "name": "Shapefactory tools",
+  "url": "https://shapefactory.co/",
+  "category": "color",
+  "status": "ok",
+  "what": "ShapeFactory: suite of simple free design tools — Logo, Pigment (palette generator), Gradient, Duotone, GalleryQR.",
+  "visual_style": "Dark charcoal, Space Grotesk, icon row.",
+  "signature": "Pigment: palette generation with lighting/pigment metaphors.",
+  "steal_this": "Pigment for quick palettes; Gradient for soft gradients.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Pigment",
+    "url": "https://pigment.shapefactory.co/",
+    "why": "Palette generator"
+   },
+   {
+    "name": "Gradient",
+    "url": "https://gradient.shapefactory.co/",
+    "why": "Gradient generator"
+   }
+  ],
+  "shot": "shots/color-shapefactory-tools.jpg"
+ },
+ {
+  "name": "Noise texture generator",
+  "url": "https://www.noisetexturegenerator.com/",
+  "category": "color",
+  "status": "ok",
+  "what": "Noise Texture Generator v2.1 (Andrew Kordampalos): set noise opacity, density, background colour, transparency and tile size; download PNG tile.",
+  "visual_style": "Brown retro UI with handwritten script font, pink sample square.",
+  "signature": "Transparent noise PNG tiles.",
+  "steal_this": "Small transparent noise tile over flat colour; fffuel nnnoise is a more modern alternative.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-noise-texture-generator.jpg"
+ },
+ {
+  "name": "Unicorn gradient? ShaderGradient",
+  "url": "https://shadergradient.co/",
+  "category": "color",
+  "status": "ok",
+  "what": "ShaderGradient: 3D moving gradients (plane/sphere/waterPlane) with noise, spiral, grain, lighting, camera controls; Framer plugin, Figma export, React package; scroll-driven demo site.",
+  "visual_style": "Black page with huge orange-red/pink animated 3D gradient, thin type, glowing UI chips.",
+  "signature": "Gradient as a lit 3D surface you can orbit and animate.",
+  "steal_this": "Export short looping 3D gradient video for keynote openers; use grain + slow speed for premium feel.",
+  "license_or_price": "Free (open source package; Framer plugin).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Customize on web",
+    "url": "https://shadergradient.co/customize",
+    "why": "Browser editor"
+   },
+   {
+    "name": "Framer plugin",
+    "url": "https://www.framer.com/marketplace/plugins/shadergradient/",
+    "why": "Live gradients in Framer"
+   }
+  ],
+  "shot": "shots/color-unicorn-gradient-shadergradient.jpg"
+ },
+ {
+  "name": "Photopea",
+  "url": "https://www.photopea.com/",
+  "category": "color",
+  "status": "ok",
+  "what": "Photopea: free browser Photoshop-like editor running locally on device; full PSD, RAW, 40+ formats, AI tools (remove bg, generative fill), templates, API.",
+  "visual_style": "Dark landing, laptop mock-up of editor.",
+  "signature": "Opens PSD/AI/Sketch/XD files in the browser.",
+  "steal_this": "Edit client PSD assets without Photoshop; quick mockups on any machine.",
+  "license_or_price": "Free with ads; Premium removes ads.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/color-photopea.jpg"
+ },
+ {
+  "name": "Remove.bg",
+  "url": "https://www.canva.com/features/background-remover/",
+  "category": "color",
+  "status": "ok",
+  "what": "remove.bg now redirects to Canva's Background Remover (remove.bg services moved to Canva on 1 Dec 2026).",
+  "visual_style": "Canva marketing page with cookie banner.",
+  "signature": "One-click background removal inside Canva.",
+  "steal_this": "Cut-out portraits for team slides; note the migration — remove.bg API users must check Canva's help page.",
+  "license_or_price": "Free tier in Canva; Pro for bulk/HD.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "remove.bg migration info",
+    "url": "https://www.canva.com/help/removebg-migrated-to-canva/",
+    "why": "What changed"
+   }
+  ],
+  "shot": "shots/color-remove-bg.jpg"
+ },
+ {
+  "name": "Book of Shaders",
+  "url": "https://thebookofshaders.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "The Book of Shaders by Patricio Gonzalez Vivo and Jen Lowe: step-by-step guide to fragment shaders — shaping functions, colours, shapes, patterns, random, noise, cellular noise, fBm, image processing, live editable examples; translated incl. Russian.",
+  "visual_style": "Book-like page, Baskerville serif, centred column, rotating moon shader as cover.",
+  "signature": "Every code sample is live-editable in the page.",
+  "steal_this": "Learn noise/fBm to make organic animated backgrounds; Russian translation available (?lan=ru) for the owner.",
+  "license_or_price": "Free online (book content under its licence; code samples reusable).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Russian version",
+    "url": "https://thebookofshaders.com/?lan=ru",
+    "why": "Full text in Russian"
+   }
+  ],
+  "shot": "shots/creative-coding-book-of-shaders.jpg"
+ },
+ {
+  "name": "Inigo Quilez articles",
+  "url": "https://iquilezles.org/articles/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Inigo Quilez's 144 written articles: SDFs (2D/3D), smoothstep/sigmoid/remapping functions, procedural noise, fBm, raymarching, colour palettes (cosine palette), bounding boxes; code MIT, art licensed.",
+  "visual_style": "Dark grey plain index.",
+  "signature": "Reference-grade maths for shader graphics; the cosine palette formula is widely reused.",
+  "steal_this": "'Remapping functions' (easing curves) and 'Palettes' (procedural colour) articles directly useful for motion easing and generative colour.",
+  "license_or_price": "Free to read; code snippets MIT; artwork requires licence.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Remapping functions",
+    "url": "https://iquilezles.org/articles/functions/",
+    "why": "Easing/shaping curves"
+   },
+   {
+    "name": "Palettes",
+    "url": "https://iquilezles.org/articles/palettes/",
+    "why": "Cosine procedural palettes"
+   }
+  ],
+  "shot": null
+ },
+ {
+  "name": "Three.js Journey",
+  "url": "https://threejs-journey.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Three.js Journey by Bruno Simon: 87 lessons / 116 h video from beginner to advanced Three.js, WebGL, WebGPU & TSL; challenges, community showcase; 52k students.",
+  "visual_style": "Dark purple landing, Greycliff 800 headline, isometric 3D room render, embedded lesson video.",
+  "signature": "Course + student 'Selection' gallery of polished WebGL projects.",
+  "steal_this": "Students' selection gallery is a good source of interactive 3D presentation ideas; course is the path to building WebGL decks.",
+  "license_or_price": "$120 lifetime access (VAT incl.).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Selection (student projects)",
+    "url": "https://threejs-journey.com/selection",
+    "why": "Curated WebGL work"
+   },
+   {
+    "name": "WebGPU & TSL course",
+    "url": "https://threejs-journey.com/webgpu-tsl",
+    "why": "New rendering stack"
+   }
+  ],
+  "shot": "shots/creative-coding-three-js-journey.jpg"
+ },
+ {
+  "name": "Maxime Heckel blog",
+  "url": "https://blog.maximeheckel.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Maxime Heckel's blog: long-form interactive essays on shaders, WebGPU/TSL, real-time 3D and lighting — 2026 posts include 'Lighting That Feels Just Right', 'Shading Motion', 'On Rendering the Sky, Sunsets, and Planets', 'Shades of Halftone', 'Field Guide to TSL and WebGPU'.",
+  "visual_style": "Deep navy OKLCH-tinted dark theme, Inter, particle-infinity WebGL hero; restrained, very polished.",
+  "signature": "Every article has embedded live playgrounds you can tweak.",
+  "steal_this": "'Shades of Halftone' and 'Shading Motion' for stylised motion looks; the site itself shows how to theme a whole page from one OKLCH hue (262).",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Shading Motion",
+    "url": "https://blog.maximeheckel.com/posts/shading-motion/",
+    "why": "Motion-blur/trail effects in shaders"
+   },
+   {
+    "name": "Shades of Halftone",
+    "url": "https://blog.maximeheckel.com/posts/shades-of-halftone/",
+    "why": "Halftone shading techniques"
+   },
+   {
+    "name": "Field Guide to TSL and WebGPU",
+    "url": "https://blog.maximeheckel.com/posts/field-guide-to-tsl-and-webgpu/",
+    "why": "Modern Three.js shading"
+   }
+  ],
+  "shot": "shots/creative-coding-maxime-heckel-blog.jpg"
+ },
+ {
+  "name": "Josh W Comeau",
+  "url": "https://www.joshwcomeau.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Josh W. Comeau's blog: friendly interactive CSS/React tutorials (corner-shape bevels, anchor positioning, spring animations, gradients, shadows) plus paid courses CSS for JS Developers and The Joy of React.",
+  "visual_style": "Bright playful: sky-blue + cream, Wotfard font, generative rainbow arcs, 3D cartoon avatar, sound effects on hover.",
+  "signature": "Whimsical micro-interactions with sounds; every concept has an interactive widget.",
+  "steal_this": "His articles on 'Designing beautiful shadows', 'Springs and bounces' and 'Make beautiful gradients' are ready rules for premium UI polish in decks.",
+  "license_or_price": "Articles free; courses paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Creating Beveled Corners with corner-shape",
+    "url": "https://www.joshwcomeau.com/css/bevel-corners/",
+    "why": "New CSS shape property"
+   }
+  ],
+  "shot": "shots/creative-coding-josh-w-comeau.jpg"
+ },
+ {
+  "name": "Bartosz Ciechanowski",
+  "url": "https://ciechanow.ski/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Bartosz Ciechanowski's interactive science explainers — latest 'Moon' (Dec 2024); archive includes Mechanical Watch, Bicycle, Airfoil, Sound, Cameras and Lenses, GPS, Internal Combustion Engine. Each has dozens of draggable 3D/2D figures.",
+  "visual_style": "Off-white page, IBM Plex Sans body, blue header bar; minimal chrome so the WebGL figures (120 canvases on one page) carry everything.",
+  "signature": "Explain by progressively building one model, each figure adding one variable with a slider.",
+  "steal_this": "Gold standard for explanatory presentations: introduce one parameter per slide, let the viewer 'drag' (or animate) the same object as it gains complexity.",
+  "license_or_price": "Free; Patreon-supported.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Moon",
+    "url": "https://ciechanow.ski/moon/",
+    "why": "Latest interactive essay"
+   },
+   {
+    "name": "Archives",
+    "url": "https://ciechanow.ski/archives",
+    "why": "All explainers"
+   }
+  ],
+  "shot": "shots/creative-coding-bartosz-ciechanowski.jpg"
+ },
+ {
+  "name": "Red Blob Games",
+  "url": "https://www.redblobgames.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Red Blob Games by Amit Patel: interactive explanations of algorithms — A*, hex grids, noise-based map generation, Voronoi maps, field-of-view, curved paths.",
+  "visual_style": "Grey background, red header, Avenir, tiles of diagrams; hand-made interactive diagrams.",
+  "signature": "Diagrams where you drag the start/goal and see the algorithm recompute.",
+  "steal_this": "His write-up approach ('interactive diagrams first, text second') for technical decks; hex grid guide for hex-layout infographics.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Hexagonal grids",
+    "url": "https://www.redblobgames.com/grids/hexagons/",
+    "why": "Definitive hex reference"
+   },
+   {
+    "name": "Terrain from noise",
+    "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+    "why": "Noise intuition"
+   }
+  ],
+  "shot": "shots/creative-coding-red-blob-games.jpg"
+ },
+ {
+  "name": "Generative Hut",
+  "url": "https://www.generativehut.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Generative Hut: generative art and pen-plotter hub — tutorials, tools list, artist interviews, shop; promoting the book 'Tracing the Line – The Art of Drawing Machines and Pen-plotters' (Vetro Editions, 100 artists).",
+  "visual_style": "White, Raleway thin uppercase over a black-and-white plotted line-wave hero.",
+  "signature": "Pen-plotter aesthetic: single-weight line drawings with moiré.",
+  "steal_this": "Plotter-style line art (displaced parallel lines) as hero visuals — feels hand-made, not AI.",
+  "license_or_price": "Free content; shop/book paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Tutorials",
+    "url": "https://www.generativehut.com/tutorials",
+    "why": "Plotter + generative tutorials"
+   }
+  ],
+  "shot": "shots/creative-coding-generative-hut.jpg"
+ },
+ {
+  "name": "Tyler Hobbs essays",
+  "url": "https://www.tylerxhobbs.com/words",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Tyler Hobbs' writing: essays and project deep-dives on generative art — Fidenza, QQL, flow fields, 'Working with Color in Generative Art', 'Probability Distributions for Algorithmic Artists', interviews (Casey Reas, Hans Ulrich Obrist, LACMA).",
+  "visual_style": "Warm off-white, serif text list.",
+  "signature": "Practical essays bridging painting intuition and algorithms.",
+  "steal_this": "His flow-field and colour essays give rules for organic generative backgrounds that don't look AI-made.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Essays category",
+    "url": "https://www.tylerxhobbs.com/words/categories/essays",
+    "why": "Flow fields, colour, randomness"
+   },
+   {
+    "name": "Project deep dives",
+    "url": "https://www.tylerxhobbs.com/words/categories/project-deep-dives",
+    "why": "Fidenza, QQL breakdowns"
+   }
+  ],
+  "shot": null
+ },
+ {
+  "name": "Inconvergent",
+  "url": "https://inconvergent.net/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "inconvergent (Anders Hoff): generative art project on complex behaviour from simple rules — differential line, spline script (asemic writing), impossible architecture, plotter drawings, writing on DSLs; browser game boxtype.app (2025).",
+  "visual_style": "Black page with neon cyan/magenta 3D shards behind white cards, Fira light.",
+  "signature": "Differential growth lines and asemic scripts.",
+  "steal_this": "Differential-line growth as an organic motif; asemic writing as texture instead of lorem ipsum.",
+  "license_or_price": "Free to view; code on GitHub (various licences).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Differential line",
+    "url": "https://inconvergent.net/generative/differential-line/",
+    "why": "Iconic growth algorithm"
+   },
+   {
+    "name": "Spline script",
+    "url": "https://inconvergent.net/2017/spline-script/",
+    "why": "Asemic writing"
+   }
+  ],
+  "shot": "shots/creative-coding-inconvergent.jpg"
+ },
+ {
+  "name": "Nodes",
+  "url": "https://nodes.io/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Nodes (by variable.io): visual programming canvas for JavaScript — reusable code-block nodes, zoomable graph, playground, desktop download; showcase of generative/dataviz projects.",
+  "visual_style": "White with electric-blue (#0001F2) Space Grotesk; product videos showing node graph + 3D output.",
+  "signature": "Code-in-nodes (not low-code): each node is real JS.",
+  "steal_this": "Prototype generative visuals for decks with live parameter tweaking.",
+  "license_or_price": "Free download (check site for licence terms).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Playground",
+    "url": "https://nodes.io/playground/",
+    "why": "Try in browser"
+   }
+  ],
+  "shot": "shots/creative-coding-nodes.jpg"
+ },
+ {
+  "name": "cables.gl",
+  "url": "https://cables.gl/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "cables.gl: browser node-based visual programming for real-time WebGL — operators for maths, shapes, materials, post-FX; export/embed; now open source; standalone app; public patch gallery.",
+  "visual_style": "Black UI with neon-green accent, glitchy RGB pixel hero.",
+  "signature": "Patch cables between operators; export to web embed.",
+  "steal_this": "Build interactive WebGL backgrounds for web-based presentations without writing shaders.",
+  "license_or_price": "Free; open source (MIT).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Explore patches",
+    "url": "https://cables.gl/patches",
+    "why": "Community examples"
+   },
+   {
+    "name": "MICRO GRAPHICS",
+    "url": "https://cables.gl/p/fGK9uC",
+    "why": "Featured patch"
+   }
+  ],
+  "shot": "shots/creative-coding-cables-gl.jpg"
+ },
+ {
+  "name": "TouchDesigner",
+  "url": "https://derivative.ca/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Derivative TouchDesigner: node-based real-time visual platform for media servers, projection mapping, interactive installations; showcase stories (AmiAngelika, Brendan Dawes), learning hub.",
+  "visual_style": "Dark immersive hero photo (light-painting tunnel), T-Star mono uppercase type, grey site.",
+  "signature": "Industry standard for live visuals and installations (quote from Sila Sveta, Moscow).",
+  "steal_this": "Live audio-reactive visuals for event presentations; free Non-Commercial licence for learning.",
+  "license_or_price": "Non-Commercial free; Commercial ~$600, Pro ~$2200 (per site store).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Showcase",
+    "url": "https://derivative.ca/showcase",
+    "why": "Installations and live shows"
+   }
+  ],
+  "shot": "shots/creative-coding-touchdesigner.jpg"
+ },
+ {
+  "name": "vvvv",
+  "url": "https://vvvv.org/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "vvvv gamma: visual live-programming environment for .NET for large-scale interactive spaces, media servers, distributed rendering; showcase includes Refik Anadol Studio pieces; new Rive and markerless mocap integrations.",
+  "visual_style": "White site, big immersive installation photos, Open Sans bold.",
+  "signature": "Live-programming: patch changes apply while running.",
+  "steal_this": "Reference for data-sculpture installation look (Refik Anadol).",
+  "license_or_price": "Free for non-commercial; commercial licences in store.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Showcase",
+    "url": "https://vvvv.org/showcase",
+    "why": "Installations"
+   },
+   {
+    "name": "The Gray Book",
+    "url": "https://thegraybook.vvvv.org/",
+    "why": "Docs"
+   }
+  ],
+  "shot": "shots/creative-coding-vvvv.jpg"
+ },
+ {
+  "name": "Hydra",
+  "url": "https://hydra.ojack.xyz/?sketch_id=example_4",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Hydra by Olivia Jack: live-coding video synth in the browser — chain functions like osc().kaleid().modulate() inspired by analog modular synths; WebGL; webcam, screen and network streams; docs, API, garden of tutorials.",
+  "visual_style": "Full-screen saturated rainbow feedback visuals behind a black info modal, Chivo.",
+  "signature": "One-line code produces psychedelic video synthesis.",
+  "steal_this": "Generate trippy loops for VJ-style intro slides; record canvas to video.",
+  "license_or_price": "Free, open source (AGPL).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Docs",
+    "url": "https://hydra.ojack.xyz/docs",
+    "why": "Interactive docs"
+   },
+   {
+    "name": "Garden",
+    "url": "https://hydra.ojack.xyz/garden",
+    "why": "Community tutorials"
+   }
+  ],
+  "shot": "shots/creative-coding-hydra.jpg"
+ },
+ {
+  "name": "KodeLife",
+  "url": "https://hexler.net/kodelife",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "KodeLife (hexler): native real-time GPU shader editor for macOS/Windows/Linux/Raspberry Pi/iOS/Android; live-compiles as you type; Syphon/Spout output.",
+  "visual_style": "Black with orange fire visual, D-DIN Condensed huge headline.",
+  "signature": "'Shadertoy for your desktop' with video output to other apps.",
+  "steal_this": "Pipe live shaders into OBS/Resolume via Syphon/Spout for live presentations.",
+  "license_or_price": "Free evaluation with reminders; paid licence.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/creative-coding-kodelife.jpg"
+ },
+ {
+  "name": "GLSL Sandbox",
+  "url": "https://glslsandbox.com/",
+  "category": "creative-coding",
+  "status": "partial",
+  "what": "GLSL Sandbox gallery (by mrdoob et al.): thousands of fragment shader thumbnails; server in maintenance mode — cannot create/modify effects, gallery browsing works.",
+  "visual_style": "Black grid of colourful shader thumbnails.",
+  "signature": "Earliest public live shader gallery.",
+  "steal_this": "Browse for abstract pattern ideas; Shadertoy is the active alternative.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/creative-coding-glsl-sandbox.jpg"
+ },
+ {
+  "name": "Cineshader",
+  "url": "https://cineshader.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "CineShader by Lusion: shows Shadertoy shaders (tag 'cineshader') on a screen inside a cinematic 3D room with lighting/reflections; gallery, editor, VR mode.",
+  "visual_style": "Dark teal-black room, glowing shader screen lighting the floor, thin mono type (t26-carbon).",
+  "signature": "Presenting a shader as if projected in a physical space.",
+  "steal_this": "Show a 2D motion piece 'in situ' on a lit wall for client presentations.",
+  "license_or_price": "Free, non-profit.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Gallery",
+    "url": "https://cineshader.com/gallery",
+    "why": "Cinematic shader previews"
+   }
+  ],
+  "shot": "shots/creative-coding-cineshader.jpg"
+ },
+ {
+  "name": "Experiments with Google",
+  "url": "https://experiments.withgoogle.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Experiments with Google: archive of 1605 creative experiments over 14 years (AI, WebXR, Arts & Culture, learning); now archival with pointer to labs.google.",
+  "visual_style": "Lime-yellow rounded modal over grid, Source Code Pro mono.",
+  "signature": "Huge archive of playful browser experiments (Quick Draw, Chrome Music Lab etc.).",
+  "steal_this": "Ideas bank for interactive moments in talks.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "AI Experiments",
+    "url": "https://experiments.withgoogle.com/collection/ai",
+    "why": "Classic ML demos"
+   },
+   {
+    "name": "Arts & Culture",
+    "url": "https://experiments.withgoogle.com/collection/arts-culture",
+    "why": "Art-based experiments"
+   }
+  ],
+  "shot": "shots/creative-coding-experiments-with-google.jpg"
+ },
+ {
+  "name": "Matt DesLauriers",
+  "url": "https://www.mattdesl.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Matt DesLauriers: Canadian generative artist (UK-based) — Pattern Language (2024, Åkle weaving installation), Sferic Project (Earth radio noise), Sierra, Meridian, Subscapes; author of canvas-sketch tool.",
+  "visual_style": "Light grey page, Berkeley Mono everything, one documentary photo; ultra-minimal.",
+  "signature": "Generative landscapes with restrained, printmaking-like palettes.",
+  "steal_this": "Monospaced, single-column minimal portfolio format; Meridian's muted palettes as reference.",
+  "license_or_price": "Free to view; prints in shop.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Meridian book",
+    "url": "https://monopo.london/work/meridian-book/",
+    "why": "Generative landscapes in print"
+   },
+   {
+    "name": "Sierra",
+    "url": "https://sierra.mattdesl.com/",
+    "why": "Print + digital collection"
+   }
+  ],
+  "shot": "shots/creative-coding-matt-deslauriers.jpg"
+ },
+ {
+  "name": "canvas-sketch",
+  "url": "https://github.com/mattdesl/canvas-sketch",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "canvas-sketch (Matt DesLauriers): JS framework + CLI for generative artwork — physical print sizes (inches/cm, DPI), animation loops with fixed duration/fps, export PNG/MP4/GIF frames, hot reload; 5.3k stars, beta, v0.7.8.",
+  "visual_style": "GitHub repo page.",
+  "signature": "Sketch settings like {dimensions:'A4', units:'cm', duration:4, fps:30} make print/video export trivial.",
+  "steal_this": "Use for code-generated posters and perfectly looping 4-s animation clips at exact resolution.",
+  "license_or_price": "Free, MIT.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": null
+ },
+ {
+  "name": "Nature of Code",
+  "url": "https://natureofcode.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "The Nature of Code by Daniel Shiffman (2024 edition, p5.js): full free online book — randomness, vectors, forces, oscillation, particle systems, autonomous agents, physics libraries, cellular automata, fractals, evolution, neural networks.",
+  "visual_style": "Light layout with sidebar TOC, hot-pink book cover render.",
+  "signature": "Physics-based motion explained from first principles with runnable examples.",
+  "steal_this": "Chapters on oscillation and forces give natural motion (springs, damping) that beats keyframed easing for organic animation.",
+  "license_or_price": "Free online (Creative Commons); print book paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Oscillation chapter",
+    "url": "https://natureofcode.com/oscillation/",
+    "why": "Springs, waves, natural motion"
+   },
+   {
+    "name": "Particle systems",
+    "url": "https://natureofcode.com/particles/",
+    "why": "Particles for motion graphics"
+   }
+  ],
+  "shot": "shots/creative-coding-nature-of-code.jpg"
+ },
+ {
+  "name": "Generative Gestaltung",
+  "url": "http://www.generative-gestaltung.de/",
+  "category": "creative-coding",
+  "status": "partial",
+  "what": "Generative Gestaltung (Generative Design book, Bohnacker/Gross/Laub/Lazzeroni): landing only offers NEW (2nd edition, p5.js sketches) and OLD (Processing archive).",
+  "visual_style": "Giant black/green 'NEW' and grey 'OLD' words with book cover images — brutalist splash.",
+  "signature": "Book's companion sketches covering colour, shape, type, images.",
+  "steal_this": "The P_3 type sketches (text as shape, dynamic fonts) for kinetic typography experiments.",
+  "license_or_price": "Sketches free online; book paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Generative Design 2 sketches",
+    "url": "http://www.generative-gestaltung.de/2",
+    "why": "All p5.js sketches by chapter"
+   }
+  ],
+  "shot": "shots/creative-coding-generative-gestaltung.jpg"
+ },
+ {
+  "name": "Daniel Shiffman Coding Train",
+  "url": "https://thecodingtrain.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "The Coding Train (Daniel Shiffman): beginner-friendly creative coding videos — tracks (p5.js, ml5.js), 180+ coding challenges (Wolfram CA, voice chatbot…), passenger showcase.",
+  "visual_style": "Loud playful: GT Maru Mega pink 140px headline, cartoon train and rainbow illustrations, cream backgrounds.",
+  "signature": "Coding challenges as single-video builds.",
+  "steal_this": "Quick way to learn p5.js for generative slide visuals; the site itself is a good example of a joyful, non-corporate brand.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Challenges",
+    "url": "https://thecodingtrain.com/challenges",
+    "why": "Ready project ideas"
+   },
+   {
+    "name": "Tracks",
+    "url": "https://thecodingtrain.com/tracks",
+    "why": "Learning paths"
+   }
+  ],
+  "shot": "shots/creative-coding-daniel-shiffman-coding-train.jpg"
+ },
+ {
+  "name": "Patricio Gonzalez Vivo",
+  "url": "https://patriciogonzalezvivo.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Patricio Gonzalez Vivo: new-media artist bridging oil paint and code — Medium Studies (2026, oil paintings animated digitally), Santos (oil), Weaver (real-time software), Pixel Spirit Deck (shader tarot cards), drawing machines; co-author of The Book of Shaders.",
+  "visual_style": "White gallery grid, light Source Sans; works photographed like museum objects.",
+  "signature": "Hybrid physical painting + real-time shader animation.",
+  "steal_this": "Animate scanned paintings subtly with shaders — a human-made texture with motion, opposite of 'AI look'. Note: site states 'Not licensed for AI training'.",
+  "license_or_price": "Free to view; works/shop paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Medium Studies",
+    "url": "https://patriciogonzalezvivo.com/2026/medium/",
+    "why": "Oil paintings animated digitally"
+   },
+   {
+    "name": "Pixel Spirit Deck",
+    "url": "https://patriciogonzalezvivo.com/2017/pixelspirit/",
+    "why": "Shader primitives as tarot cards"
+   }
+  ],
+  "shot": "shots/creative-coding-patricio-gonzalez-vivo.jpg"
+ },
+ {
+  "name": "Yuri Artiukh (akella) streams",
+  "url": "https://www.youtube.com/@akella_",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Yuri Artiukh (akella), Ukrainian creative dev: YouTube streams on Three.js effects — 2026: Physarum, Knitting, Baked SDF, SDFs and prompting, ASCII animations with optical flow; 36.6K subscribers, 197 videos.",
+  "visual_style": "YouTube channel; bold pixel/glitch thumbnails 'ALL YOUR HTML ARE BELONG TO CSS!!'.",
+  "signature": "Recreating award-site WebGL effects live in ~1 hour.",
+  "steal_this": "Watch for exact build of ASCII/optical-flow and knitting effects to use as deck transitions; he speaks Russian/Ukrainian-accented English (also runs cssing.org.ua).",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Physarum with Three.js",
+    "url": "https://www.youtube.com/watch?v=WinlhED1r8U",
+    "why": "Slime-mould simulation visuals"
+   },
+   {
+    "name": "Knitting with Three.js",
+    "url": "https://www.youtube.com/watch?v=nZk9gI4y8E8",
+    "why": "Textile shader effect"
+   }
+  ],
+  "shot": "shots/creative-coding-yuri-artiukh-akella-streams.jpg"
+ },
+ {
+  "name": "Frontend.horse",
+  "url": "https://frontend.horse/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Frontend Horse (Alex Trost): newsletter + articles on creative web dev — painting SVG paths with masks (Tom Miller + GSAP), generative SVG grids, blur effects, Linear-style design trend analysis.",
+  "visual_style": "Warm cream, Recoleta serif headline, geometric horse badge illustration.",
+  "signature": "Breaks down how specific creative devs built specific effects.",
+  "steal_this": "'Painting SVG Paths with Masks' gives a hand-painted reveal for logos/titles; 'What's behind the Linear trend?' explains the look to avoid or use deliberately.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Painting SVG Paths with Masks",
+    "url": "https://frontend.horse/articles/painting-svg-paths-with-masks",
+    "why": "Painterly reveal technique"
+   },
+   {
+    "name": "Creating Generative SVG Grids",
+    "url": "https://frontend.horse/articles/generative-grids",
+    "why": "Bauhaus-style generative grids"
+   }
+  ],
+  "shot": "shots/creative-coding-frontend-horse.jpg"
+ },
+ {
+  "name": "Codrops WebGL tutorials",
+  "url": "https://tympanus.net/codrops/tag/webgl/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Codrops WebGL tag (267 posts): tutorials and case studies — Dec 2026 'What the Rain Saw' (real-time oil painting of a frozen second, Three.js/GLSL), 'Building Loopsii' (sliding tiles, WebGPU clock), Houmahani Kane portfolio, web-based projection mapping for a techno release.",
+  "visual_style": "Light grey Inter list with large thumbnails; Creative Hub and Webzibition side panels.",
+  "signature": "Case studies written by the devs behind award-winning sites.",
+  "steal_this": "Read case studies for process (references → prototypes → final) to borrow for pitching motion concepts.",
+  "license_or_price": "Free; demos usually MIT.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "What the Rain Saw",
+    "url": "https://tympanus.net/codrops/2026/12/02/what-the-rain-saw/",
+    "why": "Painterly real-time scene"
+   },
+   {
+    "name": "Webzibition",
+    "url": "https://tympanus.net/codrops/webzibition/",
+    "why": "Curated web showcase"
+   }
+  ],
+  "shot": "shots/creative-coding-codrops-webgl-tutorials.jpg"
+ },
+ {
+  "name": "Pmndrs market",
+  "url": "https://market.pmnd.rs/",
+  "category": "creative-coding",
+  "status": "failed: Vercel 404 DEPLOYMENT_NOT_FOUND — the pmndrs market site is gone",
+  "what": "Poimandres asset market (free CC0 models/materials for react-three-fiber) — no longer deployed.",
+  "visual_style": "",
+  "signature": "",
+  "steal_this": "Use Poly Haven or pmndrs drei helpers instead.",
+  "license_or_price": "",
+  "cyrillic": null,
+  "featured": [],
+  "shot": null
+ },
+ {
+  "name": "Gradient Gal? Paper shaders",
+  "url": "https://shaders.paper.design/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Paper Shaders: zero-dependency shader components for React or raw GLSL — image filters (paper texture, fluted glass, water, dithering, halftone dots/CMYK, lens distortion), logo animations (heatmap, liquid metal, gem smoke), effects (mesh/grain gradients, dot grid, warp, swirl, waves, voronoi, metaballs, god rays, smoke ring, pulsing border).",
+  "visual_style": "Off-white, Matter light type, grid of live shader previews on the same flower photo.",
+  "signature": "Fluted-glass and liquid-metal logo effects — very current premium look.",
+  "steal_this": "Fluted glass over a photo, grain gradient backgrounds, liquid-metal logo reveal; npm i @paper-design/shaders-react, or use inside Paper.",
+  "license_or_price": "Free (open source; check repo licence).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Fluted glass",
+    "url": "https://shaders.paper.design/fluted-glass",
+    "why": "Ribbed-glass image filter"
+   },
+   {
+    "name": "Liquid metal",
+    "url": "https://shaders.paper.design/liquid-metal",
+    "why": "Chrome logo animation"
+   },
+   {
+    "name": "Halftone CMYK",
+    "url": "https://shaders.paper.design/halftone-cmyk",
+    "why": "Print-like photo treatment"
+   }
+  ],
+  "shot": "shots/creative-coding-gradient-gal-paper-shaders.jpg"
+ },
+ {
+  "name": "Paper design",
+  "url": "https://paper.design/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Paper: design tool on web standards — 'connected canvas for teams shipping with agents'; desktop app, code round-trip, real data, MCP server, built-in shaders.",
+  "visual_style": "Warm off-white (lab 94), Matter light type, live canvas demo of a music app UI.",
+  "signature": "Design canvas that is real HTML/CSS with shader fills and an MCP for AI agents.",
+  "steal_this": "Alternative to Figma for web-native decks with live shaders; MCP lets Claude edit designs.",
+  "license_or_price": "Free tier; paid plans (see pricing).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Paper MCP docs",
+    "url": "https://paper.design/docs/mcp",
+    "why": "Agent integration"
+   }
+  ],
+  "shot": "shots/creative-coding-paper-design.jpg"
+ },
+ {
+  "name": "Fragment.tools",
+  "url": "https://fragment.tools/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Fragment (Raphaël Améaume): creative-coding toolkit on Vite/Svelte/Mediabunny — templates for Canvas 2D, p5.js, three.js; auto GUI from params; GLSL hot reload; MIDI/mouse/keyboard inputs; export images/video.",
+  "visual_style": "Cream background, PP Neue Corp Wide Ultrabold + PP Fraktion — editorial, Swiss-ish.",
+  "signature": "Pro-grade export pipeline for code sketches.",
+  "steal_this": "Render generative loops to video at exact sizes for slides.",
+  "license_or_price": "Free, open source (MIT).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Examples",
+    "url": "https://fragment.tools/examples",
+    "why": "Starter sketches"
+   }
+  ],
+  "shot": "shots/creative-coding-fragment-tools.jpg"
+ },
+ {
+  "name": "Turtletoy",
+  "url": "https://turtletoy.net/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Turtletoy: online JavaScript turtle-graphics editor for plottable single-line art; open-source 'turtles' with SVG/GCODE export; community gallery.",
+  "visual_style": "Dark UI, Comfortaa logo, gallery of fine black-on-white line drawings.",
+  "signature": "Everything is single-stroke line art.",
+  "steal_this": "Download line illustrations (SVG) for an engraved/plotted aesthetic, animate stroke-dashoffset to 'draw' them on slides.",
+  "license_or_price": "Free; turtles open source (check each).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Most loved turtles",
+    "url": "https://turtletoy.net/turtle/browse/love/",
+    "why": "Best plotter designs"
+   }
+  ],
+  "shot": "shots/creative-coding-turtletoy.jpg"
+ },
+ {
+  "name": "Art Blocks",
+  "url": "https://www.artblocks.io/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Art Blocks: platform for on-chain generative art — curated collections (Jeff Davis 'Intervals', Medusa 'Strikes', James Mendenhall 'Nocturne'), browse by aesthetic (e.g. Digital Remnants), artist pages, journal.",
+  "visual_style": "Light grey founders grotesk, full-bleed artwork hero (woven pattern).",
+  "signature": "Each output generated at the moment of minting from the artist's algorithm.",
+  "steal_this": "Browse 'by aesthetic' as a generative-style moodboard; journal interviews explain artistic systems.",
+  "license_or_price": "Free to browse; works sold as NFTs.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Artists",
+    "url": "https://www.artblocks.io/artists",
+    "why": "Generative artists index"
+   },
+   {
+    "name": "Journal",
+    "url": "https://www.artblocks.io/articles",
+    "why": "Essays and interviews"
+   }
+  ],
+  "shot": "shots/creative-coding-art-blocks.jpg"
+ },
+ {
+  "name": "Vera Molnar (Wikipedia)",
+  "url": "https://en.wikipedia.org/wiki/Vera_Moln%C3%A1r",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Wikipedia biography of Vera Molnár (1924–2023), Hungarian-French pioneer of computer and algorithmic art; 'machine imaginaire', (Dés)Ordres series, Computer art from 1968.",
+  "visual_style": "Wikipedia.",
+  "signature": "Systematic small disorder introduced into geometric grids.",
+  "steal_this": "'1% disorder' principle: a strict grid with slight random rotations/offsets looks human and intentional.",
+  "license_or_price": "Free (CC BY-SA text).",
+  "cyrillic": null,
+  "featured": [],
+  "shot": null
+ },
+ {
+  "name": "Casey Reas",
+  "url": "https://reas.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "REAS.com: Casey Reas' database of works — Process Compendium, Atomism, In Silico, CENTURY, Caesuras, Compressed Cinema, Ultraconcentrated, Videos for Music; co-founder of Processing.",
+  "visual_style": "Light grey, Diatype Mono headline, Morse-code '.-. . .- ...', huge black-and-white process detail image.",
+  "signature": "Dense monochrome process drawings from rule-based software.",
+  "steal_this": "Monochrome emergent textures as section-opening images; Compressed Cinema shows video-frame compression as an aesthetic.",
+  "license_or_price": "Free to view.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Process",
+    "url": "https://reas.com/process",
+    "why": "Process Compendium"
+   },
+   {
+    "name": "Compressed Cinema",
+    "url": "https://reas.com/compressed-cinema",
+    "why": "Video as generative material"
+   }
+  ],
+  "shot": "shots/creative-coding-casey-reas.jpg"
+ },
+ {
+  "name": "Processing",
+  "url": "https://processing.org/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Processing.org: software sketchbook and language since 2001; download, reference, libraries, tutorials, examples, books; Processing 5.0 in progress; editable live logo code on homepage.",
+  "visual_style": "White/navy, Space Grotesk, coloured stripe logo generated from code.",
+  "signature": "'Everything is code, even the logo' — the homepage lets you edit the logo sketch.",
+  "steal_this": "Generative logo that's editable parameters → nice idea for a brand-reveal deck.",
+  "license_or_price": "Free, open source.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Examples",
+    "url": "https://processing.org/examples",
+    "why": "Basic generative patterns"
+   }
+  ],
+  "shot": "shots/creative-coding-processing.jpg"
+ },
+ {
+  "name": "openFrameworks",
+  "url": "https://openframeworks.cc/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "openFrameworks: open-source C++ creative coding toolkit (release 0.12.1); docs, learning, addons (ofxAddons), forum, web examples.",
+  "visual_style": "Plain grey/white site (screenshot showed security interstitial in an iframe).",
+  "signature": "C++ performance for installations; huge addon ecosystem.",
+  "steal_this": "Only relevant if building installation-grade interactive pieces; for decks prefer p5/three.",
+  "license_or_price": "Free, MIT.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": null
+ },
+ {
+  "name": "Nannou",
+  "url": "https://nannou.cc/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Nannou: open-source creative-coding framework for Rust covering graphics, LEDs, lasers, audio and GUI; guide, docs, posts.",
+  "visual_style": "White, pastel diagonal stripes hero, minimal icon row.",
+  "signature": "Batteries-included I/O for lasers/LEDs in Rust.",
+  "steal_this": "Niche; note for installation work.",
+  "license_or_price": "Free (MIT/Apache).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Guide",
+    "url": "https://guide.nannou.cc/",
+    "why": "Getting started"
+   }
+  ],
+  "shot": "shots/creative-coding-nannou.jpg"
+ },
+ {
+  "name": "Raylib",
+  "url": "https://www.raylib.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "raylib: simple C library for game programming; examples, games, cheatsheet, many language bindings, 2026 showcase video.",
+  "visual_style": "Retro pixel/Courier website, green highlight buttons; deliberately spartan.",
+  "signature": "'No fancy interface… pure spartan-programmers way.'",
+  "steal_this": "Spartan monospace site is a style reference for retro-tech decks.",
+  "license_or_price": "Free (zlib licence).",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Examples",
+    "url": "https://www.raylib.com/examples.html",
+    "why": "Runnable web examples"
+   }
+  ],
+  "shot": "shots/creative-coding-raylib.jpg"
+ },
+ {
+  "name": "WebGPU samples",
+  "url": "https://webgpu.github.io/webgpu-samples/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Official WebGPU samples: hello triangle to compute boids, game of life, deferred rendering, shadow mapping, HDR particles, MSDF text rendering, volume rendering, cornell box.",
+  "visual_style": "Plain Inconsolata index.",
+  "signature": "Reference implementations of WebGPU features.",
+  "steal_this": "computeBoids and particles (HDR) as bases for flocking/particle backgrounds.",
+  "license_or_price": "Free, BSD-3.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "computeBoids",
+    "url": "https://webgpu.github.io/webgpu-samples/sample/computeBoids",
+    "why": "GPU flocking"
+   }
+  ],
+  "shot": null
+ },
+ {
+  "name": "Three.js TSL / WebGPU",
+  "url": "https://threejs.org/docs/#manual/en/introduction/WebGPU",
+  "category": "creative-coding",
+  "status": "partial",
+  "what": "three.js docs (new docs layout: Core, Addons, TSL, Global); the old #manual/en/introduction/WebGPU hash route now lands on the docs index rather than the WebGPU manual page.",
+  "visual_style": "Roboto Mono docs.",
+  "signature": "TSL (Three Shading Language) node-based shaders compiling to WGSL/GLSL.",
+  "steal_this": "Use threejs.org/manual/ for the WebGPURenderer/TSL introduction.",
+  "license_or_price": "Free, MIT.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "three.js manual",
+    "url": "https://threejs.org/manual/",
+    "why": "Updated manual location"
+   }
+  ],
+  "shot": null
+ },
+ {
+  "name": "Pmndrs postprocessing",
+  "url": "https://pmndrs.github.io/postprocessing/public/demo/#antialiasing",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "pmndrs postprocessing demo: interactive Three.js post-FX — antialiasing (SMAA/MSAA), bloom, blur, colour depth, colour grading (LUT), depth of field, glitch, god rays, outline, pattern, pixelation, shock-wave, SSAO, tone mapping; with blend modes and parameter GUI.",
+  "visual_style": "Sponza atrium scene, dark dat.gui panel.",
+  "signature": "Merged effect passes for performance.",
+  "steal_this": "Bloom + DoF + LUT grading turns plain 3D into cinematic stills for slides.",
+  "license_or_price": "Free, zlib.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/creative-coding-pmndrs-postprocessing.jpg"
+ },
+ {
+  "name": "Lamina layers",
+  "url": "https://github.com/pmndrs/lamina",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "lamina (pmndrs): layer-based shader material for Three.js (Photoshop-like layers: gradient, noise, fresnel, displacement); archived June 2025, read-only.",
+  "visual_style": "GitHub repo.",
+  "signature": "Stack shader layers with blend modes declaratively.",
+  "steal_this": "Archived — use for learning; for production use TSL or Paper Shaders.",
+  "license_or_price": "Free, MIT (archived).",
+  "cyrillic": null,
+  "featured": [],
+  "shot": null
+ },
+ {
+  "name": "Spline examples",
+  "url": "https://spline.design/examples",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Spline examples: interactive 3D scenes built in Spline (with its AI agent) — featured Hasselblad 500 EL on the Moon (lift and explode into parts), Mars Rover game, Water Disturbed, Construction Site; each with 'see how it was made'.",
+  "visual_style": "Black page, Geist 64px light headline, autoplaying video cards.",
+  "signature": "Exploded-view product interaction in browser.",
+  "steal_this": "Exploded product view for product launch decks; embed Spline scene in web slides.",
+  "license_or_price": "Free tier; paid plans for export/AI.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Hasselblad 500 EL",
+    "url": "https://spline.design/examples/hasselblad-500-el",
+    "why": "Exploded product interaction"
+   },
+   {
+    "name": "Water, Disturbed",
+    "url": "https://spline.design/examples/water-disturbed",
+    "why": "Interactive water"
+   }
+  ],
+  "shot": "shots/creative-coding-spline-examples.jpg"
+ },
+ {
+  "name": "Rive marketplace",
+  "url": "https://rive.app/marketplace/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Rive Marketplace: community .riv files — interactive characters, icon sets, maps, games (Galactic Outlaws, Character poses, Interactive Aquarium, Treasure Valley map); remixable; 'for hire' section.",
+  "visual_style": "Dark grid, Orbitron headline, colourful cartoon thumbnails.",
+  "signature": "State-machine animations reacting to input, tiny runtime.",
+  "steal_this": "Interactive icon sets and character state machines for live web decks; remix to learn state machines.",
+  "license_or_price": "Free to browse/remix (per file licence); Rive plans paid for export features.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Featured",
+    "url": "https://rive.app/marketplace/featured/",
+    "why": "Curated files"
+   }
+  ],
+  "shot": "shots/creative-coding-rive-marketplace.jpg"
+ },
+ {
+  "name": "ASCII art generator (asciify)",
+  "url": "https://asciiart.club/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "ASCII Art Club: in-browser image → colour/HD ASCII art converter with character sets and fine-tuning; gallery.",
+  "visual_style": "Dated blue-grey Helvetica layout, ad sidebar.",
+  "signature": "Colour HD ASCII with block characters ▄▀█▓▒░.",
+  "steal_this": "Quick ASCII stills; for animated ASCII prefer akella's Three.js approach or ertdfgcvb.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/creative-coding-ascii-art-generator-asciify.jpg"
+ },
+ {
+  "name": "Dither (Lucas Pope Obra Dinn)",
+  "url": "https://dukope.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Lucas Pope's games site: Mars After Midnight (Playdate, 2024), Return of the Obra Dinn (1-bit dithered 3D insurance mystery), Papers, Please; dev logs including the famous Obra Dinn dithering posts on TIGSource.",
+  "visual_style": "White, Libre Baskerville, 1-bit game screenshots.",
+  "signature": "1-bit dithered 3D rendering with stable dither patterns.",
+  "steal_this": "Obra Dinn dev log explains stable dithering for moving cameras — reference for 1-bit animated presentations.",
+  "license_or_price": "Free site; games paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Obra Dinn dev log",
+    "url": "http://forums.tigsource.com/index.php?topic=40832.0",
+    "why": "Dithering technique deep dive"
+   }
+  ],
+  "shot": "shots/creative-coding-dither-lucas-pope-obra-dinn.jpg"
+ },
+ {
+  "name": "Pixel art Lospec",
+  "url": "https://lospec.com/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Lospec: pixel-art and low-spec art hub — palette list (thousands of limited palettes), gallery, dailies, tutorials, scaler/rotator tools, Pixel School course.",
+  "visual_style": "Dark purple-grey, many small swatch strips and pixel thumbnails.",
+  "signature": "Palette database with art examples per palette.",
+  "steal_this": "Limited palettes (e.g. 8–16 colours) as strict constraint palettes for retro or editorial decks.",
+  "license_or_price": "Free (own ad system); courses paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Palette list",
+    "url": "https://lospec.com/palette-list",
+    "why": "Restricted palettes"
+   }
+  ],
+  "shot": "shots/creative-coding-pixel-art-lospec.jpg"
+ },
+ {
+  "name": "Aseprite",
+  "url": "https://aseprite.org/",
+  "category": "creative-coding",
+  "status": "ok",
+  "what": "Aseprite: animated sprite editor — layers, frames, tags, onion skin, palette control, shading mode, pixel-perfect stroke, RotSprite, import/export GIF/PNG sheets.",
+  "visual_style": "Pixel-art hero banner, simple docs site.",
+  "signature": "Industry-standard pixel animation tool.",
+  "steal_this": "Pixel-art loops for playful slides.",
+  "license_or_price": "Paid ($19.99); source-available, can compile free.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/creative-coding-aseprite.jpg"
+ },
+ {
+  "name": "The Pudding",
+  "url": "https://pudding.cool/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "The Pudding: visual essays — Nov 2026 'WNBA politics', 'afterlife of pi' (150-year visual history of pi digits), 'lo-pi radio' (lo-fi beats from pi), Oct 'kevin bacon' (6 degrees); faves, video, audio sections.",
+  "visual_style": "White, Gooper SemiCondensed serif, numbered issue cards with bold red/gold illustrated thumbnails.",
+  "signature": "Scrollytelling where chart and narrative are fused; quirky topics.",
+  "steal_this": "Numbered-story card layout; one big idea per piece; illustrated thumbnails rather than chart screenshots.",
+  "license_or_price": "Free; code often open on GitHub.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "afterlife of pi",
+    "url": "https://pudding.cool/2026/11/pi",
+    "why": "Visual history"
+   },
+   {
+    "name": "kevin bacon",
+    "url": "https://pudding.cool/2026/10/kevin-bacon",
+    "why": "Network storytelling"
+   }
+  ],
+  "shot": "shots/dataviz-the-pudding.jpg"
+ },
+ {
+  "name": "Reuters graphics",
+  "url": "https://www.reuters.com/graphics/",
+  "category": "dataviz",
+  "status": "partial: text extracted but screenshot shows 'Access is temporarily restricted' bot page",
+  "what": "Reuters Graphics index: latest interactive graphics — e.g. Live Spain election results (29 Nov 2026), politics, sports, science, environment.",
+  "visual_style": "Reuters 'knowledge' font, grid of story cards.",
+  "signature": "Clean, restrained news graphics with precise annotation.",
+  "steal_this": "Reuters' annotation style: short labels directly on chart, no legends.",
+  "license_or_price": "Free to view (some paywall).",
+  "cyrillic": null,
+  "featured": [],
+  "shot": null
+ },
+ {
+  "name": "Flourish",
+  "url": "https://flourish.studio/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Flourish (Canva): no-code interactive charts, maps, scrollytelling and 'stories' for web, reports and presentations; templates like bar-chart race, scrolly, survey, hierarchy.",
+  "visual_style": "White, Canva Sans 66px headline with blue/purple highlighted words, product video.",
+  "signature": "Bar-chart race and animated story templates that embed anywhere.",
+  "steal_this": "Animated bar-race or line reveal embedded in web decks; export GIF/MP4 for PowerPoint.",
+  "license_or_price": "Free public plan; paid for private/branding.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Examples",
+    "url": "https://flourish.studio/examples/",
+    "why": "400+ reusable charts"
+   }
+  ],
+  "shot": "shots/dataviz-flourish.jpg"
+ },
+ {
+  "name": "Flourish examples",
+  "url": "https://flourish.studio/examples/?Industry=Featured",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Flourish examples gallery: 400+ real interactive charts filterable by industry (finance, journalism, sports…) and purpose (comparison, change over time, part-to-whole, maps, ranking, hierarchy); each has 'Make your own' duplicate link.",
+  "visual_style": "Black header, card grid of chart thumbnails.",
+  "signature": "Duplicate-and-edit any example.",
+  "steal_this": "Start from a journalism-grade example and swap data.",
+  "license_or_price": "Free to duplicate (Flourish account).",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/dataviz-flourish-examples.jpg"
+ },
+ {
+  "name": "Datawrapper",
+  "url": "https://www.datawrapper.de/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Datawrapper: web app for publication-quality charts, maps, tables; responsive embeds, PNG/SVG/PDF export for PowerPoint and print, custom themes matching brand, team workflows; used by most newsrooms.",
+  "visual_style": "Light grey, Roboto bold, colourful chart collage hero.",
+  "signature": "Sensible defaults that look like newspaper graphics.",
+  "steal_this": "Make clean charts fast, export SVG to restyle in Figma; design themes enforce brand palette/fonts.",
+  "license_or_price": "Free tier (with attribution); Custom/Enterprise paid.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/dataviz-datawrapper.jpg"
+ },
+ {
+  "name": "Datawrapper blog",
+  "url": "https://www.datawrapper.de/blog",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Datawrapper blog: Weekly Charts, Data Vis Do's & Don'ts, Color in Data Vis series (Lisa Charlotte Muth), Fix My Chart, Data Vis Dispatch roundup, map stories; new docs redesign.",
+  "visual_style": "Light grey Roboto blog list with chart thumbnails.",
+  "signature": "Lisa Charlotte Muth's colour guides — practical rules for chart palettes.",
+  "steal_this": "'Data Vis Do's & Don'ts' and colour articles as rules for every chart in a deck; Data Vis Dispatch for weekly inspiration.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Data Vis Do's & Don'ts",
+    "url": "https://www.datawrapper.de/blog/category/datavis-dos-and-donts",
+    "why": "Chart rules"
+   },
+   {
+    "name": "Colour in Data Vis",
+    "url": "https://www.datawrapper.de/blog/category/colors",
+    "why": "Palette guidance"
+   }
+  ],
+  "shot": "shots/dataviz-datawrapper-blog.jpg"
+ },
+ {
+  "name": "D3",
+  "url": "https://d3js.org/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "D3 (v7.9.2, 114k stars): JS library for bespoke data visualisation — selections/transitions, scales/axes, shapes, interactions, layouts, geo maps; powers Observable Plot.",
+  "visual_style": "VitePress docs; hero collage of D3 examples (hexbin, force graphs, maps).",
+  "signature": "Total control over every mark.",
+  "steal_this": "For signature charts nobody else has; pair with Observable Plot for quick ones.",
+  "license_or_price": "Free, ISC.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Methods of comparison, compared",
+    "url": "https://observablehq.com/@mbostock/methods-of-comparison-compared",
+    "why": "Bostock on comparison charts"
+   }
+  ],
+  "shot": "shots/dataviz-d3.jpg"
+ },
+ {
+  "name": "Information is Beautiful",
+  "url": "https://informationisbeautiful.net/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Information is Beautiful (David McCandless): infographics collective — Beautiful News (a chart a day), timelines (time travel in film/TV), World's Largest Empires, workshops, books, store.",
+  "visual_style": "White with yellow accent, colourful dense infographic thumbnails.",
+  "signature": "Colour-coded, dense, poster-like infographics with witty framing.",
+  "steal_this": "How they bucket and colour-code categories in one glance; workshops on infographic craft.",
+  "license_or_price": "Free to view; workshops/books paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Beautiful News",
+    "url": "https://informationisbeautiful.net/beautifulnews/",
+    "why": "Daily positive data stories"
+   }
+  ],
+  "shot": "shots/dataviz-information-is-beautiful.jpg"
+ },
+ {
+  "name": "IIB Awards",
+  "url": "https://www.informationisbeautifulawards.com/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Information is Beautiful Awards (with Data Visualization Society): annual awards — latest listed cycle is 2024 (winners, shortlist, longlist, judges), entry showcase.",
+  "visual_style": "Proxima Nova Soft, purple accent cards.",
+  "signature": "Shortlists across categories (arts, news, science, unusual).",
+  "steal_this": "Browse winners/showcase for premium dataviz references.",
+  "license_or_price": "Free to view.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Entry Showcase",
+    "url": "https://www.informationisbeautifulawards.com/showcase",
+    "why": "Years of shortlisted work"
+   }
+  ],
+  "shot": "shots/dataviz-iib-awards.jpg"
+ },
+ {
+  "name": "Data viz catalogue",
+  "url": "https://datavizcatalogue.com/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Data Visualisation Catalogue (Severino Ribecca): ~60 chart types with icon, description, anatomy, functions and tools; search by function (comparison, proportion, flow, location…).",
+  "visual_style": "Blue circular icon grid, light lavender background.",
+  "signature": "Consistent chart-type icons + function filter.",
+  "steal_this": "Pick the right chart by function; icons available for purchase for chart-picker slides.",
+  "license_or_price": "Free; icon packs paid.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/dataviz-data-viz-catalogue.jpg"
+ },
+ {
+  "name": "Data viz project",
+  "url": "https://datavizproject.com/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Data Viz Project by Ferdio: 150+ visualisation types filterable by family, input, function, shape, each with real-world examples; '100 Visualizations' book/site.",
+  "visual_style": "Pale grey-blue, red/navy flat chart icons in a tight grid, stevie-sans.",
+  "signature": "Shape-based browsing (radial, linear, grid…).",
+  "steal_this": "Find unusual chart forms (alluvial, radial histogram, pictorial stacked) for distinctive slides.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "100 Visualizations",
+    "url": "https://100.datavizproject.com/",
+    "why": "One dataset, 100 ways"
+   }
+  ],
+  "shot": "shots/dataviz-data-viz-project.jpg"
+ },
+ {
+  "name": "Visual Capitalist",
+  "url": "https://www.visualcapitalist.com/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Visual Capitalist: daily business/economics infographics — rankings, maps, AI race charts (e.g. 'Anthropic vs. OpenAI'), 2027 Global Forecast Series.",
+  "visual_style": "News portal, Noto Serif, bright illustrated infographic thumbnails.",
+  "signature": "Highly illustrated 'Ranked:' and 'Mapped:' infographics.",
+  "steal_this": "Their tall single-chart infographic structure (headline, key stat, chart, source) for one-slide stories — but beware of the busy style.",
+  "license_or_price": "Free (ads); VC+ paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Global Forecast Series",
+    "url": "https://www.visualcapitalist.com/global-forecast-series/",
+    "why": "Annual predictions visualised"
+   }
+  ],
+  "shot": "shots/dataviz-visual-capitalist.jpg"
+ },
+ {
+  "name": "Our World in Data",
+  "url": "https://ourworldindata.org/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Our World in Data: 14,079 charts, 126 topic pages, 37 data explorers, 511 articles on population, health, energy, food, poverty, education, AI; all openly licensed.",
+  "visual_style": "Navy and yellow, Lato/serif headings, many small clean charts.",
+  "signature": "Grapher charts with consistent design, downloadable data and CC-BY.",
+  "steal_this": "Credible data + reusable charts (CC BY) for decks; their line-chart labelling (labels at line ends, no legend).",
+  "license_or_price": "Free, CC BY 4.0.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Data explorers",
+    "url": "https://ourworldindata.org/search",
+    "why": "All charts"
+   }
+  ],
+  "shot": "shots/dataviz-our-world-in-data.jpg"
+ },
+ {
+  "name": "Storytelling with data",
+  "url": "https://www.storytellingwithdata.com/blog",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "storytelling with data (Cole Nussbaumer Knaflic): blog — 'you don't always need to tell a story with data', 'when one deck has to do double duty' (present vs send), 'SWD + AI: present powerfully'; trainings, community challenges.",
+  "visual_style": "White, Proxima Nova, illustrated blog cards with blue accents.",
+  "signature": "Declutter → focus attention with one accent colour → action titles.",
+  "steal_this": "Grey everything, highlight one series; slide title states the takeaway; separate 'presented' vs 'sent' deck versions.",
+  "license_or_price": "Blog free; books/trainings paid.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "when one deck has to do double duty",
+    "url": "https://www.storytellingwithdata.com/blog",
+    "why": "Presenting vs reading decks"
+   }
+  ],
+  "shot": "shots/dataviz-storytelling-with-data.jpg"
+ },
+ {
+  "name": "Data to viz",
+  "url": "https://www.data-to-viz.com/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "From Data to Viz (Yan Holtz): decision tree from data type (numeric, categoric, num+cat, maps, network, time series) to suitable charts, with code links (R/Python/D3), caveats and a poster.",
+  "visual_style": "(Loaded via curl; screenshot not captured.)",
+  "signature": "Caveats section lists common chart mistakes.",
+  "steal_this": "Use the decision tree to justify chart choice; caveats as a pre-flight checklist.",
+  "license_or_price": "Free.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": null
+ },
+ {
+  "name": "Chart.js",
+  "url": "https://www.chartjs.org/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Chart.js 4: open-source canvas charting library — colours plugin, tree-shaking, scale stacking, subtitle, decimation; samples and ecosystem.",
+  "visual_style": "White page, pink/blue/teal default chart colours, Proxima Nova Soft.",
+  "signature": "Simple config, animated canvas charts.",
+  "steal_this": "Quick animated charts in HTML decks — but replace the default pastel palette.",
+  "license_or_price": "Free, MIT.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Samples",
+    "url": "https://www.chartjs.org/docs/latest/samples",
+    "why": "All chart examples"
+   }
+  ],
+  "shot": "shots/dataviz-chart-js.jpg"
+ },
+ {
+  "name": "ECharts examples",
+  "url": "https://echarts.apache.org/examples/en/index.html",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Apache ECharts example gallery: hundreds of interactive charts — line, bar, pie, sankey, sunburst, themeRiver, calendar, chord, custom series, 3D globe/bar/surface, GL scatter/flow.",
+  "visual_style": "Card grid of chart thumbnails, Open Sans.",
+  "signature": "Huge breadth incl. 3D and GL charts, rich animation.",
+  "steal_this": "ThemeRiver, calendar heatmap and globe flows for unusual animated data slides.",
+  "license_or_price": "Free, Apache 2.0.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/dataviz-echarts-examples.jpg"
+ },
+ {
+  "name": "Vega-Lite examples",
+  "url": "https://vega.github.io/vega-lite/examples/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Vega-Lite example gallery: declarative JSON grammar specs for bar, histograms, scatter, line, area/streamgraph, circular, composite marks, layered, multi-view, maps, interactive.",
+  "visual_style": "Docs list.",
+  "signature": "Grammar of graphics in JSON; easy for AI to generate.",
+  "steal_this": "Have Claude write Vega-Lite specs for consistent chart series, export SVG.",
+  "license_or_price": "Free, BSD-3.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "Online editor",
+    "url": "https://vega.github.io/editor/#/examples/vega-lite/bar",
+    "why": "Try specs live"
+   }
+  ],
+  "shot": null
+ },
+ {
+  "name": "RAWGraphs",
+  "url": "https://rawgraphs.io/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "RAWGraphs 2: free open-source web tool (DensityDesign/Calibro/Inmagik) turning spreadsheets into ~30 unconventional chart types (alluvial, bump chart, beeswarm, circle packing, contour, streamgraph, sunburst…) exported as SVG for editing.",
+  "visual_style": "Dark green hero with Crimson Text serif, green accent buttons.",
+  "signature": "Outputs editable vector SVG — made for designers.",
+  "steal_this": "Generate a bump chart or alluvial SVG and finish in Figma/Illustrator for editorial-quality slides.",
+  "license_or_price": "Free, open source (Apache 2.0); data stays in browser.",
+  "cyrillic": null,
+  "featured": [
+   {
+    "name": "App",
+    "url": "https://app.rawgraphs.io/",
+    "why": "Use it now"
+   }
+  ],
+  "shot": "shots/dataviz-rawgraphs.jpg"
+ },
+ {
+  "name": "Highcharts demo",
+  "url": "https://www.highcharts.com/demo/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "Highcharts demos: Core, Stock, Maps, Grid, Dashboards, Gantt; new 'Highcharts Orbit' AI features and React v5.",
+  "visual_style": "Lavender grey with cookie modal, thumbnail grid.",
+  "signature": "Enterprise-grade, accessible interactive charts.",
+  "steal_this": "Gantt and stock demos for business decks.",
+  "license_or_price": "Free for non-commercial; commercial licences paid.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/dataviz-highcharts-demo.jpg"
+ },
+ {
+  "name": "amCharts demos",
+  "url": "https://www.amcharts.com/demos/",
+  "category": "dataviz",
+  "status": "ok",
+  "what": "amCharts 5: 304 live demos — column/bar, line/area, pie, maps (48), stock, Gantt, gauges, radar, hierarchy, timelines, each editable with source.",
+  "visual_style": "Dark header, IBM Plex Sans Black, purple-tinted chart thumbnails.",
+  "signature": "Animated maps and timeline/serpentine charts.",
+  "steal_this": "Animated map drill-downs and timeline charts for web decks.",
+  "license_or_price": "Free with branding link; commercial licence removes it.",
+  "cyrillic": null,
+  "featured": [],
+  "shot": "shots/dataviz-amcharts-demos.jpg"
+ },
+ {
   "name": "Godly → Recent.design",
   "url": "https://recent.design/?ref=godly",
   "category": "inspiration",
@@ -7205,41 +9250,6 @@
   "shot": "shots/web-animation-rive.jpg"
  },
  {
-  "name": "Rive Marketplace (community)",
-  "url": "https://rive.app/marketplace/",
-  "category": "web-animation",
-  "status": "ok",
-  "what": "Rive marketplace of community .riv files, featured/latest/for-hire.",
-  "visual_style": "Dark grey grid of colourful illustrated thumbnails, Orbitron heading, mostly static.",
-  "signature": "Remixable interactive character and icon files to study rigging and state machines.",
-  "steal_this": "Open 'Interactive Icon Set' or character follow files to learn how eye/cursor-follow is rigged.",
-  "license_or_price": "Free and paid files",
-  "cyrillic": null,
-  "featured": [
-   {
-    "name": "Galactic Outlaws",
-    "url": "https://rive.app/@Dimamoiseenko/",
-    "why": "featured title-art"
-   },
-   {
-    "name": "Interactive Character Follow",
-    "url": "https://rive.app/@alinazari/",
-    "why": "cursor-follow rig"
-   },
-   {
-    "name": "Treasure Valley Interactive Map",
-    "url": "https://rive.app/@yaroslavna/",
-    "why": "illustrated interactive map"
-   },
-   {
-    "name": "Interactive Icon Set",
-    "url": "https://rive.app/@gabermonti/",
-    "why": "most-liked icon set"
-   }
-  ],
-  "shot": "shots/web-animation-rive-community.jpg"
- },
- {
   "name": "Theatre.js",
   "url": "https://www.theatrejs.com/",
   "category": "web-animation",
@@ -7814,26 +9824,6 @@
   "cyrillic": null,
   "featured": [],
   "shot": "shots/web-animation-lygia-shader-library.jpg"
- },
- {
-  "name": "ShaderGradient",
-  "url": "https://shadergradient.co/",
-  "category": "web-animation",
-  "status": "ok",
-  "what": "ShaderGradient: tool/plugin for animated 3D shader gradients in Framer, Figma and React.",
-  "visual_style": "Full-bleed hot orange-to-magenta flowing gradient with grain, thin white serif-like '00 Halo' title; per-letter animated headline.",
-  "signature": "Noise-displaced 3D plane/sphere/waterplane gradients with grain, exportable.",
-  "steal_this": "Use a slow-moving grainy gradient (#64b4ff/#5c5c7c/#c8c8c8 'Moove' preset type palette) as a cinematic background loop for title slides.",
-  "license_or_price": "Free (Framer plugin, React package)",
-  "cyrillic": null,
-  "featured": [
-   {
-    "name": "ShaderGradient customizer",
-    "url": "https://shadergradient.co/customize",
-    "why": "try on web"
-   }
-  ],
-  "shot": "shots/web-animation-shadergradient.jpg"
  },
  {
   "name": "Vanta.js",

@@ -88,6 +88,8 @@ h2:first-child{margin-top:0}
 /* лист заказа */
 #tray{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);color:var(--bg);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
 #tray .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#trayItems{max-height:88px;overflow-y:auto}
+#out{height:170px!important;font-size:13px!important}
 #tray .tc{background:color-mix(in srgb,var(--bg) 14%,transparent);border-radius:8px;padding:5px 8px;font-size:13px;display:flex;gap:6px;align-items:center;border:0;color:inherit}
 #tray textarea{width:100%;margin-top:10px;height:96px;border-radius:10px;border:0;padding:10px;font:14px/1.45 Onest,sans-serif;background:var(--bg);color:var(--ink)}
 #tray .btn{background:var(--bg);color:var(--ink)}
@@ -113,6 +115,7 @@ h2:first-child{margin-top:0}
 <div id="tray" hidden>
   <div class="wrap">
     <div class="row" id="trayItems"></div>
+    <textarea id="out" readonly hidden aria-label="Текст брифа"></textarea>
     <textarea id="note" placeholder="Что делаем: тема, для кого, сколько слайдов, срок. Что нравится в выбранном."></textarea>
     <div class="row" style="margin-top:10px">
       <button class="btn acc" id="copy">Скопировать бриф</button>
@@ -182,6 +185,9 @@ const SCENES = [
  {id:'B4',t:'Данные как предметы',img:'bars.jpg',cmd:'atlas3d.py bars --data "12,18,9,27"',d:'3D-столбики, лидер в акцентном цвете.'},
  {id:'B5',t:'Матовое стекло',img:'glass.jpg',cmd:'atlas3d.py glass --transparent',d:'Стеклянные плашки на прозрачном фоне — поверх слайда.'},
  {id:'B6',t:'Бумажный театр',img:'paper.jpg',cmd:'atlas3d.py paper',d:'Слои вырезанной бумаги с настоящими тенями.'},
+ {id:'B7',t:'Телефон со скриншотом',img:'phone.jpg',cmd:'atlas3d.py phone --image экран.png',d:'Ваш настоящий скриншот на экране телефона, студийный свет.'},
+ {id:'B8',t:'Студийный предмет',img:'product.jpg',cmd:'atlas3d.py product',d:'Бутылка/ваза с полосами света на глазури — product shot.'},
+ {id:'B9',t:'Данные стопками монет',img:'coins.jpg',cmd:'atlas3d.py coins --data "8,14,22"',d:'Деньги, бюджет, выручка: число монет = значение.'},
 ];
 const CATS = {presentation:'Презентации','web-animation':'Веб-анимация','motion-principles':'Принципы движения','motion-app':'Моушн-программы','video-code':'Видео кодом','creative-coding':'Креативный код','3d':'3D',studio:'Студии',inspiration:'Галереи и Pinterest',type:'Шрифты',color:'Цвет',illustration:'Иллюстрация',photo:'Фото',dataviz:'Данные',thinking:'Сторителлинг',extra:'Найдено по ходу'};
 /* заголовок и украшение мини-слайда */
@@ -227,18 +233,18 @@ const preview = st => {
 
 /* ─── выбор ─── */
 const label = id => {
-  const all = [...D.styles,...D.ideas,...D.fonts,...D.resources,...MOTION,...EASE,...DATA,...TEXT,...SCENES];
+  const all = [...D.presets,...D.styles,...D.ideas,...D.fonts,...D.resources,...MOTION,...EASE,...DATA,...TEXT,...SCENES];
   const x = all.find(o => o.id === id); return x ? (x.title || x.t || x.name) : id;
 };
 const pickBtn = id => `<button class="pick" data-pick="${id}" aria-pressed="${picked.includes(id)}" aria-label="Выбрать ${id}">${picked.includes(id)?'✓':'+'}</button>`;
 const togglePick = id => {
   picked = picked.includes(id) ? picked.filter(x => x !== id) : [...picked, id];
   store.set('atlas-picked', picked);
-  document.querySelectorAll(`[data-pick="${id}"]`).forEach(b => { const on = picked.includes(id); b.setAttribute('aria-pressed', on); b.textContent = on ? '✓' : '+'; b.closest('.card')?.classList.toggle('sel', on); });
+  document.querySelectorAll(`[data-pick="${id}"]`).forEach(b => { const on = picked.includes(id); b.setAttribute('aria-pressed', on); if (b.classList.contains('pick')) b.textContent = on ? '✓' : '+'; b.closest('.card')?.classList.toggle('sel', on); });
   tray();
 };
 const brief = () => {
-  const groups = [['S','Стиль'],['I','Идея'],['M','Переход'],['E','Кривая'],['D','Данные'],['W','Текст'],['F','Шрифт'],['B','3D'],['R','Референс'],['X','Референс']];
+  const groups = [['P','Набор'],['S','Стиль'],['I','Идея'],['M','Переход'],['E','Кривая'],['D','Данные'],['W','Текст'],['F','Шрифт'],['B','3D'],['R','Референс'],['X','Референс']];
   const lines = ['Бриф из Атласа стилей (design-atlas)'];
   groups.forEach(([p,n]) => picked.filter(id => id[0]===p).forEach(id => {
     const r = D.resources.find(o => o.id===id);
@@ -254,13 +260,24 @@ const tray = () => {
 };
 
 /* ─── вкладки ─── */
-const TABS = [['styles','Стили',()=>D.styles.length],['motion','Движение',()=>MOTION.length+EASE.length+DATA.length+TEXT.length],['ideas','Идеи',()=>D.ideas.length],['fonts','Шрифты',()=>D.fonts.length],['resources','Ресурсы',()=>D.resources.length],['3d','3D',()=>SCENES.length]];
-const tab = () => (location.hash.slice(1) || 'styles');
+const TABS = [['presets','Наборы',()=>D.presets.length],['styles','Стили',()=>D.styles.length],['motion','Движение',()=>MOTION.length+EASE.length+DATA.length+TEXT.length],['ideas','Идеи',()=>D.ideas.length],['fonts','Шрифты',()=>D.fonts.length],['resources','Ресурсы',()=>D.resources.length],['3d','3D',()=>SCENES.length]];
+const tab = () => (location.hash.slice(1) || 'presets');
 const nav = () => $('#tabs').innerHTML = TABS.map(([k,n,c]) => `<a href="#${k}" ${tab()===k?'aria-current="page"':''}>${n}<span>${c()}</span></a>`).join('');
 const match = (...xs) => !query || xs.join(' ').toLowerCase().includes(query);
 const card = (id, top, title, desc, extra='') => `<div class="card${picked.includes(id)?' sel':''}" data-open="${id}" role="button" tabindex="0">${pickBtn(id)}${top}<div class="body"><span class="code">${id}</span><span class="t">${esc(title)}</span>${desc?`<span class="d">${esc(desc)}</span>`:''}${extra}</div></div>`;
 
 const views = {
+  presets(){
+    const list = D.presets.filter(p => match(p.id,p.title,p.when,p.how,...p.codes.map(label)));
+    return `<p style="color:var(--ink2);max-width:72ch;margin:0 0 18px">Готовые сочетания под типовые заказы: стиль, идеи, переходы, шрифты, 3D и референсы. Возьмите набор целиком или отдельные коды — потом поменяйте что угодно.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">${list.map(p => {
+      const st = D.styles.find(s => s.id === p.codes.find(c => c[0]==='S'));
+      return `<div class="card${picked.includes(p.id)?' sel':''}">${pickBtn(p.id)}${st ? preview(st) : ''}<div class="body" style="gap:8px"><span class="code">${p.id}</span><span class="t" style="font-size:18px">${esc(p.title)}</span><span style="color:var(--ink2);font-size:14px">${esc(p.when)}</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${p.codes.map(c => `<button class="chip" style="font-size:12px;padding:4px 8px" data-pick="${c}" aria-pressed="${picked.includes(c)}" title="${esc(label(c))}">${c} · ${esc(String(label(c)).replace(/[«»]/g,'').slice(0,22))}</button>`).join('')}</div>
+      <span style="font-size:14px">${esc(p.how)}</span>
+      <button class="btn" data-takeall="${p.id}" style="align-self:flex-start;margin-top:4px">Взять весь набор</button></div></div>`;
+    }).join('')}</div>`;
+  },
   styles(){
     const list = D.styles.filter(s => match(s.id,s.title,s.when,s.group,s.fonts,s.layout,s.motion));
     const groups = [...new Set(list.map(s => s.group))];
@@ -390,6 +407,7 @@ document.addEventListener('click', e => {
   const p = e.target.closest('[data-pick]');
   if (p) { e.stopPropagation(); togglePick(p.dataset.pick); if (p.closest('#detail')) p.textContent = picked.includes(p.dataset.pick)?'Убрать из брифа':'Добавить в бриф'; return; }
   if (e.target.closest('#closeD')) { $('#detail').hidden = true; return; }
+  const ta = e.target.closest('[data-takeall]'); if (ta) { const p = D.presets.find(x => x.id === ta.dataset.takeall); [p.id, ...p.codes].forEach(c => { if (!picked.includes(c)) togglePick(c); }); render(); return; }
   const lv = e.target.closest('[data-level]'); if (lv) { filt.level = lv.dataset.level || null; render(); return; }
   const ct = e.target.closest('[data-cat]'); if (ct) { filt.cat = ct.dataset.cat || null; filt.more = 0; render(); return; }
   if (e.target.closest('[data-shot]')) { filt.shot = !filt.shot; filt.more = 0; render(); return; }
@@ -407,9 +425,10 @@ document.addEventListener('input', e => {
 });
 let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value.trim().toLowerCase(); render(); }, 150); });
 const flash = t => { $('#copied').textContent = t; setTimeout(() => $('#copied').textContent = '', 2500); };
-$('#copy').onclick = async () => { try { await navigator.clipboard.writeText(brief()); flash('Скопировано — вставьте в чат с Claude'); } catch(err) { $('#note').value = brief(); $('#note').select(); flash('Текст в поле выше — выделите и скопируйте'); } };
-$('#showBrief').onclick = () => { $('#note').value = brief(); $('#note').focus(); $('#note').select(); };
-$('#clear').onclick = () => { picked.forEach(id => document.querySelectorAll(`[data-pick="${id}"]`).forEach(b => { b.setAttribute('aria-pressed', false); b.textContent = '+'; b.closest('.card')?.classList.remove('sel'); })); picked = []; store.set('atlas-picked', []); tray(); };
+const showOut = () => { const o = $('#out'); o.hidden = false; o.value = brief(); o.focus(); o.select(); };
+$('#copy').onclick = async () => { try { await navigator.clipboard.writeText(brief()); flash('Скопировано — вставьте в чат с Claude'); } catch(err) { showOut(); flash('Выделите текст выше и скопируйте'); } };
+$('#showBrief').onclick = () => { const o = $('#out'); if (!o.hidden) { o.hidden = true; return; } showOut(); };
+$('#clear').onclick = () => { picked = []; store.set('atlas-picked', []); render(); tray(); };
 addEventListener('hashchange', () => { $('#detail').hidden = true; render(); scrollTo(0, 0); });
 
 fetch('data.json').then(r => r.json()).then(d => {

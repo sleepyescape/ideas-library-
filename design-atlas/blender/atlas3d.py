@@ -463,8 +463,132 @@ def scene_paper(a):
     camera((0, -13, 2.4), (0, 2, 1.3), lens=50)
 
 
+def image_mat(name, path, strength=1.0, rough=0.08):
+    """Экран: картинка светится сама (emission) + глянцевое стекло сверху (coat)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes['Principled BSDF']
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    if path and os.path.isfile(path):
+        tex.image = bpy.data.images.load(os.path.abspath(path))
+    nt.links.new(tex.outputs['Color'], p.inputs['Base Color'])
+    nt.links.new(tex.outputs['Color'], p.inputs['Emission Color'])
+    p.inputs['Emission Strength'].default_value = strength
+    p.inputs['Roughness'].default_value = rough
+    p.inputs['Coat Weight'].default_value = 1.0
+    p.inputs['Coat Roughness'].default_value = 0.02
+    return m
+
+
+def scene_phone(a):
+    """Телефон с настоящим скриншотом (--image, портрет ~9:19.5) на студийной подложке."""
+    pal = a.palette or ['#E7EEF3', '#FFDB4D', '#21201F', '#FFFFFF']
+    cyclorama(pal[0], rough=0.7)
+    world_color(pal[0], 0.35)
+    W, H, T = 0.78, 1.64, 0.085
+    piv = bpy.data.objects.new('PhonePivot', None)
+    bpy.context.collection.objects.link(piv)
+    body = add('cube', loc=(0, 0, 0), size=1, scale=(W, T, H))
+    smooth(body, bevel=0.1, segments=10)
+    assign(body, mat('alu', '#2A2B2F', rough=0.32, metal=1.0, bump=0.02, bump_scale=300))
+    glass = add('cube', loc=(0, -T / 2 - 0.001, 0), size=1, scale=(W - 0.02, 0.004, H - 0.02))
+    smooth(glass, bevel=0.002, segments=2)
+    assign(glass, mat('black', '#050506', rough=0.05, coat=1.0))
+    scr = add('plane', loc=(0, -T / 2 - 0.004, 0), rot=(90, 0, 0), size=1, scale=(W - 0.06, H - 0.06, 1))
+    assign(scr, image_mat('screen', a.image, strength=0.55))
+    isl = add('cube', loc=(0, -T / 2 - 0.0065, H / 2 - 0.07), size=1, scale=(0.2, 0.002, 0.055))
+    smooth(isl, bevel=0.027, segments=8)
+    assign(isl, mat('isl', '#000000', rough=0.2))
+    for o in (body, glass, scr, isl):
+        o.parent = piv
+    piv.location = (0, 0, H / 2 + 0.25)
+    piv.rotation_euler = Euler((math.radians(-8), math.radians(4), math.radians(-18)))
+    # подставка-шайба и предметы-акценты
+    disc = add('cylinder', loc=(0, 0.1, 0.12), radius=1.1, depth=0.24, vertices=96)
+    assign(smooth(disc, bevel=0.03, segments=4), mat('disc', pal[1], rough=0.45, bump=0.03))
+    s = add('uv_sphere', loc=(1.25, -0.6, 0.28), radius=0.28, segments=48, ring_count=24)
+    assign(smooth(s), mat('ball', pal[3], rough=0.35, coat=0.4))
+    area_light('Key', (-3.5, -4, 4.5), (50, 0, -40), 3, 650, '#FFF1E0')
+    area_light('Strip', (2.5, -2.5, 2.2), (70, 0, 45), 4, 250, '#FFFFFF', size_y=0.25)
+    area_light('Rim', (0, 4, 3.5), (-60, 0, 180), 4, 500, '#DDE8FF')
+    camera((0.7, -5.9, 1.75), (0.2, 0, 1.12), lens=60, dof=5.9, fstop=4)
+
+
+def lathe(profile, name, segments=96):
+    """Тело вращения по профилю [(радиус, высота), …] — бутылки, вазы, чашки."""
+    bm = bmesh.new()
+    vs = [bm.verts.new((r, 0, z)) for r, z in profile]
+    for i in range(len(vs) - 1):
+        bm.edges.new((vs[i], vs[i + 1]))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    sc = o.modifiers.new('Screw', 'SCREW')
+    sc.steps = sc.render_steps = segments
+    sc.use_merge_vertices = True
+    sc.use_normal_calculate = True
+    o.modifiers.new('Sub', 'SUBSURF').render_levels = 2
+    return o
+
+
+def scene_product(a):
+    """Студийный предмет (product shot): бутылка/ваза с полосами света на глазури."""
+    pal = a.palette or ['#D9D4CC', '#B98A5E', '#2B2A28', '#F2EDE4']
+    cyclorama(pal[0], rough=0.8)
+    world_color(pal[0], 0.2)
+    prof = [(0.0, 0.0), (0.55, 0.0), (0.62, 0.05), (0.64, 0.9), (0.6, 1.25), (0.38, 1.6), (0.22, 1.85),
+            (0.21, 2.25), (0.25, 2.3), (0.25, 2.38), (0.0, 2.38)]
+    b = lathe(prof, 'Bottle')
+    b.location = (0.2, 0, 0.4)
+    assign(b, mat('glaze', pal[1], rough=0.18, coat=0.8, bump=0.03, bump_scale=60))
+    for p in b.data.polygons:
+        p.use_smooth = True
+    plinth = add('cylinder', loc=(0.2, 0, 0.2), radius=1.15, depth=0.4, vertices=128)
+    assign(smooth(plinth, bevel=0.02, segments=4), mat('stone', pal[3], rough=0.7, bump=0.15, bump_scale=30))
+    cup = lathe([(0.0, 0.0), (0.38, 0.0), (0.42, 0.04), (0.44, 0.55), (0.40, 0.55), (0.38, 0.06), (0.0, 0.06)], 'Cup')
+    cup.location = (-1.25, -0.55, 0.0)
+    assign(cup, mat('cupm', pal[2], rough=0.45, coat=0.3, bump=0.05, bump_scale=80))
+    for p in cup.data.polygons:
+        p.use_smooth = True
+    area_light('StripL', (-2.2, -1.6, 1.8), (90, 0, -55), 0.35, 260, '#FFFFFF', size_y=4)
+    area_light('StripR', (2.6, -1.4, 1.8), (90, 0, 60), 0.35, 200, '#FFF1E0', size_y=4)
+    area_light('Top', (0, -1, 5), (10, 0, 0), 3, 300, '#FFFFFF')
+    area_light('Rim', (0, 4, 3), (-65, 0, 180), 3, 400, '#FFE9D2')
+    camera((0.4, -13.5, 2.2), (-0.3, 0, 1.45), lens=70, dof=13.5, fstop=8)
+
+
+def scene_coins(a):
+    """Данные стопками монет: значения --data = число монет; подпись под стопкой."""
+    pal = a.palette or ['#1E2A25', '#D9B45A', '#F2EDE4', '#2E4A3A']
+    vals = [int(float(v)) for v in a.data.split(',')]
+    font = a.font or os.path.join(os.path.dirname(__file__), 'fonts', 'Onest-800.ttf')
+    random.seed(a.seed)
+    cyclorama(pal[0], rough=0.6)
+    world_color(pal[0], 0.15)
+    gold = mat('gold', pal[1], rough=0.28, metal=1.0, bump=0.08, bump_scale=150)
+    n, mx = len(vals), max(vals)
+    scale = min(1.0, 22 / mx)
+    for i, v in enumerate(vals):
+        x = (i - (n - 1) / 2) * 1.35
+        cnt = max(1, round(v * scale))
+        for k in range(cnt):
+            c = add('cylinder', loc=(x + random.uniform(-.03, .03), random.uniform(-.03, .03), 0.04 + k * 0.081),
+                    rot=(random.uniform(-1.2, 1.2), random.uniform(-1.2, 1.2), random.uniform(0, 360)),
+                    radius=0.5, depth=0.075, vertices=64)
+            assign(smooth(c, bevel=0.012, segments=3), gold)
+        lbl = text_obj('%g' % v, font, size=0.5, extrude=0.03, bevel=0.005, loc=(x, -0.95, 0.3), rot=(70, 0, 0))
+        assign(lbl, mat('lbl%d' % i, pal[2], rough=0.6))
+    area_light('Key', (-4, -5, 6), (45, 0, -35), 3, 1200, '#FFE9C9')
+    area_light('Strip', (4, -3, 2.5), (75, 0, 55), 0.4, 300, '#FFFFFF', size_y=6)
+    area_light('Rim', (0, 5, 4), (-60, 0, 180), 5, 600, '#CFE3FF')
+    camera((2.2, -9.5, 4.6), (0, 0, 0.9), lens=55, dof=9.8, fstop=4)
+
+
 SCENES = {'clay': scene_clay, 'iso': scene_iso, 'glass': scene_glass,
-          'type': scene_type, 'bars': scene_bars, 'paper': scene_paper}
+          'type': scene_type, 'bars': scene_bars, 'paper': scene_paper,
+          'phone': scene_phone, 'product': scene_product, 'coins': scene_coins}
 
 
 def turntable(frames):
@@ -495,6 +619,7 @@ def main(argv):
     ap.add_argument('--font', default=None)
     ap.add_argument('--material', default='ceramic', choices=['ceramic', 'chrome', 'clay'])
     ap.add_argument('--data', default='12,18,9,27,35,22')
+    ap.add_argument('--image', default=None, help='картинка для экрана (сцена phone)')
     ap.add_argument('--frames', type=int, default=0)
     ap.add_argument('--transparent', action='store_true')
     a = ap.parse_args(argv)
