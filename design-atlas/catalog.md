@@ -1,6 +1,6 @@
 # Каталог изученных ресурсов
 
-Всего **628**: прочитано полностью 591, частично 28, недоступно 9. Каждый открыт в браузере; описания — по тому, что было на странице. Скриншоты — в `research/shots/`, полные записи — `catalog.json`.
+Всего **637**: прочитано полностью 598, частично 30, недоступно 9. Каждый открыт в браузере; описания — по тому, что было на странице. Скриншоты — в `research/shots/`, полные записи — `catalog.json`.
 
 Колонки: **что это** · **приём, который стоит взять** · лицензия/цена · кириллица.
 
@@ -623,7 +623,7 @@
 | [Device frames (Facebook)](https://www.meta.com/design-at-meta/) ⚠️ [📷](research/shots/photo-device-frames-facebook.jpg) | Design at Meta hub (blog, teams, tools, technologies); the classic Facebook Design 'Devices' frames page now redirects here. | Check the Tools section for device frames; otherwise use Shots.so / LS Graphics. | Free. |  |
 
 <a id="dataviz"></a>
-## Визуализация данных (49)
+## Визуализация данных (51)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -676,9 +676,11 @@
 | [FlowingData](https://flowingdata.com/) [📷](research/shots/dataviz-flowingdata.jpg) | FlowingData (Nathan Yau): daily dataviz links and own projects — Dec 2026 'Warren Buffett life told through WSJ headlines', NBA heat index, data centers from a… | Steady stream of fresh references; member tutorials for R/D3 techniques. | Free posts; membership for tutorials. |  |
 | [Isotype (Wikipedia)](https://en.wikipedia.org/wiki/Isotype_(picture_language)) | Wikipedia article on Isotype (International System of Typographic Picture Education), Otto & Marie Neurath and Gerd Arntz, Vienna 1920s: principles of pictoria… | Isotype rule: count with repeated identical icons, never scale icons; Gerd Arntz pictogram style for flat, timeless infographics. | Free (CC BY-SA text). |  |
 | [Noun Project](https://thenounproject.com/) [📷](research/shots/dataviz-noun-project.jpg) | Noun Project: 10M icons and photos 'made by humans' — SVG/PNG, Noun Studio icon generator, PowerPoint/Office add-in, Figma plugins, API. | Use 'Icons for PowerPoint' add-in; filter by one creator/style for consistency. | Free with attribution; Icon Pro subscription for… |  |
+| [Alberto Cairo](https://www.albertocairo.com/) [📷](research/shots/dataviz-alberto-cairo.jpg) | Alberto Cairo's site (University of Miami; author of The Functional Art, The Truthful Art, How Charts Lie): latest book 'The Art of Insight: How Great Visualiz… | 'How Charts Lie' checklist (truncated axes, cherry-picked ranges, area distortions) as a QA pass for every chart slide. | Free site; books paid. |  |
+| [Junk charts](https://www.junkcharts.com/) [📷](research/shots/dataviz-junk-charts.jpg) | Junk Charts by Kaiser Fung (blogging since 2006): critiques and remakes of published charts — recent posts 'Speak loudly', 'Maps of red-blue splits', 'Aligning… | Before designing a chart slide, write the question it answers; then check data and visual both serve it (Trifecta). | Free. |  |
 
 <a id="thinking"></a>
-## Сторителлинг и мышление (41)
+## Сторителлинг и мышление (48)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -723,3 +725,10 @@
 | [Klaus look (SPA Studios)](https://thespastudios.com/en/) [📷](research/shots/thinking-klaus-look-spa-studios.jpg) | The SPA Studios (Madrid, Sergio Pablos): award-winning feature animation studio behind 'Klaus' — 2D animation with volumetric lighting that makes hand-drawn ch… | Warm rim light and soft volumetric shading on flat illustrations for premium 2D motion. | Free. |  |
 | [Frameset](https://frameset.app/search) [📷](research/shots/thinking-frameset.jpg) | Frame Set: visual reference search for film & video — natural-language search ('a bedroom bathed in green glow of an alarm clock'), similar frames/motions, fil… | Build cinematography/lighting moodboards for video and title sequences. | Free search; paid plans for full access. |  |
 | [Movie barcode / colors of film](https://www.thecolorsofmotion.com/) [📷](research/shots/thinking-movie-barcode-colors-of-film.jpg) | The Colors of Motion: movie barcodes — average colour of each frame stacked into a timeline print (12 Angry Men, 2001, 28 Days Later…); searchable by title/dir… | Extract palettes from a film's barcode for deck palettes; barcode as a data-art divider. | Free to explore; prints paid. |  |
+| [Edward Tufte PowerPoint essay](https://www.edwardtufte.com/notebook/new-edition-of-the-cognitive-style-of-powerpoint/) ⚠️ [📷](research/shots/thinking-edward-tufte-powerpoint-essay.jpg) | Edward Tufte's notebook note (Oct 2003) on the new edition of 'The Cognitive Style of PowerPoint: Pitching Out Corrupts Within' — critique of bullet-outline co… | For analytical decks, give a dense one-page handout; avoid nested bullets; put key evidence on the slide not in hierarchy. | Note free; booklet paid. |  |
+| [Garr Reynolds Presentation Zen](https://presentationzen.com/blog) [📷](research/shots/thinking-garr-reynolds-presentation-zen.jpg) | Presentation Zen blog (Garr Reynolds, Nara, Japan; 20+ years): e.g. 'Presentation lessons from Steve Martin' (stand-up comedy lessons), Zen design principles:… | Kanso/simplicity: full-bleed photo + few words; rehearse like a comedian. | Free blog; books paid. |  |
+| [Lawrence Lessig style](https://ethos3.com/designstyles-and-approachespresenting-lessig-way/) [📷](research/shots/thinking-lawrence-lessig-style.jpg) | Ethos3 'Presenting the Lessig Way' (Scott Schwertly): Lessig's style combines Takahashi (text only) and Godin (image only) — very many slides, one word/phrase/… | For keynotes: cut text into single phrases timed to speech; black slides, white type, occasional image punch. | Free. |  |
+| [TED slides tips](https://www.ted.com/ideas/6-dos-and-donts-for-next-level-slides-from-a-ted-presentation-expert/) [📷](research/shots/thinking-ted-design-guidelines.jpg) | ideas.ted.com '6 dos and don'ts for next-level slides' (Amanda Miller, 2019) with real before/after slides: keep slides simple, choose colours and fonts with c… | Replace cliché stock (handshakes, puzzle pieces) with metaphorical nature/real photos; one message per slide; strong sans font. | Free. |  |
+| [Airbnb pitch deck (Slidebean)](https://slidebean.com/blog/airbnb-pitch-deck) [📷](research/shots/thinking-airbnb-pitch-deck-slidebean.jpg) | Slidebean 'AirBnb Pitch Deck: Teardown and Redesign': the 2009 deck (recovered from Blecharczyk's 2011 Startup Bootcamp talk) used to raise ~$600K (Sequoia, Y… | Competition 2×2 (cheap↔expensive, offline↔online) and three-circle market sizing as reusable slide patterns. | Free (email for download). |  |
+| [Grid systems (Vignelli canon)](https://www.rit.edu/vignellicenter/sites/rit.edu.vignellicenter/files/documents/The%20Vignelli%20Canon.pdf) | The Vignelli Canon (Massimo Vignelli, 2009 PDF, 4 MB): his guidelines on semantics, syntactics, pragmatics, discipline, appropriateness, ambiguity, grids, marg… | Limit a deck to 1–2 typefaces and 2–3 sizes; use a strict grid with generous margins; red as the single accent. | Free PDF (distributed by Vignelli/RIT); print edi… |  |
+| [Trends: Envato design trends](https://elements.envato.com/learn/c/design/trends) ⚠️ [📷](research/shots/thinking-trends-envato-design-trends.jpg) | Envato Blog 'Design Trends' category — articles on yearly design trends; Envato's Creative Trends 2026 (per search) cited rising searches for distorted graphic… | Use 'imperfection' trends (film grain, motion blur, lo-fi) to argue for anti-AI texture in decks. | Free. |  |
