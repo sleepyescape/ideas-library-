@@ -1,0 +1,739 @@
+category	name	url
+web-animation	GSAP	https://gsap.com
+web-animation	GSAP Showcase	https://gsap.com/showcase/
+web-animation	GSAP ScrollTrigger demos	https://gsap.com/scroll/
+web-animation	Motion (ex Framer Motion)	https://motion.dev
+web-animation	Motion examples	https://examples.motion.dev
+web-animation	Anime.js	https://animejs.com
+web-animation	LottieFiles	https://lottiefiles.com
+web-animation	Rive	https://rive.app
+web-animation	Rive community	https://rive.app/community/
+web-animation	Theatre.js	https://www.theatrejs.com
+web-animation	three.js	https://threejs.org
+web-animation	three.js examples	https://threejs.org/examples/
+web-animation	React Three Fiber	https://r3f.docs.pmnd.rs
+web-animation	Drei helpers	https://drei.docs.pmnd.rs
+web-animation	Spline	https://spline.design
+web-animation	Unicorn Studio	https://www.unicorn.studio
+web-animation	PixiJS	https://pixijs.com
+web-animation	OGL	https://oframe.github.io/ogl/
+web-animation	Lenis smooth scroll	https://lenis.darkroom.engineering
+web-animation	Barba.js	https://barba.js.org
+web-animation	Swup	https://swup.js.org
+web-animation	Splitting.js	https://splitting.js.org
+web-animation	AutoAnimate	https://auto-animate.formkit.com
+web-animation	Popmotion	https://popmotion.io
+web-animation	mo.js	https://mojs.github.io
+web-animation	React Spring	https://www.react-spring.dev
+web-animation	Vivus SVG drawing	https://maxwellito.github.io/vivus/
+web-animation	KUTE.js	https://thednp.github.io/kute.js/
+web-animation	Flubber shape morph	https://github.com/veltman/flubber
+web-animation	Locomotive Scroll	https://scroll.locomotive.ca
+web-animation	Curtains.js	https://www.curtainsjs.com
+web-animation	Babylon.js	https://www.babylonjs.com
+web-animation	PlayCanvas	https://playcanvas.com
+web-animation	A-Frame	https://aframe.io
+web-animation	p5.js	https://p5js.org
+web-animation	Paper.js	http://paperjs.org
+web-animation	Two.js	https://two.js.org
+web-animation	SVG.js	https://svgjs.dev
+web-animation	Zdog	https://zdog.xyz
+web-animation	Matter.js	https://brm.io/matter-js/
+web-animation	Rapier physics	https://rapier.rs
+web-animation	Animate.css	https://animate.style
+web-animation	View Transitions API (Chrome)	https://developer.chrome.com/docs/web-platform/view-transitions
+web-animation	Scroll-driven animations	https://scroll-driven-animations.style
+web-animation	Tweakpane	https://tweakpane.github.io/docs/
+web-animation	LYGIA shader library	https://lygia.xyz
+web-animation	ShaderGradient	https://shadergradient.co
+web-animation	Vanta.js	https://www.vantajs.com
+web-animation	tsParticles	https://particles.js.org
+web-animation	TypeIt	https://www.typeitjs.com
+web-animation	Typed.js	https://mattboldt.github.io/typed.js/
+web-animation	Motion One / Motion Primitives	https://motion-primitives.com
+web-animation	Magic UI	https://magicui.design
+web-animation	Aceternity UI	https://ui.aceternity.com
+web-animation	React Bits	https://reactbits.dev
+web-animation	Animata	https://animata.design
+web-animation	Cult UI	https://www.cult-ui.com
+web-animation	shadcn/ui	https://ui.shadcn.com
+web-animation	Uiverse	https://uiverse.io
+web-animation	Animista	https://animista.net
+web-animation	Hover.css	https://ianlunn.github.io/Hover/
+web-animation	Codrops Hover effects collections	https://tympanus.net/codrops/tag/hover/
+web-animation	Hyperframes	https://hyperframes.dev
+web-animation	Subframe Motion	https://www.subframe.com/motion
+web-animation	Motion.page	https://motion.page
+web-animation	Webflow Interactions showcase	https://webflow.com/made-in-webflow
+web-animation	Framer templates	https://www.framer.com/marketplace/
+web-animation	Phosphor icons	https://phosphoricons.com
+web-animation	Lucide icons	https://lucide.dev
+web-animation	useAnimations	https://useanimations.com
+web-animation	Lordicon animated icons	https://lordicon.com
+web-animation	Icons8 animated	https://icons8.com/animated-icons
+presentation	reveal.js	https://revealjs.com
+presentation	Slidev	https://sli.dev
+presentation	Spectacle	https://commerce.nearform.com/open-source/spectacle/
+presentation	impress.js	https://impress.js.org
+presentation	Marp	https://marp.app
+presentation	Pitch	https://pitch.com
+presentation	Pitch templates	https://pitch.com/templates
+presentation	Pitch blog creative decks	https://pitch.com/blog/9-creative-presentation-designs-dribbble-playoff
+presentation	Gamma	https://gamma.app
+presentation	Tome	https://tome.app
+presentation	Beautiful.ai	https://www.beautiful.ai
+presentation	Prezi	https://prezi.com
+presentation	Canva presentations	https://www.canva.com/presentations/
+presentation	Figma Slides	https://www.figma.com/slides/
+presentation	Apple Keynote	https://www.apple.com/keynote/
+presentation	Ludus	https://www.ludus.one
+presentation	Storydoc	https://www.storydoc.com
+presentation	Google Slides	https://workspace.google.com/products/slides/
+presentation	PowerPoint Morph transition	https://support.microsoft.com/en-us/office/use-the-morph-transition-in-powerpoint-8dd1c7b2-b935-44f5-a74c-741d8d9244ea
+presentation	Slidesgo	https://slidesgo.com
+presentation	SlidesCarnival	https://www.slidescarnival.com
+presentation	Pitchdeck.design	https://www.pitchdeck.design
+presentation	Best Pitch Deck	https://bestpitchdeck.com
+presentation	Pitch deck hunt	https://www.pitchdeckhunt.com
+presentation	Alexander Jarvis pitch deck library	https://www.alexanderjarvis.com/pitch-deck-library/
+presentation	Presentation Zen	https://www.presentationzen.com
+presentation	Duarte resources	https://www.duarte.com/resources/
+presentation	Superside presentation ideas	https://www.superside.com/blog/creative-presentation-ideas
+presentation	Cubicle Ninjas winning PPT	https://cubicleninjas.com/winning-powerpoint-samples/
+presentation	EpicPxls presentation examples	https://www.epicpxls.com/presentation-design-examples
+presentation	Visme examples	https://visme.co/blog/presentation-examples/
+presentation	SlideShare	https://www.slideshare.net
+presentation	Speaker Deck	https://speakerdeck.com
+presentation	Deckset	https://www.deckset.com
+presentation	Ink & Pixel deck agency	https://www.24slides.com
+presentation	Behance presentation design	https://www.behance.net/search/projects/presentation%20design
+presentation	Dribbble presentation	https://dribbble.com/tags/presentation
+presentation	Pinterest presentation layout	https://www.pinterest.com/search/pins/?q=presentation%20layout
+presentation	Apple event keynotes	https://www.apple.com/apple-events/
+presentation	Stripe Sessions	https://stripe.com/sessions
+presentation	Linear method	https://linear.app/method
+video-code	Remotion	https://www.remotion.dev
+video-code	Remotion showcase	https://www.remotion.dev/showcase
+video-code	Motion Canvas	https://motioncanvas.io
+video-code	Revideo	https://re.video
+video-code	Manim Community	https://www.manim.community
+video-code	Editframe	https://www.editframe.com
+video-code	Shotstack	https://shotstack.io
+video-code	Etro	https://etrojs.dev
+video-code	Theatre.js studio	https://www.theatrejs.com/docs/latest
+video-code	Puppeteer screen recorder	https://pptr.dev
+video-code	ffmpeg filters	https://ffmpeg.org/ffmpeg-filters.html
+motion-app	After Effects	https://www.adobe.com/products/aftereffects.html
+motion-app	Cavalry	https://cavalry.scenegroup.co
+motion-app	Jitter	https://jitter.video
+motion-app	Jitter templates	https://jitter.video/templates/
+motion-app	Fusion	https://www.blackmagicdesign.com/products/fusion
+motion-app	DaVinci Resolve	https://www.blackmagicdesign.com/products/davinciresolve
+motion-app	Natron	https://natrongithub.github.io
+motion-app	Kdenlive	https://kdenlive.org
+motion-app	Shotcut	https://www.shotcut.org
+motion-app	Glaxnimate	https://glaxnimate.mattbas.org
+motion-app	Synfig	https://www.synfig.org
+motion-app	OpenToonz	https://opentoonz.github.io/e/
+motion-app	Krita animation	https://krita.org
+motion-app	Inkscape	https://inkscape.org
+motion-app	Moho	https://moho.lostmarble.com
+motion-app	Toon Boom Harmony	https://www.toonboom.com/products/harmony
+motion-app	Procreate Dreams	https://procreate.com/dreams
+motion-app	Linearity Move	https://www.linearity.io/move/
+motion-app	Haiku Animator	https://www.haikuanimator.com
+motion-app	SVGator	https://www.svgator.com
+motion-app	Motion Array	https://motionarray.com
+motion-app	Motion VFX	https://www.motionvfx.com
+motion-app	Envato elements motion	https://elements.envato.com/after-effects-project-files
+motion-app	Mixkit	https://mixkit.co
+motion-app	Pexels videos	https://www.pexels.com/videos/
+motion-app	Coverr	https://coverr.co
+motion-app	Freesound	https://freesound.org
+motion-app	Uppbeat music	https://uppbeat.io
+motion-app	Pixabay music	https://pixabay.com/music/
+3d	Blender	https://www.blender.org
+3d	Blender demo files	https://www.blender.org/download/demo-files/
+3d	Blender manual EEVEE	https://docs.blender.org/manual/en/latest/render/eevee/index.html
+3d	Blender manual Cycles	https://docs.blender.org/manual/en/latest/render/cycles/index.html
+3d	Blender Geometry Nodes	https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/index.html
+3d	Blender Grease Pencil	https://docs.blender.org/manual/en/latest/grease_pencil/index.html
+3d	Blender Python API	https://docs.blender.org/api/current/
+3d	Blender Studio	https://studio.blender.org
+3d	Blender Studio films	https://studio.blender.org/films/
+3d	Blender Guru	https://www.blenderguru.com
+3d	Blender Guru YouTube	https://www.youtube.com/@blenderguru
+3d	Polyfjord YouTube	https://www.youtube.com/@Polyfjord
+3d	Ducky 3D YouTube	https://www.youtube.com/@Ducky3D
+3d	Default Cube YouTube	https://www.youtube.com/@DefaultCube
+3d	Ian Hubert YouTube	https://www.youtube.com/@IanHubert2
+3d	CG Boost	https://www.cgboost.com
+3d	Joey Carlino YouTube	https://www.youtube.com/@JoeyCarlino
+3d	Erindale geometry nodes	https://www.youtube.com/@Erindale
+3d	Bad Normals	https://www.youtube.com/@BadNormals
+3d	CG Cookie	https://cgcookie.com
+3d	BlenderNation	https://www.blendernation.com
+3d	Superhive (Blender Market)	https://superhivemarket.com
+3d	Poly Haven	https://polyhaven.com
+3d	Poly Haven HDRIs	https://polyhaven.com/hdris
+3d	ambientCG	https://ambientcg.com
+3d	BlenderKit	https://www.blenderkit.com
+3d	Sketchfab	https://sketchfab.com
+3d	Quaternius	https://quaternius.com
+3d	Kenney assets	https://kenney.nl/assets
+3d	Textures.com	https://www.textures.com
+3d	3DTextures.me	https://3dtextures.me
+3d	cgbookcase	https://www.cgbookcase.com
+3d	Fab	https://www.fab.com
+3d	Blend Swap	https://www.blendswap.com
+3d	CGTrader free	https://www.cgtrader.com/free-3d-models
+3d	ShareTextures	https://www.sharetextures.com
+3d	Poliigon	https://www.poliigon.com
+3d	Megascans	https://quixel.com/megascans
+3d	KitBash3D	https://kitbash3d.com
+3d	Greyscalegorilla	https://greyscalegorilla.com
+3d	HDRMaps	https://hdrmaps.com
+3d	Substance 3D	https://www.adobe.com/products/substance3d.html
+3d	Marmoset Toolbag	https://marmoset.co/toolbag/
+3d	KeyShot	https://www.keyshot.com
+3d	Womp	https://www.womp.com
+3d	Vectary	https://www.vectary.com
+3d	Mixamo	https://www.mixamo.com
+3d	Houdini	https://www.sidefx.com
+3d	Cinema 4D	https://www.maxon.net/en/cinema-4d
+3d	Redshift	https://www.maxon.net/en/redshift
+3d	Octane	https://home.otoy.com/render/octane-render/
+3d	Cascadeur	https://cascadeur.com
+3d	80 Level	https://80.lv
+3d	ArtStation	https://www.artstation.com
+3d	Behance 3D art	https://www.behance.net/galleries/3d-art
+3d	Polycount	https://polycount.com
+3d	Smooth3D? Spline community	https://app.spline.design/community
+3d	Gaussian splatting viewer (SuperSplat)	https://superspl.at
+3d	Luma AI captures	https://lumalabs.ai
+3d	Polycam	https://poly.cam
+3d	Model viewer (Google)	https://modelviewer.dev
+3d	glTF viewer	https://gltf-viewer.donmccurdy.com
+3d	Physical Starlight & Atmosphere	https://www.blendermarket.com/products/physical-starlight-and-atmosphere
+3d	Flip Fluids	https://flipfluids.com
+3d	Molecular Nodes	https://bradyajohnston.github.io/MolecularNodes/
+3d	BlenderGIS	https://github.com/domlysz/BlenderGIS
+3d	Blosm (city models)	https://prochitecture.com/blender-osm/
+3d	Botaniq	https://botaniq.xyz
+3d	Scatter (Geo-Scatter)	https://www.geoscatter.com
+3d	Extreme PBR	https://superhivemarket.com/products/extreme-pbr-nexttgen
+3d	AgX color management	https://github.com/sobotka/AgX
+3d	Fspy camera matching	https://fspy.io
+3d	Stop Motion Obsession	https://www.stopmotionanimation.com
+studio	Buck	https://buck.co
+studio	ManvsMachine	https://mvsm.com
+studio	Tendril	https://tendril.studio
+studio	Oddfellows	https://oddfellows.tv
+studio	Ordinary Folk	https://ordinaryfolk.co
+studio	Giant Ant	https://www.giantant.ca
+studio	Animade	https://www.animade.tv
+studio	GMUNK	https://gmunk.com
+studio	Zeitguised	https://www.zeitguised.com
+studio	Territory Studio	https://territorystudio.com
+studio	Elastic	https://elastic.tv
+studio	Psyop	https://www.psyop.com
+studio	Collins	https://www.wearecollins.com
+studio	Pentagram	https://www.pentagram.com
+studio	Studio Dumbar/DEPT	https://studiodumbar.com
+studio	Koto	https://koto.studio
+studio	DixonBaxi	https://dixonbaxi.com
+studio	Instrument	https://www.instrument.com
+studio	Active Theory	https://activetheory.net
+studio	Lusion	https://lusion.co
+studio	Resn	https://resn.co.nz
+studio	Locomotive	https://locomotive.ca
+studio	Immersive Garden	https://immersive-g.com
+studio	Makemepulse	https://makemepulse.com
+studio	Darkroom Engineering	https://darkroom.engineering
+studio	Hello Monday / DEPT	https://www.hellomonday.com
+studio	The Mill	https://www.themill.com
+studio	Blinkink	https://blinkink.co.uk
+studio	Aardman	https://www.aardman.com
+studio	Cartoon Saloon	https://www.cartoonsaloon.ie
+studio	Golden Wolf	https://goldenwolf.tv
+studio	Nexus Studios	https://nexusstudios.com
+studio	Studio AKA	https://studioaka.co.uk
+studio	Moth Studio	https://www.mothcollective.com
+studio	Hornet	https://hornet.studio
+studio	Gunner	https://gunner.work
+studio	Royale	https://weareroyale.com
+studio	Imaginary Forces	https://www.imaginaryforces.com
+studio	Prologue	https://prologue.com
+studio	Elastic title sequences	https://elastic.tv/projects
+studio	Sarofsky	https://sarofsky.com
+studio	Nathan Love	https://nathanlove.com
+studio	Not Real	https://notreal.studio
+studio	Panoply	https://panoply.co.uk
+studio	Slanted Studios	https://slantedstudios.com
+studio	Kurz Gesagt	https://kurzgesagt.org
+studio	Vox video graphics	https://www.vox.com/videos
+studio	Aesop / Tendril? Abstract	https://www.abstract.studio
+studio	Rauno Freiberg	https://rauno.me
+studio	Emil Kowalski	https://emilkowal.ski
+studio	Paco Coursey	https://paco.me
+studio	Vercel design	https://vercel.com/design
+studio	Linear	https://linear.app
+studio	Stripe	https://stripe.com
+studio	Apple	https://www.apple.com
+studio	Teenage Engineering	https://teenage.engineering
+studio	Nothing	https://nothing.tech
+studio	Yandex design	https://yandex.ru/company/
+studio	Art. Lebedev Studio	https://www.artlebedev.ru
+studio	Red Keds	https://redkeds.com
+studio	Shuka Design	https://shuka.design
+studio	Suprematika	https://suprematika.ru
+studio	Ony Agency	https://ony.ru
+studio	Plenum Brand Consultancy	https://plenum.ru
+studio	Bang Bang Education	https://bangbangeducation.ru
+studio	Skillbox design blog	https://skillbox.ru/media/design/
+studio	Tinkoff/T-Bank design	https://t-bank.design?
+studio	Yandex Praktikum design	https://practicum.yandex.ru/designer/
+studio	Sber design	https://www.sberbank.com/ru/designsystem
+studio	Kontur Guides	https://guides.kontur.ru
+studio	Ozon design	https://ozon.design
+studio	VK design	https://vk.design
+studio	Studio Mitroshkin? Mitroshkin Studio	https://mitroshkin.studio
+studio	Kotyaz? skip	https://www.behance.net/search/projects?search=russian%20branding
+motion-principles	Material 3 motion	https://m3.material.io/styles/motion/overview
+motion-principles	Apple HIG motion	https://developer.apple.com/design/human-interface-guidelines/motion
+motion-principles	Carbon motion	https://carbondesignsystem.com/elements/motion/overview/
+motion-principles	IBM motion	https://www.ibm.com/design/language/animation/
+motion-principles	Fluent motion	https://fluent2.microsoft.design/motion
+motion-principles	Easings.net	https://easings.net
+motion-principles	cubic-bezier.com	https://cubic-bezier.com
+motion-principles	UX in Motion manifesto	https://medium.com/ux-in-motion/creating-usability-with-motion-the-ux-in-motion-manifesto-a87a4584ddc
+motion-principles	12 principles (School of Motion)	https://www.schoolofmotion.com/blog/12-principles-of-animation
+motion-principles	School of Motion	https://www.schoolofmotion.com
+motion-principles	Emil Kowalski great animations	https://emilkowal.ski/ui/great-animations
+motion-principles	Josh Comeau CSS transitions	https://www.joshwcomeau.com/animation/css-transitions/
+motion-principles	Josh Comeau springs	https://www.joshwcomeau.com/animation/a-friendly-introduction-to-spring-physics/
+motion-principles	NN/g animation usability	https://www.nngroup.com/articles/animation-usability/
+motion-principles	Val Head	https://valhead.com
+motion-principles	Animations on the web course	https://animations.dev
+motion-principles	Disney 12 principles (Wikipedia)	https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation
+motion-principles	Animator's survival kit	https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit
+motion-principles	Motion design school	https://motiondesign.school
+motion-principles	Ben Marriott tutorials	https://www.youtube.com/@BenMarriott
+motion-principles	Jake in Motion	https://www.youtube.com/@JakeInMotion
+motion-principles	Motionographer	https://motionographer.com
+motion-principles	Stash	https://www.stashmedia.tv
+motion-principles	Art of the Title	https://www.artofthetitle.com
+motion-principles	Motion design guide Google	https://design.google/library/making-motion-meaningful
+motion-principles	Spring editor (Framer)	https://www.framer.com/motion/transition/
+motion-principles	Easing gradients	https://larsenwork.com/easing-gradients/
+motion-principles	Interface craft (Josh Puckett)	https://www.interfacecraft.dev
+motion-principles	Devouring details	https://devouringdetails.com
+inspiration	Awwwards	https://www.awwwards.com
+inspiration	Awwwards SOTD	https://www.awwwards.com/websites/sites_of_the_day/
+inspiration	Awwwards three.js	https://www.awwwards.com/websites/three-js/
+inspiration	Awwwards GSAP	https://www.awwwards.com/websites/gsap/
+inspiration	Godly	https://godly.website
+inspiration	Land-book	https://land-book.com
+inspiration	Minimal Gallery	https://minimal.gallery
+inspiration	SiteInspire	https://www.siteinspire.com
+inspiration	httpster	https://httpster.net
+inspiration	Lapa Ninja	https://www.lapa.ninja
+inspiration	One Page Love	https://onepagelove.com
+inspiration	CSS Design Awards	https://www.cssdesignawards.com
+inspiration	FWA	https://thefwa.com
+inspiration	Webby Awards	https://www.webbyawards.com
+inspiration	Mobbin	https://mobbin.com
+inspiration	Screenlane	https://screenlane.com
+inspiration	Refero	https://refero.design
+inspiration	Savee	https://savee.it
+inspiration	Cosmos	https://www.cosmos.so
+inspiration	Are.na	https://www.are.na
+inspiration	Dribbble popular	https://dribbble.com/shots/popular
+inspiration	Dribbble motion	https://dribbble.com/shots/popular/animation
+inspiration	Behance motion	https://www.behance.net/galleries/motion
+inspiration	Behance graphic design	https://www.behance.net/galleries/graphic-design
+inspiration	Behance illustration	https://www.behance.net/galleries/illustration
+inspiration	Pinterest	https://www.pinterest.com
+inspiration	Designspiration	https://www.designspiration.com
+inspiration	Typewolf	https://www.typewolf.com
+inspiration	Fonts In Use	https://fontsinuse.com
+inspiration	BP&O	https://bpando.org
+inspiration	Brand New	https://www.underconsideration.com/brandnew/
+inspiration	It's Nice That	https://www.itsnicethat.com
+inspiration	Creative Boom	https://www.creativeboom.com
+inspiration	Vimeo Staff Picks	https://vimeo.com/channels/staffpicks
+inspiration	Maxibestof	https://maxibestof.one
+inspiration	Footer design	https://www.footer.design
+inspiration	Navbar gallery	https://www.navbar.gallery
+inspiration	SaaS landing page	https://saaslandingpage.com
+inspiration	Dark mode design	https://www.darkmodedesign.com
+inspiration	Webdesign inspiration	https://www.webdesign-inspiration.com
+inspiration	Hoverstat.es	https://www.hoverstat.es
+inspiration	Admire the web	https://www.admiretheweb.com
+inspiration	Curated design	https://www.curated.design
+inspiration	Collect UI	https://collectui.com
+inspiration	Landingfolio	https://www.landingfolio.com
+inspiration	Siiimple	https://siiimple.com
+inspiration	Typographic posters	https://www.typographicposters.com
+inspiration	The Dieline	https://thedieline.com
+inspiration	Packaging of the World	https://packagingoftheworld.com
+inspiration	Brand guidelines archive	https://brandingstyleguides.com
+inspiration	Logo Archive	https://www.logoarchive.com
+inspiration	Logobook	http://www.logobook.com
+inspiration	Identity Designed	https://identitydesigned.com
+inspiration	Grafik? Eye on design (AIGA)	https://eyeondesign.aiga.org
+inspiration	Dezeen design	https://www.dezeen.com/design/
+inspiration	Wallpaper*	https://www.wallpaper.com
+inspiration	Kinfolk	https://www.kinfolk.com
+inspiration	Swissted	https://www.swissted.com
+inspiration	Bauhaus archive	https://www.bauhaus.de
+inspiration	Swiss design (Wikipedia)	https://en.wikipedia.org/wiki/International_Typographic_Style
+inspiration	Display (graphic design archive)	https://www.display.3st.dk?
+inspiration	Letterform Archive	https://letterformarchive.org
+inspiration	Cooper Hewitt collection	https://collection.cooperhewitt.org
+inspiration	MoMA collection	https://www.moma.org/collection/
+inspiration	Rijksstudio	https://www.rijksmuseum.nl/en/rijksstudio
+inspiration	Public Domain Review	https://publicdomainreview.org
+inspiration	Internet Archive images	https://archive.org/details/image
+inspiration	Unsplash	https://unsplash.com
+inspiration	Pexels	https://www.pexels.com
+inspiration	Cosmos clusters	https://www.cosmos.so/discover
+inspiration	Behance Russia	https://www.behance.net/search/projects?country=RU
+inspiration	Tilda made on	https://tilda.cc/madeontilda/
+inspiration	Ratatype? Sostav.ru	https://www.sostav.ru
+inspiration	AdIndex	https://adindex.ru
+inspiration	Cossa	https://www.cossa.ru
+inspiration	Habr design	https://habr.com/ru/hubs/ui/
+inspiration	Kovodstvo (Ilyakhov)	https://glvrd.ru
+inspiration	Russian Design Award? Tagline	https://tagline.ru
+inspiration	Red Dot	https://www.red-dot.org
+inspiration	iF Design	https://ifdesign.com
+inspiration	D&AD	https://www.dandad.org
+inspiration	ADC	https://adcglobal.org
+inspiration	Cannes Lions	https://www.canneslions.com
+inspiration	Type Directors Club	https://www.tdc.org
+inspiration	Motion Awards	https://motionawards.com
+inspiration	Ciclope festival	https://ciclopefestival.com
+inspiration	Pentawards	https://pentawards.com
+inspiration	Behance best of	https://www.behance.net/featured
+inspiration	Dribbble playoffs	https://dribbble.com/playoffs
+inspiration	Codepen picks	https://codepen.io/picks/pens/
+inspiration	Codrops	https://tympanus.net/codrops/
+inspiration	Codrops demos	https://tympanus.net/codrops/demos/
+inspiration	Codrops collective	https://tympanus.net/codrops/collective/
+type	Google Fonts Cyrillic	https://fonts.google.com/?subset=cyrillic
+type	Fontshare	https://www.fontshare.com
+type	Pangram Pangram	https://pangrampangram.com
+type	Velvetyne	https://velvetyne.fr
+type	Collletttivo	https://www.collletttivo.it
+type	Uncut	https://uncut.wtf
+type	Type Today	https://type.today
+type	Brownfox	https://brownfox.org
+type	Contrast Foundry	https://contrastfoundry.com
+type	ParaType	https://www.paratype.com
+type	Typejournal	https://typejournal.ru
+type	Cyreal	https://cyreal.org
+type	Future Fonts	https://www.futurefonts.xyz
+type	Klim	https://klim.co.nz
+type	Grilli Type	https://www.grillitype.com
+type	ABC Dinamo	https://abcdinamo.com
+type	Commercial Type	https://commercialtype.com
+type	Production Type	https://productiontype.com
+type	205TF	https://www.205.tf
+type	Displaay	https://displaay.net
+type	Atipo	https://www.atipofoundry.com
+type	Newglyph	https://newglyph.com
+type	Adobe Fonts	https://fonts.adobe.com
+type	Font Squirrel	https://www.fontsquirrel.com
+type	Inter	https://rsms.me/inter/
+type	JetBrains Mono	https://www.jetbrains.com/lp/mono/
+type	Manrope	https://manropefont.com
+type	Onest	https://onest.md
+type	Unbounded	https://unbounded.polkadot.network
+type	Typewolf cheatsheet	https://www.typewolf.com/cheatsheet
+type	Practical Typography	https://practicaltypography.com
+type	Type scale	https://typescale.com
+type	Fontpair	https://www.fontpair.co
+type	V-fonts	https://v-fonts.com
+type	Axis-Praxis	https://www.axis-praxis.org
+type	Wakamai Fondue	https://wakamaifondue.com
+type	FontDrop	https://fontdrop.info
+type	OH no Type	https://ohnotype.co
+type	Sharp Type	https://sharptype.co
+type	Typotheque	https://www.typotheque.com
+type	Rosetta	https://rosettatype.com
+type	I Love Typography	https://ilovetypography.com
+type	Kinetic type (Behance)	https://www.behance.net/search/projects/kinetic%20typography
+type	Typography.guru	https://typography.guru
+type	Butterick type for lawyers? Elements of typographic style	https://webtypography.net
+type	Utopia fluid type	https://utopia.fyi
+type	Capsize	https://seek-oss.github.io/capsize/
+type	Fontjoy	https://fontjoy.com
+type	Tiny Type? Monotype	https://www.monotype.com
+type	Fontstand	https://fontstand.com
+type	Letterform? Lettering daily	https://www.letteringdaily.com
+type	Glyphs app	https://glyphsapp.com
+type	Fontra	https://fontra.xyz
+color	Coolors	https://coolors.co
+color	Realtime Colors	https://www.realtimecolors.com
+color	Adobe Color	https://color.adobe.com
+color	Huemint	https://huemint.com
+color	Khroma	https://www.khroma.co
+color	OKLCH picker	https://oklch.com
+color	Radix colors	https://www.radix-ui.com/colors
+color	Tailwind colors	https://tailwindcss.com/docs/colors
+color	Leonardo contrast	https://leonardocolor.io
+color	Colorbox	https://colorbox.io
+color	Color Hunt	https://colorhunt.co
+color	Sanzo Wada dictionary	https://sanzo-wada.dmbk.io
+color	Pantone color of the year	https://www.pantone.com/color-of-the-year
+color	Paletton	https://paletton.com
+color	Accessible palette	https://accessiblepalette.com
+color	WebAIM contrast	https://webaim.org/resources/contrastchecker/
+color	Gradient generator CSS	https://cssgradient.io
+color	Mesh gradients LS	https://products.ls.graphics/mesh-gradients/
+color	Grainy gradients	https://grainy-gradients.vercel.app
+color	fffuel	https://www.fffuel.co
+color	Haikei	https://haikei.app
+color	SVG backgrounds	https://www.svgbackgrounds.com
+color	BGJar	https://bgjar.com
+color	Get waves	https://getwaves.io
+color	Blobmaker	https://www.blobmaker.app
+color	MagicPattern tools	https://www.magicpattern.design/tools
+color	Hero patterns	https://heropatterns.com
+color	Pattern monster	https://pattern.monster
+color	Transparent textures	https://www.transparenttextures.com
+color	Lost and taken textures	https://lostandtaken.com
+color	Texturelabs	https://texturelabs.org
+color	Rawpixel public domain	https://www.rawpixel.com/category/53/public-domain
+color	Halftone generator? Dither it	https://ditherit.com
+color	Photomosh	https://photomosh.com
+color	Duotone (Spotify)	https://duotone.shapefactory.co
+color	Shapefactory tools	https://shapefactory.co
+color	Noise texture generator	https://www.noisetexturegenerator.com
+color	Unicorn gradient? ShaderGradient	https://www.shadergradient.co
+color	Photopea	https://www.photopea.com
+color	Remove.bg	https://www.remove.bg
+creative-coding	Shadertoy	https://www.shadertoy.com
+creative-coding	Book of Shaders	https://thebookofshaders.com
+creative-coding	Inigo Quilez articles	https://iquilezles.org/articles/
+creative-coding	Bruno Simon	https://bruno-simon.com
+creative-coding	Three.js Journey	https://threejs-journey.com
+creative-coding	Maxime Heckel blog	https://blog.maximeheckel.com
+creative-coding	Josh W Comeau	https://www.joshwcomeau.com
+creative-coding	Bartosz Ciechanowski	https://ciechanow.ski
+creative-coding	Red Blob Games	https://www.redblobgames.com
+creative-coding	Observable explore	https://observablehq.com/explore
+creative-coding	OpenProcessing	https://openprocessing.org
+creative-coding	Generative Hut	https://www.generativehut.com
+creative-coding	Tyler Hobbs essays	https://www.tylerxhobbs.com/words
+creative-coding	Inconvergent	https://inconvergent.net
+creative-coding	Nodes	https://nodes.io
+creative-coding	cables.gl	https://cables.gl
+creative-coding	TouchDesigner	https://derivative.ca
+creative-coding	vvvv	https://visualprogramming.net
+creative-coding	Hydra	https://hydra.ojack.xyz
+creative-coding	KodeLife	https://hexler.net/kodelife
+creative-coding	GLSL Sandbox	https://glslsandbox.com
+creative-coding	Cineshader	https://cineshader.com
+creative-coding	Codepen trending	https://codepen.io/trending
+creative-coding	Experiments with Google	https://experiments.withgoogle.com
+creative-coding	Matt DesLauriers	https://www.mattdesl.com
+creative-coding	canvas-sketch	https://github.com/mattdesl/canvas-sketch
+creative-coding	Nature of Code	https://natureofcode.com
+creative-coding	Generative Gestaltung	http://www.generative-gestaltung.de
+creative-coding	ertdfgcvb play (ASCII)	https://play.ertdfgcvb.xyz
+creative-coding	Zach Lieberman	https://zach.li
+creative-coding	Daniel Shiffman Coding Train	https://thecodingtrain.com
+creative-coding	Patricio Gonzalez Vivo	https://patriciogonzalezvivo.com
+creative-coding	Yuri Artiukh (akella) streams	https://www.youtube.com/@akella_
+creative-coding	Frontend.horse	https://frontend.horse
+creative-coding	Codrops WebGL tutorials	https://tympanus.net/codrops/tag/webgl/
+creative-coding	Pmndrs market	https://market.pmnd.rs
+creative-coding	Gradient Gal? Paper shaders	https://shaders.paper.design
+creative-coding	Paper design	https://paper.design
+creative-coding	Fragment.tools	https://fragment.tools
+creative-coding	Turtletoy	https://turtletoy.net
+creative-coding	Generative art (fxhash)	https://www.fxhash.xyz
+creative-coding	Art Blocks	https://www.artblocks.io
+creative-coding	Vera Molnar (Wikipedia)	https://en.wikipedia.org/wiki/Vera_Moln%C3%A1r
+creative-coding	Casey Reas	https://reas.com
+creative-coding	Processing	https://processing.org
+creative-coding	openFrameworks	https://openframeworks.cc
+creative-coding	Nannou	https://nannou.cc
+creative-coding	Raylib	https://www.raylib.com
+creative-coding	WebGPU samples	https://webgpu.github.io/webgpu-samples/
+creative-coding	Three.js TSL / WebGPU	https://threejs.org/docs/#manual/en/introduction/WebGPU
+creative-coding	Pmndrs postprocessing	https://pmndrs.github.io/postprocessing/public/demo/
+creative-coding	Lamina layers	https://github.com/pmndrs/lamina
+creative-coding	Spline examples	https://spline.design/examples
+creative-coding	Rive marketplace	https://rive.app/marketplace/
+creative-coding	ASCII art generator (asciify)	https://asciiart.club
+creative-coding	Dither (Lucas Pope Obra Dinn)	https://dukope.com
+creative-coding	Pixel art Lospec	https://lospec.com
+creative-coding	Aseprite	https://www.aseprite.org
+dataviz	The Pudding	https://pudding.cool
+dataviz	NYT graphics	https://www.nytimes.com/spotlight/graphics
+dataviz	Bloomberg graphics	https://www.bloomberg.com/graphics/
+dataviz	Reuters graphics	https://www.reuters.com/graphics/
+dataviz	FT visual journalism	https://www.ft.com/visual-and-data-journalism
+dataviz	Economist graphic detail	https://www.economist.com/graphic-detail
+dataviz	Washington Post graphics	https://www.washingtonpost.com/graphics/
+dataviz	Flourish	https://flourish.studio
+dataviz	Flourish examples	https://flourish.studio/examples/
+dataviz	Datawrapper	https://www.datawrapper.de
+dataviz	Datawrapper blog	https://www.datawrapper.de/blog
+dataviz	D3 gallery	https://observablehq.com/@d3/gallery
+dataviz	D3	https://d3js.org
+dataviz	Information is Beautiful	https://informationisbeautiful.net
+dataviz	IIB Awards	https://www.informationisbeautifulawards.com
+dataviz	Data viz catalogue	https://datavizcatalogue.com
+dataviz	Data viz project	https://datavizproject.com
+dataviz	Visual Capitalist	https://www.visualcapitalist.com
+dataviz	Our World in Data	https://ourworldindata.org
+dataviz	Storytelling with data	https://www.storytellingwithdata.com/blog
+dataviz	Data to viz	https://www.data-to-viz.com
+dataviz	Chart.js	https://www.chartjs.org
+dataviz	ECharts examples	https://echarts.apache.org/examples/en/index.html
+dataviz	Vega-Lite examples	https://vega.github.io/vega-lite/examples/
+dataviz	RAWGraphs	https://www.rawgraphs.io
+dataviz	Highcharts demo	https://www.highcharts.com/demo
+dataviz	amCharts demos	https://www.amcharts.com/demos/
+dataviz	nivo	https://nivo.rocks
+dataviz	visx	https://airbnb.io/visx
+dataviz	kepler.gl	https://kepler.gl
+dataviz	deck.gl	https://deck.gl
+dataviz	Mapbox gallery	https://www.mapbox.com/gallery
+dataviz	MapLibre	https://maplibre.org
+dataviz	Felt	https://felt.com
+dataviz	Tableau viz of the day	https://public.tableau.com/app/discover/viz-of-the-day
+dataviz	Federica Fragapane	https://www.behance.net/FedericaFragapane
+dataviz	Giorgia Lupi	https://giorgialupi.com
+dataviz	Visual Cinnamon	https://www.visualcinnamon.com
+dataviz	Moritz Stefaner	https://truth-and-beauty.net
+dataviz	Shirley Wu	https://shirleywu.studio
+dataviz	Setosa explained visually	https://setosa.io/ev/
+dataviz	R2D3	http://www.r2d3.us
+dataviz	Parametric Press	https://parametric.press
+dataviz	Distill	https://distill.pub
+dataviz	SCMP graphics	https://multimedia.scmp.com
+dataviz	Guardian visuals	https://www.theguardian.com/news/datablog
+dataviz	Kontinentalist	https://kontinentalist.com
+dataviz	RBC infographics? RIA infographics	https://ria.ru/infografika/
+dataviz	TASS infographics	https://tass.ru/infographics
+dataviz	Мы — Тинькофф журнал data? T-Journal	https://journal.tinkoff.ru
+dataviz	Datawrapper river	https://river.datawrapper.de
+dataviz	Observable Plot	https://observablehq.com/plot/
+dataviz	Plotly	https://plotly.com/javascript/
+dataviz	Scrollama	https://github.com/russellsamora/scrollama
+dataviz	Svelte Pudding starter	https://github.com/the-pudding/svelte-starter
+dataviz	Edward Tufte	https://www.edwardtufte.com
+dataviz	Alberto Cairo	http://www.thefunctionalart.com
+dataviz	Nightingale (DVS)	https://nightingaledvs.com
+dataviz	FlowingData	https://flowingdata.com
+dataviz	Junk charts	https://junkcharts.typepad.com
+dataviz	Isotype (Wikipedia)	https://en.wikipedia.org/wiki/Isotype_(picture_language)
+dataviz	Noun Project	https://thenounproject.com
+illustration	Blush	https://blush.design
+illustration	Humaaans	https://www.humaaans.com
+illustration	Open Peeps	https://www.openpeeps.com
+illustration	unDraw	https://undraw.co
+illustration	Storyset	https://storyset.com
+illustration	DrawKit	https://www.drawkit.com
+illustration	Icons8 Ouch	https://icons8.com/illustrations
+illustration	Absurd design	https://absurd.design
+illustration	Streamline	https://www.streamlinehq.com
+illustration	Iconscout	https://iconscout.com
+illustration	Flaticon	https://www.flaticon.com
+illustration	The Noun Project icons	https://thenounproject.com/icons/
+illustration	Openmoji	https://openmoji.org
+illustration	Fluent emoji	https://github.com/microsoft/fluentui-emoji
+illustration	Microsoft 3D emoji	https://emojipedia.org/microsoft-3D-fluent
+illustration	Isometric love	https://www.isometriclove.com
+illustration	Behance isometric	https://www.behance.net/search/projects/isometric
+illustration	Eboy pixel cities	https://hello.eboy.com
+illustration	Malika Favre	https://www.malikafavre.com
+illustration	Tom Haugomat	https://www.tomhaugomat.com
+illustration	Jean Jullien	https://www.jeanjullien.com
+illustration	Mcbess	https://mcbess.com
+illustration	Ben the Illustrator	https://www.bentheillustrator.com
+illustration	Owen Davey	https://owendavey.com
+illustration	James Gilleard	https://www.jamesgilleard.com
+illustration	Rosi Feist? Chris Spooner Spoon graphics	https://blog.spoongraphics.co.uk
+illustration	Risograph (Wikipedia)	https://en.wikipedia.org/wiki/Risograph
+illustration	Riso colors (Stencil)	https://www.stencil.wiki/colors
+photo	Unsplash	https://unsplash.com
+photo	Pexels	https://www.pexels.com
+photo	Pixabay	https://pixabay.com
+photo	Wikimedia Commons	https://commons.wikimedia.org
+photo	Smithsonian open access	https://www.si.edu/openaccess
+photo	NASA images	https://images.nasa.gov
+photo	Getty open content	https://www.getty.edu/projects/open-content-program/
+photo	Library of Congress photos	https://www.loc.gov/photos/
+photo	Magnum Photos	https://www.magnumphotos.com
+photo	Pastvu (old Russia)	https://pastvu.com
+photo	Russia in color (Prokudin-Gorsky)	https://www.loc.gov/pictures/collection/prok/
+photo	Mockup world	https://www.mockupworld.co
+photo	Ls.graphics mockups	https://www.ls.graphics
+photo	Shots.so	https://shots.so
+photo	Rotato	https://rotato.app
+photo	Mockuuups	https://mockuuups.studio
+photo	Artboard studio	https://artboard.studio
+photo	Device frames (Facebook)	https://design.facebook.com/toolsandresources/devices/
+thinking	Edward Tufte PowerPoint essay	https://www.edwardtufte.com/tufte/powerpoint
+thinking	Barbara Minto pyramid	https://www.barbaraminto.com
+thinking	Nancy Duarte Resonate	https://www.duarte.com/resources/books/resonate/
+thinking	Garr Reynolds Presentation Zen	https://www.presentationzen.com/presentationzen/
+thinking	Made to Stick (Heath)	https://heathbrothers.com/books/made-to-stick/
+thinking	Steve Jobs iPhone keynote (YouTube)	https://www.youtube.com/watch?v=MnrJzXM7a6o
+thinking	Al Gore An Inconvenient Truth slides (Duarte)	https://www.duarte.com/presentation-skills-resources/
+thinking	Hans Rosling TED	https://www.ted.com/talks/hans_rosling_the_best_stats_you_ve_ever_seen
+thinking	Lawrence Lessig style	https://en.wikipedia.org/wiki/Lessig_method
+thinking	Takahashi method	https://en.wikipedia.org/wiki/Takahashi_method
+thinking	Pecha Kucha	https://www.pechakucha.com
+thinking	Ignite talks	https://www.ignitetalks.io
+thinking	TED design guidelines	https://www.ted.com/participate/organize-a-local-tedx-event/tedx-organizer-guide/speakers-program/prepare-your-speaker/create-great-slides
+thinking	Sequoia pitch deck template	https://www.sequoiacap.com/article/writing-a-business-plan/
+thinking	YC how to pitch	https://www.ycombinator.com/library/4T-how-to-build-your-seed-round-pitch-deck
+thinking	Airbnb pitch deck (Slidebean)	https://slidebean.com/pitch-deck-examples/airbnb
+thinking	Ilyakhov — Пиши сокращай	https://maximilyahov.ru
+thinking	Ководство Лебедева	https://www.artlebedev.ru/kovodstvo/sections/
+thinking	Нора Гал / Слово живое и мёртвое	https://ru.wikipedia.org/wiki/Слово_живое_и_мёртвое
+thinking	Josef Müller-Brockmann grid	https://en.wikipedia.org/wiki/Josef_M%C3%BCller-Brockmann
+thinking	Grid systems (Vignelli canon)	https://www.vignelli.com/canon.pdf
+thinking	Refactoring UI	https://www.refactoringui.com
+thinking	Laws of UX	https://lawsofux.com
+thinking	Gestalt principles (IxDF)	https://www.interaction-design.org/literature/topics/gestalt-principles
+thinking	Design systems gallery	https://designsystemsrepo.com
+thinking	Component gallery	https://component.gallery
+thinking	Brutalist websites	https://brutalistwebsites.com
+thinking	Neobrutalism (gallery)	https://neobrutalism.dev
+thinking	Bento grids	https://bentogrids.com
+thinking	Glassmorphism generator	https://hype4.academy/tools/glassmorphism-generator
+thinking	Claymorphism generator	https://hype4.academy/tools/claymorphism-generator
+thinking	Y2K aesthetic (Aesthetics wiki)	https://aesthetics.fandom.com/wiki/Y2K
+thinking	Aesthetics wiki	https://aesthetics.fandom.com/wiki/List_of_Aesthetics
+thinking	Trends: Envato design trends	https://elements.envato.com/learn/design-trends
+thinking	Trends: Shutterstock creative trends	https://www.shutterstock.com/discover/creative-trends
+thinking	Trends: Adobe Creative Trends	https://stock.adobe.com/artisthub/trends
+thinking	Trends: Pinterest Predicts	https://business.pinterest.com/pinterest-predicts/
+thinking	Trends: Kittl design trends	https://www.kittl.com/blogs/
+thinking	Kittl	https://www.kittl.com
+thinking	Penpot	https://penpot.app
+thinking	Figma community	https://www.figma.com/community
+thinking	Figma config talks	https://config.figma.com
+thinking	Framer academy	https://www.framer.com/academy/
+thinking	Rauno — invisible details of interaction design	https://rauno.me/craft/interaction-design
+thinking	Vercel Geist	https://vercel.com/geist/introduction
+thinking	Stripe press	https://press.stripe.com
+thinking	Apple Design Awards	https://developer.apple.com/design/awards/
+thinking	Not-AI look: Kurzgesagt process	https://kurzgesagt.org/about/
+thinking	Ghibli background art (Wikipedia: Kazuo Oga)	https://en.wikipedia.org/wiki/Kazuo_Oga
+thinking	Spider-Verse look breakdown (Sony Imageworks)	https://www.imageworks.com
+thinking	Arcane look (Fortiche)	https://www.fortichestudio.fr
+thinking	Klaus look (SPA Studios)	https://www.thespastudios.com
+thinking	Wes Anderson palettes	https://wesandersonpalettes.tumblr.com
+thinking	Film grab	https://film-grab.com
+thinking	Shot deck	https://shotdeck.com
+thinking	Frameset	https://frameset.app
+thinking	Movie barcode / colors of film	https://thecolorsofmotion.com

@@ -36,6 +36,13 @@
 
 - `video-prompts/` — шаблоны промптов для роликов. Правишь `prompts/*.md` → `python3 tools/video_prompts.py`
   (пересобирает `catalog.json` и список в `video-prompts/README.md`).
+- `design-atlas/` — база для презентаций и анимаций. Заказ на презентацию/ролик → сначала
+  `design-atlas/playbook.md`, движок `starter/deck.html`, 3D — `blender/atlas3d.py`.
+  Каталог: `python3 design-atlas/research/build_catalog.py`.
+  Атлас-страница https://claude.ai/artifact/QPyS36hxYkCWewR2JMVo4c: владелец присылает бриф с кодами
+  (S стиль, I идея, M переход, E кривая, D данные, W текст, F шрифт, B 3D-сцена, P набор, R/X ресурс) —
+  расшифровка в `design-atlas/explorer/data.json` (и `explorer/index.html` для M/E/D/W/B).
+  После правок атласа: `build.py`, затем `pack.py <папка>` и переопубликовать страницу по той же ссылке.
 - `plugins/` — свои плагины; `plugins/README.md` — инструкция и список всех подключённых.
 - `.claude-plugin/marketplace.json` — генерируется `tools/plugins.py sync`, руками не править.
 - `.claude/settings.json` — маркетплейсы, включённые плагины, хук SessionStart.
