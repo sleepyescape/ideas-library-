@@ -6073,7 +6073,9 @@
     "why": "motion studies"
    }
   ],
-  "shot": "shots/inspiration-godly.jpg"
+  "shot": "shots/inspiration-godly.jpg",
+  "what_ru": "Godly теперь ведёт на Recent — ежедневная подборка дизайна и лонч-видео.",
+  "steal_ru": "Раздел лонч-видео — референсы показа продукта."
  },
  {
   "name": "Land-book",
@@ -6098,7 +6100,9 @@
     "why": "headline styles"
    }
   ],
-  "shot": "shots/inspiration-land-book.jpg"
+  "shot": "shots/inspiration-land-book.jpg",
+  "what_ru": "Land-book — галерея сайтов с разбивкой по секциям.",
+  "steal_ru": "Фильтр «Headlines» — собирать пары заголовок/подзаголовок."
  },
  {
   "name": "Minimal Gallery",
@@ -6123,7 +6127,9 @@
     "why": "studio site"
    }
   ],
-  "shot": "shots/inspiration-minimal-gallery.jpg"
+  "shot": "shots/inspiration-minimal-gallery.jpg",
+  "what_ru": "Minimal Gallery — минималистичные сайты.",
+  "steal_ru": "Фильтр «шрифтовые студии» — идеи типографских макетов."
  },
  {
   "name": "httpster",
@@ -6158,7 +6164,9 @@
     "why": "type-led"
    }
   ],
-  "shot": "shots/inspiration-httpster.jpg"
+  "shot": "shots/inspiration-httpster.jpg",
+  "what_ru": "Httpster — 3116 креативных сайтов.",
+  "steal_ru": "Галерея сайтов по стилям."
  },
  {
   "name": "One Page Love",
@@ -6183,7 +6191,9 @@
     "why": "section patterns"
    }
   ],
-  "shot": "shots/inspiration-one-page-love.jpg"
+  "shot": "shots/inspiration-one-page-love.jpg",
+  "what_ru": "One Page Love — одностраничные сайты с 2008 года.",
+  "steal_ru": "Референсы одностраничных историй."
  },
  {
   "name": "FWA",
@@ -6223,7 +6233,9 @@
     "why": "winner"
    }
   ],
-  "shot": "shots/inspiration-fwa.jpg"
+  "shot": "shots/inspiration-fwa.jpg",
+  "what_ru": "The FWA — премия цифрового дизайна с 2000 года.",
+  "steal_ru": "Одной строкой формулировать «главную идею» каждого слайда, как в их разборах."
  },
  {
   "name": "Webby Awards",
@@ -6248,7 +6260,9 @@
     "why": "film winners"
    }
   ],
-  "shot": "shots/inspiration-webby-awards.jpg"
+  "shot": "shots/inspiration-webby-awards.jpg",
+  "what_ru": "Webby Awards — премия за лучшее в интернете.",
+  "steal_ru": "Победители по категориям — референсы."
  },
  {
   "name": "Mobbin",
@@ -6268,7 +6282,9 @@
     "why": "agent access"
    }
   ],
-  "shot": "shots/inspiration-mobbin.jpg"
+  "shot": "shots/inspiration-mobbin.jpg",
+  "what_ru": "Mobbin — 600 000 экранов приложений и сайтов.",
+  "steal_ru": "Маленькие иконки между словами заголовка (как ребус)."
  },
  {
   "name": "Refero",
@@ -6288,7 +6304,9 @@
     "why": "visual style references"
    }
   ],
-  "shot": "shots/inspiration-refero.jpg"
+  "shot": "shots/inspiration-refero.jpg",
+  "what_ru": "Refero — библиотека UI/UX-референсов.",
+  "steal_ru": "Поиск интерфейсных паттернов."
  },
  {
   "name": "Savee",
@@ -6302,7 +6320,9 @@
   "license_or_price": "Free; Pro",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-savee.jpg"
+  "shot": "shots/inspiration-savee.jpg",
+  "what_ru": "Savee — платформа визуального вдохновения (6 млн референсов).",
+  "steal_ru": "Отдельный мудборд на каждую презентацию; поиск по цвету."
  },
  {
   "name": "Cosmos",
@@ -6322,7 +6342,9 @@
     "why": "curated feed"
    }
   ],
-  "shot": "shots/inspiration-cosmos.jpg"
+  "shot": "shots/inspiration-cosmos.jpg",
+  "what_ru": "Cosmos — пространство вдохновения с фильтром скрытия ИИ-картинок.",
+  "steal_ru": "Включать «Hide AI» при сборе референсов — избегать ИИ-эстетики."
  },
  {
   "name": "Are.na",
@@ -6336,7 +6358,9 @@
   "license_or_price": "Free; Premium",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-are-na.jpg"
+  "shot": "shots/inspiration-are-na.jpg",
+  "what_ru": "Are.na — неалгоритмическая платформа для коллекций идей.",
+  "steal_ru": "Искать нишевые каналы для необычных референсов."
  },
  {
   "name": "Dribbble motion",
@@ -6366,7 +6390,9 @@
     "why": "intro animation"
    }
   ],
-  "shot": "shots/inspiration-dribbble-motion.jpg"
+  "shot": "shots/inspiration-dribbble-motion.jpg",
+  "what_ru": "Dribbble: популярные анимации.",
+  "steal_ru": "Идеи анимированных логотипов."
  },
  {
   "name": "Behance motion",
@@ -6391,7 +6417,9 @@
     "why": "motion identity"
    }
   ],
-  "shot": "shots/inspiration-behance-motion.jpg"
+  "shot": "shots/inspiration-behance-motion.jpg",
+  "what_ru": "Behance Motion — кураторская галерея моушна.",
+  "steal_ru": "Раздел стайлфреймов: как студии продают моушн кадрами до анимации."
  },
  {
   "name": "Behance graphic design",
@@ -6411,7 +6439,9 @@
     "why": "featured"
    }
   ],
-  "shot": "shots/inspiration-behance-graphic-design.jpg"
+  "shot": "shots/inspiration-behance-graphic-design.jpg",
+  "what_ru": "Behance: графический дизайн.",
+  "steal_ru": "Типографика, упаковка, брендинг, плакаты."
  },
  {
   "name": "Behance illustration",
@@ -6431,7 +6461,9 @@
     "why": "featured"
    }
   ],
-  "shot": "shots/inspiration-behance-illustration.jpg"
+  "shot": "shots/inspiration-behance-illustration.jpg",
+  "what_ru": "Behance: иллюстрация.",
+  "steal_ru": "Персонажи, цифровая живопись, комиксы."
  },
  {
   "name": "Pinterest",
@@ -6445,7 +6477,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-pinterest.jpg"
+  "shot": "shots/inspiration-pinterest.jpg",
+  "what_ru": "Pinterest (без входа).",
+  "steal_ru": "Сбор мудбордов."
  },
  {
   "name": "Designspiration",
@@ -6459,7 +6493,9 @@
   "license_or_price": "Free; Pro",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-designspiration.jpg"
+  "shot": "shots/inspiration-designspiration.jpg",
+  "what_ru": "Designspiration — поиск изображений по цвету.",
+  "steal_ru": "Искать картинки по точной палитре презентации."
  },
  {
   "name": "Typewolf",
@@ -6489,7 +6525,9 @@
     "why": "pairing"
    }
   ],
-  "shot": "shots/inspiration-typewolf.jpg"
+  "shot": "shots/inspiration-typewolf.jpg",
+  "what_ru": "Typewolf — тренды шрифтов и сайт дня с указанием гарнитур.",
+  "steal_ru": "Брать проверенные пары шрифтов (например, Editorial Old + Neue Montreal)."
  },
  {
   "name": "Fonts In Use",
@@ -6503,7 +6541,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-fonts-in-use.jpg"
+  "shot": "shots/inspiration-fonts-in-use.jpg",
+  "what_ru": "Fonts In Use — архив применения шрифтов.",
+  "steal_ru": "Перед выбором шрифта посмотреть, как он работает в реальных проектах."
  },
  {
   "name": "BP&O",
@@ -6533,7 +6573,9 @@
     "why": "protest-inspired identity"
    }
   ],
-  "shot": "shots/inspiration-bp-o.jpg"
+  "shot": "shots/inspiration-bp-o.jpg",
+  "what_ru": "BP&O — брендинг, упаковка и мнения (Ричард Бэйрд).",
+  "steal_ru": "Разборы айдентики."
  },
  {
   "name": "Brand New",
@@ -6553,7 +6595,9 @@
     "why": "reviewed"
    }
   ],
-  "shot": "shots/inspiration-brand-new.jpg"
+  "shot": "shots/inspiration-brand-new.jpg",
+  "what_ru": "Brand New — обзоры новых логотипов «до/после».",
+  "steal_ru": "Слайд «до/после» в две колонки для показа редизайна."
  },
  {
   "name": "It's Nice That",
@@ -6578,7 +6622,9 @@
     "why": "animation features"
    }
   ],
-  "shot": "shots/inspiration-it-s-nice-that.jpg"
+  "shot": "shots/inspiration-it-s-nice-that.jpg",
+  "what_ru": "It's Nice That — креативный журнал.",
+  "steal_ru": "Свежие проекты и культура дизайна."
  },
  {
   "name": "Creative Boom",
@@ -6608,7 +6654,9 @@
     "why": "signage design"
    }
   ],
-  "shot": "shots/inspiration-creative-boom.jpg"
+  "shot": "shots/inspiration-creative-boom.jpg",
+  "what_ru": "Creative Boom — независимый журнал об искусстве и дизайне.",
+  "steal_ru": "Новости и шрифты месяца."
  },
  {
   "name": "Vimeo Staff Picks",
@@ -6638,7 +6686,9 @@
     "why": "animation"
    }
   ],
-  "shot": "shots/inspiration-vimeo-staff-picks.jpg"
+  "shot": "shots/inspiration-vimeo-staff-picks.jpg",
+  "what_ru": "Vimeo Staff Picks — отобранные короткометражки.",
+  "steal_ru": "Изучать первые 10 секунд анимационных короткометражек — «крючки»."
  },
  {
   "name": "Footer design",
@@ -6658,7 +6708,9 @@
     "why": "editor's choice"
    }
   ],
-  "shot": "shots/inspiration-footer-design.jpg"
+  "shot": "shots/inspiration-footer-design.jpg",
+  "what_ru": "Footer Design — галерея подвалов сайтов.",
+  "steal_ru": "Огромный логотип в «подвале» — для финального слайда."
  },
  {
   "name": "Navbar gallery",
@@ -6678,7 +6730,9 @@
     "why": "106 examples"
    }
   ],
-  "shot": "shots/inspiration-navbar-gallery.jpg"
+  "shot": "shots/inspiration-navbar-gallery.jpg",
+  "what_ru": "Navbar Gallery — 525 навигаций сайтов.",
+  "steal_ru": "Полноэкранное меню → слайд-повестка с крупными названиями глав."
  },
  {
   "name": "SaaS landing page",
@@ -6692,7 +6746,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-saas-landing-page.jpg"
+  "shot": "shots/inspiration-saas-landing-page.jpg",
+  "what_ru": "SaaS Landing Page — 860 лендингов SaaS.",
+  "steal_ru": "Структуры лендингов."
  },
  {
   "name": "Dark mode design",
@@ -6717,7 +6773,9 @@
     "why": "perfume site"
    }
   ],
-  "shot": "shots/inspiration-dark-mode-design.jpg"
+  "shot": "shots/inspiration-dark-mode-design.jpg",
+  "what_ru": "Dark Mode Design — тёмные сайты.",
+  "steal_ru": "Почти чёрный фон + один насыщенный акцент."
  },
  {
   "name": "Webdesign inspiration",
@@ -6731,7 +6789,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-webdesign-inspiration.jpg"
+  "shot": "shots/inspiration-webdesign-inspiration.jpg",
+  "what_ru": "Web Design Inspiration — галерея с фильтрами.",
+  "steal_ru": "Поиск по цвету и отрасли."
  },
  {
   "name": "Hoverstat.es",
@@ -6766,7 +6826,9 @@
     "why": "stacks to list portfolio"
    }
   ],
-  "shot": "shots/inspiration-hoverstat-es.jpg"
+  "shot": "shots/inspiration-hoverstat-es.jpg",
+  "what_ru": "Hoverstat.es — экспериментальный веб-дизайн с заметками.",
+  "steal_ru": "Размытый текст, который становится резким при взаимодействии."
  },
  {
   "name": "Admire the web",
@@ -6791,7 +6853,9 @@
     "why": "latest"
    }
   ],
-  "shot": "shots/inspiration-admire-the-web.jpg"
+  "shot": "shots/inspiration-admire-the-web.jpg",
+  "what_ru": "Admire The Web — минималистичные сайты каждый день.",
+  "steal_ru": "Чистые адаптивные референсы."
  },
  {
   "name": "Curated design",
@@ -6805,7 +6869,9 @@
   "license_or_price": "Free; PRO",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-curated-design.jpg"
+  "shot": "shots/inspiration-curated-design.jpg",
+  "what_ru": "Curated — сайты по отраслям и стилям, секции для ИИ-агентов.",
+  "steal_ru": "Подбор секций по стилю."
  },
  {
   "name": "Collect UI",
@@ -6819,7 +6885,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-collect-ui.jpg"
+  "shot": "shots/inspiration-collect-ui.jpg",
+  "what_ru": "Collect UI — ежедневные UI-референсы по категориям.",
+  "steal_ru": "Референсы конкретных экранов."
  },
  {
   "name": "Landingfolio",
@@ -6833,7 +6901,9 @@
   "license_or_price": "Free; course $89",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-landingfolio.jpg"
+  "shot": "shots/inspiration-landingfolio.jpg",
+  "what_ru": "Landingfolio — вдохновение для лендингов.",
+  "steal_ru": "Компоненты лендингов."
  },
  {
   "name": "Siiimple",
@@ -6858,7 +6928,9 @@
     "why": "huge cropped wordmark"
    }
   ],
-  "shot": "shots/inspiration-siiimple.jpg"
+  "shot": "shots/inspiration-siiimple.jpg",
+  "what_ru": "Siiimple — минималистичные сайты с описанием макета.",
+  "steal_ru": "Огромный обрезанный логотип как главный элемент."
  },
  {
   "name": "Typographic posters",
@@ -6883,7 +6955,9 @@
     "why": "archive"
    }
   ],
-  "shot": "shots/inspiration-typographic-posters.jpg"
+  "shot": "shots/inspiration-typographic-posters.jpg",
+  "what_ru": "typo/graphic posters — архив типографских плакатов.",
+  "steal_ru": "Сетки плакатов для смелых типографских обложек."
  },
  {
   "name": "Packaging of the World",
@@ -6903,7 +6977,9 @@
     "why": "best picks"
    }
   ],
-  "shot": "shots/inspiration-packaging-of-the-world.jpg"
+  "shot": "shots/inspiration-packaging-of-the-world.jpg",
+  "what_ru": "Packaging of the World — 46 900 проектов упаковки.",
+  "steal_ru": "Референсы упаковки."
  },
  {
   "name": "Brand guidelines archive",
@@ -6933,7 +7009,9 @@
     "why": "90 pages"
    }
   ],
-  "shot": "shots/inspiration-brand-guidelines-archive.jpg"
+  "shot": "shots/inspiration-brand-guidelines-archive.jpg",
+  "what_ru": "Архив брендбуков в PDF (Porsche, OpenAI, FIFA 2026…).",
+  "steal_ru": "Структура страниц брендбука (правила, можно/нельзя) для слайдов о бренде."
  },
  {
   "name": "Identity Designed",
@@ -6963,7 +7041,9 @@
     "why": "museum identity"
    }
   ],
-  "shot": "shots/inspiration-identity-designed.jpg"
+  "shot": "shots/inspiration-identity-designed.jpg",
+  "what_ru": "Identity Designed — 367 кейсов айдентики.",
+  "steal_ru": "Одна айдентика на слайд с одним сильным носителем."
  },
  {
   "name": "AIGA Eye on Design",
@@ -6988,7 +7068,9 @@
     "why": "trend essay"
    }
   ],
-  "shot": "shots/inspiration-grafik-eye-on-design-aiga.jpg"
+  "shot": "shots/inspiration-grafik-eye-on-design-aiga.jpg",
+  "what_ru": "AIGA Eye on Design — журнал о типографике и истории дизайна.",
+  "steal_ru": "Один смелый символ на весь кадр."
  },
  {
   "name": "Dezeen design",
@@ -7013,7 +7095,9 @@
     "why": "product"
    }
   ],
-  "shot": "shots/inspiration-dezeen-design.jpg"
+  "shot": "shots/inspiration-dezeen-design.jpg",
+  "what_ru": "Dezeen — раздел дизайна.",
+  "steal_ru": "Новости предметного и графического дизайна."
  },
  {
   "name": "Wallpaper*",
@@ -7027,7 +7111,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-wallpaper.jpg"
+  "shot": "shots/inspiration-wallpaper.jpg",
+  "what_ru": "Wallpaper* — журнал о дизайне и архитектуре.",
+  "steal_ru": "Люксовые редакционные референсы."
  },
  {
   "name": "Kinfolk",
@@ -7052,7 +7138,9 @@
     "why": "postmodern home"
    }
   ],
-  "shot": "shots/inspiration-kinfolk.jpg"
+  "shot": "shots/inspiration-kinfolk.jpg",
+  "what_ru": "Kinfolk — журнал (выпуск 61).",
+  "steal_ru": "Слайд-«обложка журнала»: центрированные засечные капители + одно фото."
  },
  {
   "name": "Swissted",
@@ -7077,7 +7165,9 @@
     "why": "poster"
    }
   ],
-  "shot": "shots/inspiration-swissted.jpg"
+  "shot": "shots/inspiration-swissted.jpg",
+  "what_ru": "Swissted — плакаты концертов в швейцарском стиле.",
+  "steal_ru": "Формула: один геометрический мотив + строчная Helvetica."
  },
  {
   "name": "Bauhaus archive",
@@ -7097,7 +7187,9 @@
     "why": "exhibition"
    }
   ],
-  "shot": "shots/inspiration-bauhaus-archive.jpg"
+  "shot": "shots/inspiration-bauhaus-archive.jpg",
+  "what_ru": "Архив Баухауса (Берлин).",
+  "steal_ru": "Крупный синий гротеск с датами поверх фото предмета."
  },
  {
   "name": "Swiss design (Wikipedia)",
@@ -7111,7 +7203,9 @@
   "license_or_price": "CC BY-SA",
   "cyrillic": null,
   "featured": [],
-  "shot": null
+  "shot": null,
+  "what_ru": "Швейцарский стиль (Википедия).",
+  "steal_ru": "Асимметричная модульная сетка, выключка влево."
  },
  {
   "name": "Letterform Archive",
@@ -7141,7 +7235,9 @@
     "why": "multi-script workshop"
    }
   ],
-  "shot": "shots/inspiration-letterform-archive.jpg"
+  "shot": "shots/inspiration-letterform-archive.jpg",
+  "what_ru": "Letterform Archive — коллекция графического искусства.",
+  "steal_ru": "Повёрнутый текст и архивные материалы как фактура."
  },
  {
   "name": "Rijksstudio",
@@ -7166,7 +7262,9 @@
     "why": "explore tool"
    }
   ],
-  "shot": "shots/inspiration-rijksstudio.jpg"
+  "shot": "shots/inspiration-rijksstudio.jpg",
+  "what_ru": "Коллекция Рейксмюсеума.",
+  "steal_ru": "Макро-фрагмент старой картины как фактурный фон."
  },
  {
   "name": "Public Domain Review",
@@ -7186,7 +7284,9 @@
     "why": "curated public-domain imagery"
    }
   ],
-  "shot": "shots/inspiration-public-domain-review.jpg"
+  "shot": "shots/inspiration-public-domain-review.jpg",
+  "what_ru": "The Public Domain Review — редкие работы в общественном достоянии.",
+  "steal_ru": "Винтажные научные гравюры вместо ИИ-картинок."
  },
  {
   "name": "Internet Archive images",
@@ -7200,7 +7300,9 @@
   "license_or_price": "Various",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-internet-archive-images.jpg"
+  "shot": "shots/inspiration-internet-archive-images.jpg",
+  "what_ru": "Изображения Internet Archive.",
+  "steal_ru": "Архивные картинки."
  },
  {
   "name": "Cosmos clusters",
@@ -7225,7 +7327,9 @@
     "why": "type cluster"
    }
   ],
-  "shot": "shots/inspiration-cosmos-clusters.jpg"
+  "shot": "shots/inspiration-cosmos-clusters.jpg",
+  "what_ru": "Cosmos Explore — тематические подборки.",
+  "steal_ru": "Подборки по типографике, моушну, кино."
  },
  {
   "name": "Behance Russia",
@@ -7255,7 +7359,9 @@
     "why": "illustration"
    }
   ],
-  "shot": "shots/inspiration-behance-russia.jpg"
+  "shot": "shots/inspiration-behance-russia.jpg",
+  "what_ru": "Behance: креативщики из России.",
+  "steal_ru": "Русскоязычные референсы."
  },
  {
   "name": "Tilda made on",
@@ -7275,7 +7381,9 @@
     "why": "scrollytelling"
    }
   ],
-  "shot": "shots/inspiration-tilda-made-on.jpg"
+  "shot": "shots/inspiration-tilda-made-on.jpg",
+  "what_ru": "#madeontilda — сайты на Тильде.",
+  "steal_ru": "Фильтр «лонгриды» — сюжетная прокрутка."
  },
  {
   "name": "Sostav.ru",
@@ -7295,7 +7403,9 @@
     "why": "market map"
    }
   ],
-  "shot": "shots/inspiration-ratatype-sostav-ru.jpg"
+  "shot": "shots/inspiration-ratatype-sostav-ru.jpg",
+  "what_ru": "Sostav.ru — новости рекламы и маркетинга, рейтинги агентств.",
+  "steal_ru": "Обзор российского рекламного рынка."
  },
  {
   "name": "AdIndex",
@@ -7309,7 +7419,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-adindex.jpg"
+  "shot": "shots/inspiration-adindex.jpg",
+  "what_ru": "AdIndex — медиа о рекламном бизнесе.",
+  "steal_ru": "Кейсы и рейтинги."
  },
  {
   "name": "Cossa",
@@ -7323,7 +7435,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-cossa.jpg"
+  "shot": "shots/inspiration-cossa.jpg",
+  "what_ru": "Cossa — медиа о digital-маркетинге.",
+  "steal_ru": "Кейсы digital."
  },
  {
   "name": "Habr design",
@@ -7337,7 +7451,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": null
+  "shot": null,
+  "what_ru": "Хабр «Интерфейсы».",
+  "steal_ru": "Русскоязычные статьи об UI."
  },
  {
   "name": "Главред (Maxim Ilyakhov)",
@@ -7357,7 +7473,9 @@
     "why": "writing advice"
    }
   ],
-  "shot": "shots/inspiration-kovodstvo-ilyakhov.jpg"
+  "shot": "shots/inspiration-kovodstvo-ilyakhov.jpg",
+  "what_ru": "Главред — сервис очистки текста от словесного мусора.",
+  "steal_ru": "Прогонять весь русский текст слайдов через Главред."
  },
  {
   "name": "Tagline (Тэглайн)",
@@ -7371,7 +7489,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-russian-design-award-tagline.jpg"
+  "shot": "shots/inspiration-russian-design-award-tagline.jpg",
+  "what_ru": "Тэглайн — рейтинги digital-рынка и премия.",
+  "steal_ru": "Рейтинги агентств."
  },
  {
   "name": "Red Dot",
@@ -7391,7 +7511,9 @@
     "why": "winners"
    }
   ],
-  "shot": "shots/inspiration-red-dot.jpg"
+  "shot": "shots/inspiration-red-dot.jpg",
+  "what_ru": "Red Dot — премия за дизайн.",
+  "steal_ru": "Победители — референсы продукта и коммуникаций."
  },
  {
   "name": "iF Design",
@@ -7411,7 +7533,9 @@
     "why": "trends"
    }
   ],
-  "shot": "shots/inspiration-if-design.jpg"
+  "shot": "shots/inspiration-if-design.jpg",
+  "what_ru": "iF Design Award — с 1953 года.",
+  "steal_ru": "Победители и отчёт о трендах."
  },
  {
   "name": "D&AD",
@@ -7431,7 +7555,9 @@
     "why": "winning work"
    }
   ],
-  "shot": "shots/inspiration-d-ad.jpg"
+  "shot": "shots/inspiration-d-ad.jpg",
+  "what_ru": "D&AD — премия креативности, архив работ.",
+  "steal_ru": "Архив лучших кампаний."
  },
  {
   "name": "Cannes Lions",
@@ -7445,7 +7571,9 @@
   "license_or_price": null,
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-cannes-lions.jpg"
+  "shot": "shots/inspiration-cannes-lions.jpg",
+  "what_ru": "Каннские львы 2027.",
+  "steal_ru": "Лучшая реклама мира."
  },
  {
   "name": "Type Directors Club",
@@ -7465,7 +7593,9 @@
     "why": "campaign"
    }
   ],
-  "shot": "shots/inspiration-type-directors-club.jpg"
+  "shot": "shots/inspiration-type-directors-club.jpg",
+  "what_ru": "Type Directors Club — конкурс типографики.",
+  "steal_ru": "Слайд жюри/команды: портреты на чередующихся цветных плашках."
  },
  {
   "name": "Motion Awards",
@@ -7490,7 +7620,9 @@
     "why": "15 disciplines"
    }
   ],
-  "shot": "shots/inspiration-motion-awards.jpg"
+  "shot": "shots/inspiration-motion-awards.jpg",
+  "what_ru": "The Motion Awards — премия моушн-дизайна.",
+  "steal_ru": "Тонкие золотые засечки на чёрном + огромная римская цифра."
  },
  {
   "name": "Ciclope festival",
@@ -7515,7 +7647,9 @@
     "why": "craft winners"
    }
   ],
-  "shot": "shots/inspiration-ciclope-festival.jpg"
+  "shot": "shots/inspiration-ciclope-festival.jpg",
+  "what_ru": "CICLOPE — фестиваль ремесла в рекламе и кино.",
+  "steal_ru": "Библиотека выступлений."
  },
  {
   "name": "Pentawards",
@@ -7535,7 +7669,9 @@
     "why": "free report"
    }
   ],
-  "shot": "shots/inspiration-pentawards.jpg"
+  "shot": "shots/inspiration-pentawards.jpg",
+  "what_ru": "Pentawards — премия за дизайн упаковки.",
+  "steal_ru": "Отчёт о трендах упаковки."
  },
  {
   "name": "Behance best of",
@@ -7560,7 +7696,9 @@
     "why": "product"
    }
   ],
-  "shot": "shots/inspiration-behance-best-of.jpg"
+  "shot": "shots/inspiration-behance-best-of.jpg",
+  "what_ru": "Best of Behance.",
+  "steal_ru": "Кураторские проекты."
  },
  {
   "name": "Dribbble playoffs",
@@ -7574,7 +7712,9 @@
   "license_or_price": null,
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/inspiration-dribbble-playoffs.jpg"
+  "shot": "shots/inspiration-dribbble-playoffs.jpg",
+  "what_ru": "Dribbble Playoffs — ответы дизайнеров на одну работу.",
+  "steal_ru": "Сравнить разные решения одной задачи."
  },
  {
   "name": "Codrops",
@@ -7609,7 +7749,9 @@
     "why": "2,000+ standout sites"
    }
   ],
-  "shot": "shots/inspiration-codrops.jpg"
+  "shot": "shots/inspiration-codrops.jpg",
+  "what_ru": "Codrops — уроки и кейсы творческого веба.",
+  "steal_ru": "Застывший момент, нарисованный в браузере, — кинематографичное интро."
  },
  {
   "name": "Codrops demos",
@@ -7644,7 +7786,9 @@
     "why": "UI library"
    }
   ],
-  "shot": "shots/inspiration-codrops-demos.jpg"
+  "shot": "shots/inspiration-codrops-demos.jpg",
+  "what_ru": "Codrops Demos — 500+ бесплатных демо (MIT).",
+  "steal_ru": "Кинетическая типографика при прокрутке, шлейфы, переходы страниц."
  },
  {
   "name": "Codrops collective",
@@ -7658,7 +7802,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": null
+  "shot": null,
+  "what_ru": "Архив Codrops Collective (закрыт в 2025).",
+  "steal_ru": "Еженедельные подборки ссылок 2012–2025."
  },
  {
   "name": "Awwwards",
@@ -11941,7 +12087,9 @@
     "why": "Pyramid explanation"
    }
   ],
-  "shot": "shots/thinking-barbara-minto-pyramid.jpg"
+  "shot": "shots/thinking-barbara-minto-pyramid.jpg",
+  "what_ru": "Пирамида Минто и схема SCQ (ситуация–осложнение–вопрос).",
+  "steal_ru": "Начинать с SCQ, затем главная мысль и три группы доводов; заголовки слайдов — выводы."
  },
  {
   "name": "Nancy Duarte Resonate",
@@ -11961,7 +12109,9 @@
     "why": "Free guides and templates"
    }
   ],
-  "shot": "shots/thinking-nancy-duarte-resonate.jpg"
+  "shot": "shots/thinking-nancy-duarte-resonate.jpg",
+  "what_ru": "«Resonate» Нэнси Дуарте — презентация как история.",
+  "steal_ru": "Чередовать «как есть» и «как может быть», в конце — призыв к действию."
  },
  {
   "name": "Made to Stick (Heath)",
@@ -11981,7 +12131,9 @@
     "why": "Free downloads"
    }
   ],
-  "shot": "shots/thinking-made-to-stick-heath.jpg"
+  "shot": "shots/thinking-made-to-stick-heath.jpg",
+  "what_ru": "«Made to Stick» братьев Хиз — шесть свойств «липких» идей.",
+  "steal_ru": "Прогонять ключевые слайды через SUCCESs: просто, неожиданно, конкретно, достоверно, эмоционально, история."
  },
  {
   "name": "Steve Jobs iPhone keynote (YouTube)",
@@ -11995,7 +12147,9 @@
   "license_or_price": "Free to watch.",
   "cyrillic": null,
   "featured": [],
-  "shot": null
+  "shot": null,
+  "what_ru": "Стив Джобс представляет iPhone (2007).",
+  "steal_ru": "Нарастание и раскрытие: три иконки сливаются в одну; одна мысль на слайд; паузы."
  },
  {
   "name": "Hans Rosling TED",
@@ -12015,7 +12169,9 @@
     "why": "Recreate the bubble chart"
    }
   ],
-  "shot": "shots/thinking-hans-rosling-ted.jpg"
+  "shot": "shots/thinking-hans-rosling-ted.jpg",
+  "what_ru": "Ханс Рослинг на TED: «Лучшая статистика, которую вы видели».",
+  "steal_ru": "Анимировать данные во времени и комментировать вживую, как спортивный репортаж."
  },
  {
   "name": "Takahashi method",
@@ -12029,7 +12185,9 @@
   "license_or_price": "Free.",
   "cyrillic": null,
   "featured": [],
-  "shot": null
+  "shot": null,
+  "what_ru": "Метод Такахаси — огромные слова на слайде (Википедия).",
+  "steal_ru": "Кинетические открытия: одно огромное слово на слайд, быстрая смена."
  },
  {
   "name": "Pecha Kucha",
@@ -12049,7 +12207,9 @@
     "why": "Examples"
    }
   ],
-  "shot": "shots/thinking-pecha-kucha.jpg"
+  "shot": "shots/thinking-pecha-kucha.jpg",
+  "what_ru": "PechaKucha: 20 слайдов × 20 секунд.",
+  "steal_ru": "Авто-смена слайдов заставляет делать их картинками и точно писать текст."
  },
  {
   "name": "Ignite talks",
@@ -12063,7 +12223,9 @@
   "license_or_price": "Free; Pro workshops paid.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-ignite-talks.jpg"
+  "shot": "shots/thinking-ignite-talks.jpg",
+  "what_ru": "Ignite: 20 слайдов по 15 секунд.",
+  "steal_ru": "Единица дизайна — 15 секунд: одна картинка + одна фраза."
  },
  {
   "name": "Sequoia pitch deck template",
@@ -12077,7 +12239,9 @@
   "license_or_price": "Free.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-sequoia-pitch-deck-template.jpg"
+  "shot": "shots/thinking-sequoia-pitch-deck-template.jpg",
+  "what_ru": "Sequoia: как писать бизнес-план — классическая структура питча.",
+  "steal_ru": "Базовый скелет питча; обязательно слайд «Почему сейчас?»."
  },
  {
   "name": "YC how to pitch",
@@ -12091,7 +12255,9 @@
   "license_or_price": "Free.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-yc-how-to-pitch.jpg"
+  "shot": "shots/thinking-yc-how-to-pitch.jpg",
+  "what_ru": "YC: как сделать питч-дек лучше (Кевин Хейл).",
+  "steal_ru": "Проверка: читаемо, просто, очевидно — с последнего ряда."
  },
  {
   "name": "Ilyakhov — Пиши сокращай",
@@ -12111,7 +12277,9 @@
     "why": "Books on editing and visual storytelling"
    }
   ],
-  "shot": "shots/thinking-ilyakhov-пиши-сокращай.jpg"
+  "shot": "shots/thinking-ilyakhov-пиши-сокращай.jpg",
+  "what_ru": "Максим Ильяхов, «Пиши, сокращай» — инфостиль.",
+  "steal_ru": "Редактировать текст слайдов: факты вместо оценок, без стоп-слов, глаголы в заголовках."
  },
  {
   "name": "Ководство Лебедева",
@@ -12125,7 +12293,9 @@
   "license_or_price": "Free online; book paid.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-ководство-лебедева.jpg"
+  "shot": "shots/thinking-ководство-лебедева.jpg",
+  "what_ru": "«Ководство» Артемия Лебедева — эссе о дизайне.",
+  "steal_ru": "Правила русской типографики (кавычки, тире, неразрывные пробелы) для кириллических слайдов."
  },
  {
   "name": "Нора Гал / Слово живое и мёртвое",
@@ -12139,7 +12309,9 @@
   "license_or_price": "Free (CC BY-SA).",
   "cyrillic": null,
   "featured": [],
-  "shot": null
+  "shot": null,
+  "what_ru": "«Слово живое и мёртвое» Норы Галь (Википедия).",
+  "steal_ru": "Чистить русский текст от канцелярита: глаголы вместо отглагольных существительных."
  },
  {
   "name": "Josef Müller-Brockmann grid",
@@ -12153,7 +12325,9 @@
   "license_or_price": "Free (CC BY-SA).",
   "cyrillic": null,
   "featured": [],
-  "shot": null
+  "shot": null,
+  "what_ru": "Йозеф Мюллер-Брокманн — швейцарский стиль, модульные сетки.",
+  "steal_ru": "Строить слайды на модульной сетке; его плакаты — референс абстрактных титулов."
  },
  {
   "name": "Refactoring UI",
@@ -12167,7 +12341,9 @@
   "license_or_price": "Paid ($99–149 per package); 2 chapters free.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-refactoring-ui.jpg"
+  "shot": "shots/thinking-refactoring-ui.jpg",
+  "what_ru": "Refactoring UI — тактики UI-дизайна от создателей Tailwind.",
+  "steal_ru": "Иерархия весом и цветом, шкала отступов, без серого текста на цветном фоне."
  },
  {
   "name": "Laws of UX",
@@ -12187,7 +12363,9 @@
     "why": "Deeper write-ups"
    }
   ],
-  "shot": "shots/thinking-laws-of-ux.jpg"
+  "shot": "shots/thinking-laws-of-ux.jpg",
+  "what_ru": "Laws of UX — карточки 30+ психологических законов дизайна.",
+  "steal_ru": "Эффекты края и фон Ресторф для структуры и акцентов; формат карточек — для слайдов-принципов."
  },
  {
   "name": "Gestalt principles (IxDF)",
@@ -12201,7 +12379,9 @@
   "license_or_price": "Free topic page; courses paid.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-gestalt-principles-ixdf.jpg"
+  "shot": "shots/thinking-gestalt-principles-ixdf.jpg",
+  "what_ru": "Принципы гештальта (IxDF).",
+  "steal_ru": "Группировать близостью и общей областью вместо рамок; общая судьба — для анимации групп."
  },
  {
   "name": "Design systems gallery",
@@ -12215,7 +12395,9 @@
   "license_or_price": "Free.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-design-systems-gallery.jpg"
+  "shot": "shots/thinking-design-systems-gallery.jpg",
+  "what_ru": "Design Systems Repo — коллекция дизайн-систем (частично устарела).",
+  "steal_ru": "Смотреть, как описывают токены цвета и шрифта."
  },
  {
   "name": "Component gallery",
@@ -12235,7 +12417,9 @@
     "why": "Quote/testimonial patterns"
    }
   ],
-  "shot": "shots/thinking-component-gallery.jpg"
+  "shot": "shots/thinking-component-gallery.jpg",
+  "what_ru": "The Component Gallery — 60 компонентов из 95 дизайн-систем.",
+  "steal_ru": "Паттерны цитаты, карточки, вкладок для веб-презентаций."
  },
  {
   "name": "Brutalist websites",
@@ -12249,7 +12433,9 @@
   "license_or_price": "Free.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-brutalist-websites.jpg"
+  "shot": "shots/thinking-brutalist-websites.jpg",
+  "what_ru": "Brutalist Websites — архив «сырых» сайтов.",
+  "steal_ru": "Брутальная презентация: системный моно, жёсткие рамки, видимая сетка."
  },
  {
   "name": "Neobrutalism (gallery)",
@@ -12269,7 +12455,9 @@
     "why": "Star/burst shapes"
    }
   ],
-  "shot": "shots/thinking-neobrutalism-gallery.jpg"
+  "shot": "shots/thinking-neobrutalism-gallery.jpg",
+  "what_ru": "neobrutalism.dev — компоненты в стиле необрутализма.",
+  "steal_ru": "Толстые чёрные рамки + жёсткая тень + яркая заливка для игривых презентаций."
  },
  {
   "name": "Bento grids",
@@ -12289,7 +12477,9 @@
     "why": "Free bento templates"
    }
   ],
-  "shot": "shots/thinking-bento-grids.jpg"
+  "shot": "shots/thinking-bento-grids.jpg",
+  "what_ru": "BentoGrids — подборка «бенто»-сеток.",
+  "steal_ru": "Слайд возможностей: одна большая плитка + 4–6 малых (цифра, фото, цитата)."
  },
  {
   "name": "Glassmorphism generator",
@@ -12303,7 +12493,9 @@
   "license_or_price": "Free tool; academy paid.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-glassmorphism-generator.jpg"
+  "shot": "shots/thinking-glassmorphism-generator.jpg",
+  "what_ru": "Генератор «гласморфизма» (матовое стекло).",
+  "steal_ru": "Стеклянные карточки поверх размытого цветного фона — экономно и с контрастом."
  },
  {
   "name": "Claymorphism generator",
@@ -12317,7 +12509,9 @@
   "license_or_price": "Free tool.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-claymorphism-generator.jpg"
+  "shot": "shots/thinking-claymorphism-generator.jpg",
+  "what_ru": "Генератор «клейморфизма» (мягкие объёмные формы).",
+  "steal_ru": "«Пластилиновые» карточки для дружелюбных потребительских презентаций."
  },
  {
   "name": "Trends: Pinterest Predicts",
@@ -12337,7 +12531,9 @@
     "why": "Full report"
    }
   ],
-  "shot": null
+  "shot": null,
+  "what_ru": "Pinterest Predicts 2026 — 21 будущий тренд.",
+  "steal_ru": "Neo Deco и Poetcore как эстетические направления."
  },
  {
   "name": "Trends: Kittl design trends",
@@ -12351,7 +12547,9 @@
   "license_or_price": "Free.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-trends-kittl-design-trends.jpg"
+  "shot": "shots/thinking-trends-kittl-design-trends.jpg",
+  "what_ru": "Блог Kittl: тренды графического дизайна 2027.",
+  "steal_ru": "Формулировка «личность вместо идеальности» — аргумент против ИИ-вида."
  },
  {
   "name": "Kittl",
@@ -12365,7 +12563,9 @@
   "license_or_price": "Free tier; paid plans.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-kittl.jpg"
+  "shot": "shots/thinking-kittl.jpg",
+  "what_ru": "Kittl — ИИ-платформа дизайна для мерча.",
+  "steal_ru": "Быстрые мокапы мерча."
  },
  {
   "name": "Penpot",
@@ -12385,7 +12585,9 @@
     "why": "AI agents in Penpot"
    }
   ],
-  "shot": "shots/thinking-penpot.jpg"
+  "shot": "shots/thinking-penpot.jpg",
+  "what_ru": "Penpot — открытая платформа дизайна с MCP.",
+  "steal_ru": "Самостоятельный хостинг файлов; Claude может править макеты через MCP."
  },
  {
   "name": "Figma community",
@@ -12405,7 +12607,9 @@
     "why": "Animations and experiments feed"
    }
   ],
-  "shot": "shots/thinking-figma-community.jpg"
+  "shot": "shots/thinking-figma-community.jpg",
+  "what_ru": "Figma Community — шаблоны, плагины, «Riffs».",
+  "steal_ru": "Искать шаблоны презентаций и анимации."
  },
  {
   "name": "Figma config talks",
@@ -12419,7 +12623,9 @@
   "license_or_price": "Virtual free; in-person paid.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-figma-config-talks.jpg"
+  "shot": "shots/thinking-figma-config-talks.jpg",
+  "what_ru": "Figma Config 2027 — конференция.",
+  "steal_ru": "Записи кейноутов — эталон моушна для запуска продукта."
  },
  {
   "name": "Framer academy",
@@ -12439,7 +12645,9 @@
     "why": "Motion lessons"
    }
   ],
-  "shot": "shots/thinking-framer-academy.jpg"
+  "shot": "shots/thinking-framer-academy.jpg",
+  "what_ru": "Framer Academy — 109 уроков.",
+  "steal_ru": "Уроки анимаций для сайтов-презентаций."
  },
  {
   "name": "Rauno — invisible details of interaction design",
@@ -12459,7 +12667,9 @@
     "why": "More interaction essays"
    }
   ],
-  "shot": "shots/thinking-rauno-invisible-details-of-interaction-design.jpg"
+  "shot": "shots/thinking-rauno-invisible-details-of-interaction-design.jpg",
+  "what_ru": "Рауно Фрайберг: «Невидимые детали дизайна взаимодействий».",
+  "steal_ru": "Элементы анимируются оттуда, откуда пришли; частые действия — меньше анимации."
  },
  {
   "name": "Vercel Geist",
@@ -12484,7 +12694,9 @@
     "why": "Sans/Mono/Serif/Pixel"
    }
   ],
-  "shot": "shots/thinking-vercel-geist.jpg"
+  "shot": "shots/thinking-vercel-geist.jpg",
+  "what_ru": "Vercel Geist — дизайн-система и шрифты Geist.",
+  "steal_ru": "Geist Sans/Mono для технических презентаций; монохром + один акцент."
  },
  {
   "name": "Stripe press",
@@ -12504,7 +12716,9 @@
     "why": "Agent-readable catalog"
    }
   ],
-  "shot": "shots/thinking-stripe-press.jpg"
+  "shot": "shots/thinking-stripe-press.jpg",
+  "what_ru": "Stripe Press — издательство с 3D-сайтом книг.",
+  "steal_ru": "Продукт как 3D-объект в живописном пейзаже; курсивная засечная навигация."
  },
  {
   "name": "Apple Design Awards",
@@ -12518,7 +12732,9 @@
   "license_or_price": "Free.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-apple-design-awards.jpg"
+  "shot": "shots/thinking-apple-design-awards.jpg",
+  "what_ru": "Apple Design Awards 2026.",
+  "steal_ru": "Иконки и визуалы победителей — эталон полировки."
  },
  {
   "name": "Not-AI look: Kurzgesagt process",
@@ -12538,7 +12754,9 @@
     "why": "Motion style reference"
    }
   ],
-  "shot": "shots/thinking-not-ai-look-kurzgesagt-process.jpg"
+  "shot": "shots/thinking-not-ai-look-kurzgesagt-process.jpg",
+  "what_ru": "Kurzgesagt — кто они и как работают.",
+  "steal_ru": "Ограниченная палитра на сцену, мягкие свечения, простые персонажи, постоянное лёгкое движение."
  },
  {
   "name": "Ghibli background art (Wikipedia: Kazuo Oga)",
@@ -12552,7 +12770,9 @@
   "license_or_price": "Free (CC BY-SA).",
   "cyrillic": null,
   "featured": [],
-  "shot": null
+  "shot": null,
+  "what_ru": "Кадзуо Ога — художник фонов Ghibli (Википедия).",
+  "steal_ru": "Живописные фоны слоями для параллакс-заставок."
  },
  {
   "name": "Spider-Verse look breakdown (Sony Imageworks)",
@@ -12566,7 +12786,9 @@
   "license_or_price": "Free.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-spider-verse-look-breakdown-sony-imageworks.jpg"
+  "shot": "shots/thinking-spider-verse-look-breakdown-sony-imageworks.jpg",
+  "what_ru": "Sony Pictures Imageworks — студия «Человека-паука: Через вселенные».",
+  "steal_ru": "Анимация «на двойках», полутоновая штриховка, цветовой сдвиг."
  },
  {
   "name": "Klaus look (SPA Studios)",
@@ -12586,7 +12808,9 @@
     "why": "Projects"
    }
   ],
-  "shot": "shots/thinking-klaus-look-spa-studios.jpg"
+  "shot": "shots/thinking-klaus-look-spa-studios.jpg",
+  "what_ru": "The SPA Studios — студия мультфильма «Клаус».",
+  "steal_ru": "Тёплый контровой свет и объёмная светотень на плоских иллюстрациях."
  },
  {
   "name": "Frameset",
@@ -12606,7 +12830,9 @@
     "why": "Curated frames"
    }
   ],
-  "shot": "shots/thinking-frameset.jpg"
+  "shot": "shots/thinking-frameset.jpg",
+  "what_ru": "Frame Set — поиск кадров из фильмов фразой.",
+  "steal_ru": "Мудборды света и операторской работы для роликов."
  },
  {
   "name": "Movie barcode / colors of film",
@@ -12626,7 +12852,9 @@
     "why": "Example barcode"
    }
   ],
-  "shot": "shots/thinking-movie-barcode-colors-of-film.jpg"
+  "shot": "shots/thinking-movie-barcode-colors-of-film.jpg",
+  "what_ru": "The Colors of Motion — цветовые штрихкоды фильмов.",
+  "steal_ru": "Палитра презентации из штрихкода фильма."
  },
  {
   "name": "Edward Tufte PowerPoint essay",
@@ -12640,7 +12868,9 @@
   "license_or_price": "Note free; booklet paid.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-edward-tufte-powerpoint-essay.jpg"
+  "shot": "shots/thinking-edward-tufte-powerpoint-essay.jpg",
+  "what_ru": "Тафти: «Когнитивный стиль PowerPoint».",
+  "steal_ru": "Плотная раздатка на одну страницу; без вложенных пунктов."
  },
  {
   "name": "Garr Reynolds Presentation Zen",
@@ -12654,7 +12884,9 @@
   "license_or_price": "Free blog; books paid.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-garr-reynolds-presentation-zen.jpg"
+  "shot": "shots/thinking-garr-reynolds-presentation-zen.jpg",
+  "what_ru": "Блог Presentation Zen Гарра Рейнольдса.",
+  "steal_ru": "Простота: фото на весь слайд + несколько слов; репетировать как стендап."
  },
  {
   "name": "Lawrence Lessig style",
@@ -12668,7 +12900,9 @@
   "license_or_price": "Free.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-lawrence-lessig-style.jpg"
+  "shot": "shots/thinking-lawrence-lessig-style.jpg",
+  "what_ru": "Стиль Лессига: сотни слайдов, по слову или картинке.",
+  "steal_ru": "Резать текст на фразы под речь; чёрные слайды, белый текст."
  },
  {
   "name": "TED design guidelines",
@@ -12688,7 +12922,9 @@
     "why": "Current official guide location"
    }
   ],
-  "shot": "shots/thinking-ted-design-guidelines.jpg"
+  "shot": "shots/thinking-ted-design-guidelines.jpg",
+  "what_ru": "TED: 6 правил сильных слайдов (до/после).",
+  "steal_ru": "Заменять штампы (рукопожатия, пазлы) метафорическими фото; одна мысль на слайд."
  },
  {
   "name": "Airbnb pitch deck (Slidebean)",
@@ -12702,7 +12938,9 @@
   "license_or_price": "Free (email for download).",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-airbnb-pitch-deck-slidebean.jpg"
+  "shot": "shots/thinking-airbnb-pitch-deck-slidebean.jpg",
+  "what_ru": "Разбор питч-дека Airbnb 2009 (Slidebean).",
+  "steal_ru": "Слайд конкурентов 2×2 и три круга размера рынка — готовые шаблоны."
  },
  {
   "name": "Grid systems (Vignelli canon)",
@@ -12716,7 +12954,9 @@
   "license_or_price": "Free PDF (distributed by Vignelli/RIT); print edition by Lars Müller.",
   "cyrillic": null,
   "featured": [],
-  "shot": null
+  "shot": null,
+  "what_ru": "Канон Виньелли (PDF).",
+  "steal_ru": "1–2 гарнитуры, 2–3 кегля, строгая сетка с полями, красный — единственный акцент."
  },
  {
   "name": "Trends: Envato design trends",
@@ -12730,7 +12970,9 @@
   "license_or_price": "Free.",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/thinking-trends-envato-design-trends.jpg"
+  "shot": "shots/thinking-trends-envato-design-trends.jpg",
+  "what_ru": "Блог Envato: тренды дизайна.",
+  "steal_ru": "Тренд на несовершенство (зерно, размытие, lo-fi) как аргумент против ИИ-вида."
  },
  {
   "name": "Y2K aesthetic (Aesthetics wiki)",
@@ -12872,7 +13114,9 @@
   "license_or_price": "OFL/Apache (free)",
   "cyrillic": "yes",
   "featured": [],
-  "shot": "shots/type-google-fonts-cyrillic.jpg"
+  "shot": "shots/type-google-fonts-cyrillic.jpg",
+  "what_ru": "Google Fonts с фильтром кириллицы.",
+  "steal_ru": "Кириллица + «Sophisticated» — шорт-лист бесплатных шрифтов."
  },
  {
   "name": "Fontshare",
@@ -12897,7 +13141,9 @@
     "why": "59 pairs"
    }
   ],
-  "shot": "shots/type-fontshare.jpg"
+  "shot": "shots/type-fontshare.jpg",
+  "what_ru": "Fontshare — 100 бесплатных шрифтов (Satoshi, General Sans).",
+  "steal_ru": "Раздел пар — проверенные сочетания заголовок/текст."
  },
  {
   "name": "Pangram Pangram",
@@ -12922,7 +13168,9 @@
     "why": "Swiss sans"
    }
   ],
-  "shot": "shots/type-pangram-pangram.jpg"
+  "shot": "shots/type-pangram-pangram.jpg",
+  "what_ru": "Pangram Pangram — шрифты на пробу (Neue Montreal).",
+  "steal_ru": "Neue Montreal крупно с плотным трекингом для обложки."
  },
  {
   "name": "Velvetyne",
@@ -12936,7 +13184,9 @@
   "license_or_price": "Libre (OFL)",
   "cyrillic": "unknown",
   "featured": [],
-  "shot": "shots/type-velvetyne.jpg"
+  "shot": "shots/type-velvetyne.jpg",
+  "what_ru": "Velvetyne — свободные шрифты (сайт на «забастовке»).",
+  "steal_ru": "Огромный рукописный поверх плотного текста — слайд-манифест."
  },
  {
   "name": "Collletttivo",
@@ -12956,7 +13206,9 @@
     "why": "popular free grotesk"
    }
   ],
-  "shot": "shots/type-collletttivo.jpg"
+  "shot": "shots/type-collletttivo.jpg",
+  "what_ru": "Collletttivo — итальянская сеть открытых шрифтов.",
+  "steal_ru": "Огромные обрезанные буквы на цветной плашке."
  },
  {
   "name": "Uncut",
@@ -12970,7 +13222,9 @@
   "license_or_price": "Free (per font licence)",
   "cyrillic": "unknown",
   "featured": [],
-  "shot": "shots/type-uncut.jpg"
+  "shot": "shots/type-uncut.jpg",
+  "what_ru": "UNCUT — каталог 163 бесплатных современных шрифтов.",
+  "steal_ru": "Бесплатные свежие гарнитуры."
  },
  {
   "name": "Type Today",
@@ -12995,7 +13249,9 @@
     "why": "journal"
    }
   ],
-  "shot": "shots/type-type-today.jpg"
+  "shot": "shots/type-type-today.jpg",
+  "what_ru": "type.today — современные шрифты, многие с кириллицей.",
+  "steal_ru": "Семейства разной ширины для кириллических заголовков."
  },
  {
   "name": "Brownfox",
@@ -13020,7 +13276,9 @@
     "why": "geometric"
    }
   ],
-  "shot": "shots/type-brownfox.jpg"
+  "shot": "shots/type-brownfox.jpg",
+  "what_ru": "Brownfox — независимая студия (Formular, Geometria) с кириллицей.",
+  "steal_ru": "Крупные цифры на синей плашке как герой данных."
  },
  {
   "name": "Contrast Foundry",
@@ -13045,7 +13303,9 @@
     "why": "Latin+Cyrillic display"
    }
   ],
-  "shot": "shots/type-contrast-foundry.jpg"
+  "shot": "shots/type-contrast-foundry.jpg",
+  "what_ru": "Contrast Foundry — CoFo Sans Global (8 письменностей, кириллица).",
+  "steal_ru": "CoFo Sans для двуязычных презентаций."
  },
  {
   "name": "ParaType",
@@ -13070,7 +13330,9 @@
     "why": "font finder"
    }
   ],
-  "shot": "shots/type-paratype.jpg"
+  "shot": "shots/type-paratype.jpg",
+  "what_ru": "ParaType — крупнейшая российская шрифтовая студия.",
+  "steal_ru": "Pragmatica/DIN 2014 — нейтральная читаемая кириллица."
  },
  {
   "name": "Typejournal",
@@ -13100,7 +13362,9 @@
     "why": "block letters history"
    }
   ],
-  "shot": "shots/type-typejournal.jpg"
+  "shot": "shots/type-typejournal.jpg",
+  "what_ru": "Журнал «Шрифт» — о типографике и языке.",
+  "steal_ru": "Исторические кириллические формы для выразительных заголовков."
  },
  {
   "name": "Cyreal",
@@ -13125,7 +13389,9 @@
     "why": "didone display"
    }
   ],
-  "shot": "shots/type-cyreal.jpg"
+  "shot": "shots/type-cyreal.jpg",
+  "what_ru": "Cyreal — свободные шрифты с кириллицей (Lora, Prata).",
+  "steal_ru": "Lora или Prata — изящные бесплатные кириллические засечки."
  },
  {
   "name": "Future Fonts",
@@ -13155,7 +13421,9 @@
     "why": "playful display"
    }
   ],
-  "shot": "shots/type-future-fonts.jpg"
+  "shot": "shots/type-future-fonts.jpg",
+  "what_ru": "Future Fonts — шрифты в разработке.",
+  "steal_ru": "Свежий акцидентный шрифт, чтобы заголовки не были как у всех."
  },
  {
   "name": "Klim",
@@ -13185,7 +13453,9 @@
     "why": "editorial serif"
    }
   ],
-  "shot": "shots/type-klim.jpg"
+  "shot": "shots/type-klim.jpg",
+  "what_ru": "Klim — Söhne, Tiempos, Founders Grotesk.",
+  "steal_ru": "Огромный размытый знак как абстрактный фон."
  },
  {
   "name": "Grilli Type",
@@ -13210,7 +13480,9 @@
     "why": "microsite"
    }
   ],
-  "shot": "shots/type-grilli-type.jpg"
+  "shot": "shots/type-grilli-type.jpg",
+  "what_ru": "Grilli Type — GT America, GT Alpina и др.",
+  "steal_ru": "Фото предмета, взаимодействующее с шрифтом."
  },
  {
   "name": "ABC Dinamo",
@@ -13230,7 +13502,9 @@
     "why": "customise fonts"
    }
   ],
-  "shot": "shots/type-abc-dinamo.jpg"
+  "shot": "shots/type-abc-dinamo.jpg",
+  "what_ru": "ABC Dinamo — шрифты и настройщик альтернатив.",
+  "steal_ru": "Настроить альтернативные знаки — уникальный заголовок."
  },
  {
   "name": "Commercial Type",
@@ -13255,7 +13529,9 @@
     "why": "new family"
    }
   ],
-  "shot": "shots/type-commercial-type.jpg"
+  "shot": "shots/type-commercial-type.jpg",
+  "what_ru": "Commercial Type — шрифты с историческими корнями.",
+  "steal_ru": "Сложенные строки во всю ширину разными начертаниями."
  },
  {
   "name": "Production Type",
@@ -13275,7 +13551,9 @@
     "why": "new release"
    }
   ],
-  "shot": "shots/type-production-type.jpg"
+  "shot": "shots/type-production-type.jpg",
+  "what_ru": "Production Type — парижская студия (Vendôme Nouveau).",
+  "steal_ru": "Показывать шрифт на реальном сфотографированном предмете."
  },
  {
   "name": "205TF",
@@ -13295,7 +13573,9 @@
     "why": "catalogue"
    }
   ],
-  "shot": "shots/type-205tf.jpg"
+  "shot": "shots/type-205tf.jpg",
+  "what_ru": "205TF — французская студия независимых дизайнеров.",
+  "steal_ru": "Огромная двухстрочная жирная засечная цитата на чёрном."
  },
  {
   "name": "Displaay",
@@ -13320,7 +13600,9 @@
     "why": "popular sans"
    }
   ],
-  "shot": "shots/type-displaay.jpg"
+  "shot": "shots/type-displaay.jpg",
+  "what_ru": "Displaay — Saans, Roobert, Reckless, Tobias.",
+  "steal_ru": "Засечные Reckless/Tobias для заголовков + Saans для текста."
  },
  {
   "name": "Atipo",
@@ -13334,7 +13616,9 @@
   "license_or_price": "Pay what you want; some weights free",
   "cyrillic": "unknown",
   "featured": [],
-  "shot": "shots/type-atipo.jpg"
+  "shot": "shots/type-atipo.jpg",
+  "what_ru": "Atipo — шрифты «плати сколько хочешь».",
+  "steal_ru": "Бесплатные начертания для экспериментов."
  },
  {
   "name": "Adobe Fonts",
@@ -13354,7 +13638,9 @@
     "why": "check character support"
    }
   ],
-  "shot": "shots/type-adobe-fonts.jpg"
+  "shot": "shots/type-adobe-fonts.jpg",
+  "what_ru": "Adobe Fonts — 30 000 шрифтов в Creative Cloud.",
+  "steal_ru": "Проверять кириллицу через поиск глифов до выбора."
  },
  {
   "name": "Font Squirrel",
@@ -13374,7 +13660,9 @@
     "why": "subset/convert"
    }
   ],
-  "shot": "shots/type-font-squirrel.jpg"
+  "shot": "shots/type-font-squirrel.jpg",
+  "what_ru": "Font Squirrel — бесплатные коммерческие шрифты и генератор веб-шрифтов.",
+  "steal_ru": "Обрезать шрифт до кириллицы+латиницы для лёгких HTML-презентаций."
  },
  {
   "name": "Inter",
@@ -13394,7 +13682,9 @@
     "why": "feature playground"
    }
   ],
-  "shot": "shots/type-inter.jpg"
+  "shot": "shots/type-inter.jpg",
+  "what_ru": "Inter — рабочий интерфейсный шрифт (кириллица).",
+  "steal_ru": "Inter Display с плотным трекингом для заголовков; табличные цифры в данных."
  },
  {
   "name": "JetBrains Mono",
@@ -13408,7 +13698,9 @@
   "license_or_price": "OFL (free)",
   "cyrillic": "yes",
   "featured": [],
-  "shot": "shots/type-jetbrains-mono.jpg"
+  "shot": "shots/type-jetbrains-mono.jpg",
+  "what_ru": "JetBrains Mono — моноширинный шрифт.",
+  "steal_ru": "Моноширинные подписи для тех-стиля."
  },
  {
   "name": "Onest",
@@ -13428,7 +13720,9 @@
     "why": "download"
    }
   ],
-  "shot": "shots/type-onest.jpg"
+  "shot": "shots/type-onest.jpg",
+  "what_ru": "Onest — бесплатный гротеск с кириллицей.",
+  "steal_ru": "Нейтральный бесплатный кириллический гротеск для гос- и соцпроектов."
  },
  {
   "name": "Unbounded",
@@ -13442,7 +13736,9 @@
   "license_or_price": "OFL (free)",
   "cyrillic": "yes",
   "featured": [],
-  "shot": "shots/type-unbounded.jpg"
+  "shot": "shots/type-unbounded.jpg",
+  "what_ru": "Unbounded — широкий акцидентный шрифт с кириллицей.",
+  "steal_ru": "Сетка повторяющихся слов под движущейся маской — кинетика."
  },
  {
   "name": "Practical Typography",
@@ -13462,7 +13758,9 @@
     "why": "quick rules"
    }
   ],
-  "shot": null
+  "shot": null,
+  "what_ru": "«Практическая типографика» Баттерика.",
+  "steal_ru": "Один пробел после точки, правильные кавычки, длина строки 45–90 знаков."
  },
  {
   "name": "Type scale",
@@ -13476,7 +13774,9 @@
   "license_or_price": "Free; Pro",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/type-type-scale.jpg"
+  "shot": "shots/type-type-scale.jpg",
+  "what_ru": "Typescale — калькулятор шкалы шрифтов.",
+  "steal_ru": "Шкала 1.333 для иерархии слайдов: 18/24/32/42/56/75."
  },
  {
   "name": "Fontpair",
@@ -13490,7 +13790,9 @@
   "license_or_price": "Free; Pro",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/type-fontpair.jpg"
+  "shot": "shots/type-fontpair.jpg",
+  "what_ru": "Fontpair — 3000+ пар шрифтов.",
+  "steal_ru": "Проверенные пары (Gloock + Inter)."
  },
  {
   "name": "V-fonts",
@@ -13504,7 +13806,9 @@
   "license_or_price": "Free resource",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/type-v-fonts.jpg"
+  "shot": "shots/type-v-fonts.jpg",
+  "what_ru": "v-fonts — каталог вариативных шрифтов.",
+  "steal_ru": "Анимировать ось насыщенности или ширины — «живой» заголовок."
  },
  {
   "name": "Axis-Praxis",
@@ -13518,7 +13822,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/type-axis-praxis.jpg"
+  "shot": "shots/type-axis-praxis.jpg",
+  "what_ru": "Axis-Praxis — песочница вариативных шрифтов.",
+  "steal_ru": "Пробовать оси в браузере."
  },
  {
   "name": "Wakamai Fondue",
@@ -13532,7 +13838,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/type-wakamai-fondue.jpg"
+  "shot": "shots/type-wakamai-fondue.jpg",
+  "what_ru": "Wakamai Fondue — показывает возможности OpenType у шрифта.",
+  "steal_ru": "Найти скрытые стилистические наборы для уникальных заголовков."
  },
  {
   "name": "FontDrop",
@@ -13546,7 +13854,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/type-fontdrop.jpg"
+  "shot": "shots/type-fontdrop.jpg",
+  "what_ru": "FontDrop — просмотр глифов шрифта.",
+  "steal_ru": "Проверить покрытие кириллицы перед русской презентацией."
  },
  {
   "name": "OH no Type",
@@ -13571,7 +13881,9 @@
     "why": "popular"
    }
   ],
-  "shot": "shots/type-oh-no-type.jpg"
+  "shot": "shots/type-oh-no-type.jpg",
+  "what_ru": "OH no Type — игривые шрифты (Degular, Ohno Fatface).",
+  "steal_ru": "Ohno Fatface Variable для выразительных титулов."
  },
  {
   "name": "Typotheque",
@@ -13596,7 +13908,9 @@
     "why": "multi-script"
    }
   ],
-  "shot": "shots/type-typotheque.jpg"
+  "shot": "shots/type-typotheque.jpg",
+  "what_ru": "Typotheque — мультиязычные шрифты.",
+  "steal_ru": "Слово-образец во многих начертаниях как слайд о шрифте."
  },
  {
   "name": "Rosetta",
@@ -13621,7 +13935,9 @@
     "why": "text serif"
    }
   ],
-  "shot": "shots/type-rosetta.jpg"
+  "shot": "shots/type-rosetta.jpg",
+  "what_ru": "Rosetta — многописьменные шрифты с кириллицей.",
+  "steal_ru": "Adapter для согласованной латиницы и кириллицы."
  },
  {
   "name": "I Love Typography",
@@ -13635,7 +13951,9 @@
   "license_or_price": "Paid; discounts",
   "cyrillic": "unknown",
   "featured": [],
-  "shot": "shots/type-i-love-typography.jpg"
+  "shot": "shots/type-i-love-typography.jpg",
+  "what_ru": "I Love Typography — магазин инди-шрифтов.",
+  "steal_ru": "Еженедельные подборки."
  },
  {
   "name": "Kinetic type (Behance)",
@@ -13665,7 +13983,9 @@
     "why": "featured"
    }
   ],
-  "shot": "shots/type-kinetic-type-behance.jpg"
+  "shot": "shots/type-kinetic-type-behance.jpg",
+  "what_ru": "Behance: кинетическая типографика.",
+  "steal_ru": "Ритмичная смена слов в такт звуку."
  },
  {
   "name": "Typography.guru",
@@ -13679,7 +13999,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/type-typography-guru.jpg"
+  "shot": "shots/type-typography-guru.jpg",
+  "what_ru": "Typography.guru — форум о типографике.",
+  "steal_ru": "Опознание шрифтов и обсуждения."
  },
  {
   "name": "The Elements of Typographic Style Applied to the Web",
@@ -13699,7 +14021,9 @@
     "why": "rules"
    }
   ],
-  "shot": "shots/type-butterick-type-for-lawyers-elements-of-typographic-style.jpg"
+  "shot": "shots/type-butterick-type-for-lawyers-elements-of-typographic-style.jpg",
+  "what_ru": "«Основы стиля в типографике» Брингхерста для веба.",
+  "steal_ru": "Разрядка капители и правила абзацев в вебе."
  },
  {
   "name": "Utopia fluid type",
@@ -13719,7 +14043,9 @@
     "why": "fluid scales"
    }
   ],
-  "shot": "shots/type-utopia-fluid-type.jpg"
+  "shot": "shots/type-utopia-fluid-type.jpg",
+  "what_ru": "Utopia — калькуляторы плавной типографики.",
+  "steal_ru": "clamp()-шкала: веб-презентация хорошо смотрится от ноутбука до проектора."
  },
  {
   "name": "Capsize",
@@ -13733,7 +14059,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/type-capsize.jpg"
+  "shot": "shots/type-capsize.jpg",
+  "what_ru": "Capsize — точная подгонка текста по высоте прописных.",
+  "steal_ru": "Убрать лишний интерлиньяж, чтобы заголовки ровно ложились на сетку."
  },
  {
   "name": "Fontjoy",
@@ -13747,7 +14075,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/type-fontjoy.jpg"
+  "shot": "shots/type-fontjoy.jpg",
+  "what_ru": "Fontjoy — подбор пар шрифтов нейросетью.",
+  "steal_ru": "Генерация пар для старта."
  },
  {
   "name": "Monotype",
@@ -13761,7 +14091,9 @@
   "license_or_price": "Paid",
   "cyrillic": "some",
   "featured": [],
-  "shot": "shots/type-tiny-type-monotype.jpg"
+  "shot": "shots/type-tiny-type-monotype.jpg",
+  "what_ru": "Monotype — библиотека 400 000 шрифтов.",
+  "steal_ru": "Лицензирование шрифтов."
  },
  {
   "name": "Fontstand",
@@ -13781,7 +14113,9 @@
     "why": "type journalism"
    }
   ],
-  "shot": "shots/type-fontstand.jpg"
+  "shot": "shots/type-fontstand.jpg",
+  "what_ru": "Fontstand — аренда шрифтов на месяц.",
+  "steal_ru": "Арендовать премиальный шрифт под один питч."
  },
  {
   "name": "Glyphs app",
@@ -13795,7 +14129,9 @@
   "license_or_price": "Paid",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/type-glyphs-app.jpg"
+  "shot": "shots/type-glyphs-app.jpg",
+  "what_ru": "Glyphs — редактор шрифтов для Mac.",
+  "steal_ru": "Своя иконка-шрифт или леттеринг для бренда."
  },
  {
   "name": "Fontra",
@@ -13809,7 +14145,9 @@
   "license_or_price": "Open source (free)",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/type-fontra.jpg"
+  "shot": "shots/type-fontra.jpg",
+  "what_ru": "Fontra — открытый редактор шрифтов в браузере.",
+  "steal_ru": "Правка шрифтов без установки."
  },
  {
   "name": "Manrope",
@@ -14140,7 +14478,9 @@
     "why": "showcased agency build"
    }
   ],
-  "shot": "shots/web-animation-gsap.jpg"
+  "shot": "shots/web-animation-gsap.jpg",
+  "what_ru": "GSAP — JS-библиотека анимации (ScrollTrigger, SplitText, MorphSVG), теперь бесплатна.",
+  "steal_ru": "Разбить заголовок по буквам SplitText и выводить с задержкой — фирменное появление."
  },
  {
   "name": "GSAP Showcase",
@@ -14180,7 +14520,9 @@
     "why": "portfolio built by Max Milkin"
    }
   ],
-  "shot": "shots/web-animation-gsap-showcase.jpg"
+  "shot": "shots/web-animation-gsap-showcase.jpg",
+  "what_ru": "Витрина сайтов на GSAP.",
+  "steal_ru": "Фильтр по плагинам — посмотреть, как сделан нужный эффект."
  },
  {
   "name": "GSAP ScrollTrigger demos",
@@ -14194,7 +14536,9 @@
   "license_or_price": "Free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-gsap-scrolltrigger-demos.jpg"
+  "shot": "shots/web-animation-gsap-scrolltrigger-demos.jpg",
+  "what_ru": "Плагины прокрутки GSAP: ScrollTrigger, ScrollSmoother, Observer.",
+  "steal_ru": "Привязать таймлайн к прокрутке (scrub) — презентация, которую «прокручивают»."
  },
  {
   "name": "Motion (ex Framer Motion)",
@@ -14208,7 +14552,9 @@
   "license_or_price": "Open source (MIT); Motion+ one-time payment for premium examples/tools",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-motion-ex-framer-motion.jpg"
+  "shot": "shots/web-animation-motion-ex-framer-motion.jpg",
+  "what_ru": "Motion (бывший Framer Motion) — анимация для React, JS, Vue.",
+  "steal_ru": "Layout-анимации: элементы сами плавно перестраиваются между состояниями."
  },
  {
   "name": "Motion examples",
@@ -14228,7 +14574,9 @@
     "why": "particles morph between photo and globe"
    }
   ],
-  "shot": "shots/web-animation-motion-examples.jpg"
+  "shot": "shots/web-animation-motion-examples.jpg",
+  "what_ru": "551 готовый пример анимаций Motion.",
+  "steal_ru": "Копировать готовые сниппеты прокрутки и жестов."
  },
  {
   "name": "Anime.js",
@@ -14242,7 +14590,9 @@
   "license_or_price": "Open-source engine (MIT); editor/Animator Kit via account",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-anime-js.jpg"
+  "shot": "shots/web-animation-anime-js.jpg",
+  "what_ru": "Anime.js v4 — лёгкий движок анимации с визуальным таймлайном.",
+  "steal_ru": "Перемешивание и разбивка текста для эффектных заголовков."
  },
  {
   "name": "LottieFiles",
@@ -14256,7 +14606,9 @@
   "license_or_price": "Freemium; paid plans",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-lottiefiles.jpg"
+  "shot": "shots/web-animation-lottiefiles.jpg",
+  "what_ru": "LottieFiles — 800 тыс. Lottie-анимаций и инструменты.",
+  "steal_ru": "Экспортировать иконки и иллюстрации в Lottie — лёгкая векторная анимация."
  },
  {
   "name": "Rive",
@@ -14276,7 +14628,9 @@
     "why": "console dashboard where each panel is a Rive artboard mapped onto 3D"
    }
   ],
-  "shot": "shots/web-animation-rive.jpg"
+  "shot": "shots/web-animation-rive.jpg",
+  "what_ru": "Rive — интерактивная анимация с машинами состояний.",
+  "steal_ru": "Интерактивный персонаж или кнопка, реагирующие на действия зрителя."
  },
  {
   "name": "Theatre.js",
@@ -14290,7 +14644,9 @@
   "license_or_price": "Open source (Apache 2.0 core)",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-theatre-js.jpg"
+  "shot": "shots/web-animation-theatre-js.jpg",
+  "what_ru": "Theatre.js — редактор анимации в браузере для Three.js и DOM.",
+  "steal_ru": "Ставить ключи 3D-камеры визуально, как в After Effects."
  },
  {
   "name": "three.js",
@@ -14315,7 +14671,9 @@
     "why": "browser scene editor"
    }
   ],
-  "shot": "shots/web-animation-three-js.jpg"
+  "shot": "shots/web-animation-three-js.jpg",
+  "what_ru": "three.js — JS-библиотека 3D.",
+  "steal_ru": "Мозаичная стена из сотен плиток как 3D-вступление."
  },
  {
   "name": "three.js examples",
@@ -14329,7 +14687,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-three-js-examples.jpg"
+  "shot": "shots/web-animation-three-js-examples.jpg",
+  "what_ru": "Официальные примеры three.js.",
+  "steal_ru": "Взять пример с bloom-постобработкой для свечения."
  },
  {
   "name": "React Three Fiber",
@@ -14343,7 +14703,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-react-three-fiber.jpg"
+  "shot": "shots/web-animation-react-three-fiber.jpg",
+  "what_ru": "React Three Fiber — React-рендерер для three.js.",
+  "steal_ru": "Каждый 3D-слайд — отдельный компонент, переключаемый с переходами."
  },
  {
   "name": "Drei helpers",
@@ -14357,7 +14719,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-drei-helpers.jpg"
+  "shot": "shots/web-animation-drei-helpers.jpg",
+  "what_ru": "Drei — помощники для R3F (PresentationControls, текст, стекло).",
+  "steal_ru": "PresentationControls — объект, который можно покрутить мышью в слайде."
  },
  {
   "name": "Spline",
@@ -14371,7 +14735,9 @@
   "license_or_price": "Free tier; paid plans (50% intro offer shown)",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-spline.jpg"
+  "shot": "shots/web-animation-spline.jpg",
+  "what_ru": "Spline — совместный 3D-дизайн в браузере с состояниями и событиями.",
+  "steal_ru": "Объекты с двумя состояниями и анимацией перехода по клику."
  },
  {
   "name": "Unicorn Studio",
@@ -14385,7 +14751,9 @@
   "license_or_price": "Free to create; paid to ship",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-unicorn-studio.jpg"
+  "shot": "shots/web-animation-unicorn-studio.jpg",
+  "what_ru": "Unicorn Studio — визуальный инструмент WebGL-эффектов.",
+  "steal_ru": "Засечный заголовок поверх тёмного шейдерного фона."
  },
  {
   "name": "PixiJS",
@@ -14399,7 +14767,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-pixijs.jpg"
+  "shot": "shots/web-animation-pixijs.jpg",
+  "what_ru": "PixiJS — быстрый 2D-рендер на WebGL/WebGPU.",
+  "steal_ru": "Тысячи точек, складывающиеся в число — то, что DOM не потянет."
  },
  {
   "name": "OGL",
@@ -14413,7 +14783,9 @@
   "license_or_price": "Unlicense (public domain)",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-ogl.jpg"
+  "shot": "shots/web-animation-ogl.jpg",
+  "what_ru": "OGL — минималистичная WebGL-библиотека.",
+  "steal_ru": "Один полноэкранный шейдер (искажение картинки при наведении)."
  },
  {
   "name": "Lenis smooth scroll",
@@ -14438,7 +14810,9 @@
     "why": "studio behind Lenis"
    }
   ],
-  "shot": "shots/web-animation-lenis-smooth-scroll.jpg"
+  "shot": "shots/web-animation-lenis-smooth-scroll.jpg",
+  "what_ru": "Lenis — плавная прокрутка.",
+  "steal_ru": "Lenis + ScrollTrigger для плавных прокручиваемых презентаций."
  },
  {
   "name": "Barba.js",
@@ -14452,7 +14826,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-barba-js.jpg"
+  "shot": "shots/web-animation-barba-js.jpg",
+  "what_ru": "Barba.js — плавные переходы между страницами.",
+  "steal_ru": "Хуки ухода/входа: старый слайд уходит, новый входит."
  },
  {
   "name": "Swup",
@@ -14466,7 +14842,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-swup.jpg"
+  "shot": "shots/web-animation-swup.jpg",
+  "what_ru": "Swup — переходы страниц для серверных сайтов.",
+  "steal_ru": "Параллельные переходы и предзагрузка."
  },
  {
   "name": "Splitting.js",
@@ -14486,7 +14864,9 @@
     "why": "collection of text/grid effects"
    }
   ],
-  "shot": "shots/web-animation-splitting-js.jpg"
+  "shot": "shots/web-animation-splitting-js.jpg",
+  "what_ru": "Splitting.js — разбивка текста на буквы с CSS-переменными.",
+  "steal_ru": "transition-delay по индексу буквы — волна появления без JS-анимаций."
  },
  {
   "name": "AutoAnimate",
@@ -14500,7 +14880,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-autoanimate.jpg"
+  "shot": "shots/web-animation-autoanimate.jpg",
+  "what_ru": "AutoAnimate — анимация добавления/удаления элементов одной строкой.",
+  "steal_ru": "Обернуть список — пункты плавно появляются и перестраиваются."
  },
  {
   "name": "mo.js",
@@ -14514,7 +14896,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-mo-js.jpg"
+  "shot": "shots/web-animation-mo-js.jpg",
+  "what_ru": "mo.js — инструменты моушн-графики для веба.",
+  "steal_ru": "Вспышка кружков и линий вокруг ключевой цифры."
  },
  {
   "name": "React Spring",
@@ -14528,7 +14912,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-react-spring.jpg"
+  "shot": "shots/web-animation-react-spring.jpg",
+  "what_ru": "react-spring — пружинная анимация для React.",
+  "steal_ru": "Пружины вместо кривых для интерактивных элементов."
  },
  {
   "name": "Vivus SVG drawing",
@@ -14542,7 +14928,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-vivus-svg-drawing.jpg"
+  "shot": "shots/web-animation-vivus-svg-drawing.jpg",
+  "what_ru": "Vivus — «прорисовка» SVG-контуров.",
+  "steal_ru": "Рисовать линейную схему по ходу рассказа."
  },
  {
   "name": "KUTE.js",
@@ -14556,7 +14944,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-kute-js.jpg"
+  "shot": "shots/web-animation-kute-js.jpg",
+  "what_ru": "KUTE.js — анимация с морфингом SVG.",
+  "steal_ru": "Превращать одну иконку в следующую между слайдами."
  },
  {
   "name": "Flubber shape morph",
@@ -14570,7 +14960,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-flubber-shape-morph.jpg"
+  "shot": "shots/web-animation-flubber-shape-morph.jpg",
+  "what_ru": "Flubber — плавный морфинг произвольных фигур.",
+  "steal_ru": "Разделить фигуру на части и перетечь в несколько новых."
  },
  {
   "name": "Locomotive Scroll",
@@ -14584,7 +14976,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-locomotive-scroll.jpg"
+  "shot": "shots/web-animation-locomotive-scroll.jpg",
+  "what_ru": "Locomotive Scroll v5 — параллакс и плавная прокрутка.",
+  "steal_ru": "Плоский насыщенный цвет + белый текст как экран-герой."
  },
  {
   "name": "Curtains.js",
@@ -14604,7 +14998,9 @@
     "why": "classic image-transition example"
    }
   ],
-  "shot": "shots/web-animation-curtains-js.jpg"
+  "shot": "shots/web-animation-curtains-js.jpg",
+  "what_ru": "curtains.js — шейдерная анимация картинок из DOM.",
+  "steal_ru": "Слайдшоу с переходом через карту смещения."
  },
  {
   "name": "Babylon.js",
@@ -14629,7 +15025,9 @@
     "why": "live code samples"
    }
   ],
-  "shot": "shots/web-animation-babylon-js.jpg"
+  "shot": "shots/web-animation-babylon-js.jpg",
+  "what_ru": "Babylon.js 9 — открытый 3D-движок для веба.",
+  "steal_ru": "Сканы Gaussian splat реальных объектов в презентации."
  },
  {
   "name": "PlayCanvas",
@@ -14649,7 +15047,9 @@
     "why": "featured product configurator"
    }
   ],
-  "shot": "shots/web-animation-playcanvas.jpg"
+  "shot": "shots/web-animation-playcanvas.jpg",
+  "what_ru": "PlayCanvas — WebGL/WebGPU-движок с редактором.",
+  "steal_ru": "3D-объект, который зритель вращает перетаскиванием."
  },
  {
   "name": "A-Frame",
@@ -14669,7 +15069,9 @@
     "why": "VR painting example"
    }
   ],
-  "shot": "shots/web-animation-a-frame.jpg"
+  "shot": "shots/web-animation-a-frame.jpg",
+  "what_ru": "A-Frame — фреймворк 3D/AR/VR на HTML.",
+  "steal_ru": "Смелое двухцветное разделение (бирюза + розовый) с изометрическим объектом."
  },
  {
   "name": "p5.js",
@@ -14694,7 +15096,9 @@
     "why": "organic simulation"
    }
   ],
-  "shot": "shots/web-animation-p5-js.jpg"
+  "shot": "shots/web-animation-p5-js.jpg",
+  "what_ru": "p5.js — творческое программирование для веба.",
+  "steal_ru": "Уникальный генеративный фон для каждой презентации."
  },
  {
   "name": "Paper.js",
@@ -14708,7 +15112,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-paper-js.jpg"
+  "shot": "shots/web-animation-paper-js.jpg",
+  "what_ru": "Paper.js — векторная графика на canvas.",
+  "steal_ru": "Интерактивная «желейная» фигура на пружинах."
  },
  {
   "name": "Two.js",
@@ -14722,7 +15128,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-two-js.jpg"
+  "shot": "shots/web-animation-two-js.jpg",
+  "what_ru": "Two.js — 2D-рисование для SVG/canvas/WebGL.",
+  "steal_ru": "Плоская моушн-графика, отрисованная в SVG."
  },
  {
   "name": "SVG.js",
@@ -14736,7 +15144,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-svg-js.jpg"
+  "shot": "shots/web-animation-svg-js.jpg",
+  "what_ru": "SVG.js — создание и анимация SVG.",
+  "steal_ru": "Генерировать слайды-схемы кодом."
  },
  {
   "name": "Matter.js",
@@ -14756,7 +15166,9 @@
     "why": "interactive demos"
    }
   ],
-  "shot": "shots/web-animation-matter-js.jpg"
+  "shot": "shots/web-animation-matter-js.jpg",
+  "what_ru": "Matter.js — 2D-физика для веба.",
+  "steal_ru": "Слова или плитки логотипов падают и складываются — игривый финал."
  },
  {
   "name": "Rapier physics",
@@ -14776,7 +15188,9 @@
     "why": "2D/3D physics demos"
    }
   ],
-  "shot": "shots/web-animation-rapier-physics.jpg"
+  "shot": "shots/web-animation-rapier-physics.jpg",
+  "what_ru": "Rapier — физический движок (WASM/JS).",
+  "steal_ru": "Сбрасывать 3D-объекты с физикой через @react-three/rapier."
  },
  {
   "name": "Animate.css",
@@ -14790,7 +15204,9 @@
   "license_or_price": "Hippocratic License",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-animate-css.jpg"
+  "shot": "shots/web-animation-animate-css.jpg",
+  "what_ru": "Animate.css — готовые CSS-анимации.",
+  "steal_ru": "Каталог названий движений; в работе — свои тоньше."
  },
  {
   "name": "View Transitions API (Chrome)",
@@ -14804,7 +15220,9 @@
   "license_or_price": "Docs CC-BY; API free",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-view-transitions-api-chrome.jpg"
+  "shot": "shots/web-animation-view-transitions-api-chrome.jpg",
+  "what_ru": "View Transitions API (Chrome).",
+  "steal_ru": "Одинаковое имя перехода у элементов — плавный «полёт» между слайдами."
  },
  {
   "name": "Scroll-driven animations",
@@ -14824,7 +15242,9 @@
     "why": "canonical CSS version"
    }
   ],
-  "shot": "shots/web-animation-scroll-driven-animations.jpg"
+  "shot": "shots/web-animation-scroll-driven-animations.jpg",
+  "what_ru": "CSS-анимации, привязанные к прокрутке (Брамус).",
+  "steal_ru": "animation-timeline: scroll() — анимация от прокрутки без JS."
  },
  {
   "name": "Tweakpane",
@@ -14838,7 +15258,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-tweakpane.jpg"
+  "shot": "shots/web-animation-tweakpane.jpg",
+  "what_ru": "Tweakpane — компактная панель настроек параметров.",
+  "steal_ru": "Подключить к анимации и подобрать значения вживую."
  },
  {
   "name": "LYGIA shader library",
@@ -14852,7 +15274,9 @@
   "license_or_price": "Prosperity/Patron license (free non-commercial; commercial via sponsorship)",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-lygia-shader-library.jpg"
+  "shot": "shots/web-animation-lygia-shader-library.jpg",
+  "what_ru": "LYGIA — большая библиотека функций шейдеров.",
+  "steal_ru": "Готовые шум и цветовые функции в своих шейдерах."
  },
  {
   "name": "Vanta.js",
@@ -14866,7 +15290,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-vanta-js.jpg"
+  "shot": "shots/web-animation-vanta-js.jpg",
+  "what_ru": "Vanta.js — готовые анимированные WebGL-фоны.",
+  "steal_ru": "Туман или топология в цветах бренда, очень медленно."
  },
  {
   "name": "tsParticles",
@@ -14880,7 +15306,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-tsparticles.jpg"
+  "shot": "shots/web-animation-tsparticles.jpg",
+  "what_ru": "tsParticles — частицы, конфетти, фейерверки.",
+  "steal_ru": "Конфетти одним вызовом на финальном слайде."
  },
  {
   "name": "TypeIt",
@@ -14894,7 +15322,9 @@
   "license_or_price": "Free for personal/open source; paid commercial license",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-typeit.jpg"
+  "shot": "shots/web-animation-typeit.jpg",
+  "what_ru": "TypeIt — эффект печатной машинки.",
+  "steal_ru": "Напечатать заголовок с опечаткой и исправить — по-человечески."
  },
  {
   "name": "Typed.js",
@@ -14908,7 +15338,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-typed-js.jpg"
+  "shot": "shots/web-animation-typed-js.jpg",
+  "what_ru": "Typed.js — анимация набора текста.",
+  "steal_ru": "Менять последнее слово заголовка («делаем презентации / фильмы / бренды»)."
  },
  {
   "name": "Motion One / Motion Primitives",
@@ -14922,7 +15354,9 @@
   "license_or_price": "MIT; Pro tier",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-motion-one-motion-primitives.jpg"
+  "shot": "shots/web-animation-motion-one-motion-primitives.jpg",
+  "what_ru": "Motion-Primitives — анимированный UI-кит на React.",
+  "steal_ru": "Текстовые эффекты и «перемешивание» для заголовков."
  },
  {
   "name": "Magic UI",
@@ -14942,7 +15376,9 @@
     "why": "real sites using it"
    }
   ],
-  "shot": "shots/web-animation-magic-ui.jpg"
+  "shot": "shots/web-animation-magic-ui.jpg",
+  "what_ru": "Magic UI — 150+ анимированных компонентов.",
+  "steal_ru": "Счётчик NumberTicker для KPI, но не злоупотреблять узнаваемыми эффектами."
  },
  {
   "name": "Aceternity UI",
@@ -14956,7 +15392,9 @@
   "license_or_price": "Free components; All-Access paid",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-aceternity-ui.jpg"
+  "shot": "shots/web-animation-aceternity-ui.jpg",
+  "what_ru": "Aceternity UI — 200+ компонентов и блоков.",
+  "steal_ru": "Один шейдерный градиент-лента или стеклянная карточка как акцент."
  },
  {
   "name": "React Bits",
@@ -14981,7 +15419,9 @@
     "why": "subtle interactive dot background"
    }
   ],
-  "shot": "shots/web-animation-react-bits.jpg"
+  "shot": "shots/web-animation-react-bits.jpg",
+  "what_ru": "React Bits — 221 анимированный компонент и Background Studio.",
+  "steal_ru": "Настроить фон «Silk» в Background Studio и экспортировать."
  },
  {
   "name": "Animata",
@@ -14995,7 +15435,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-animata.jpg"
+  "shot": "shots/web-animation-animata.jpg",
+  "what_ru": "Animata — 157+ бесплатных анимированных компонентов.",
+  "steal_ru": "Свет, бегущий по рамке карточки, для акцента."
  },
  {
   "name": "Cult UI",
@@ -15009,7 +15451,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-cult-ui.jpg"
+  "shot": "shots/web-animation-cult-ui.jpg",
+  "what_ru": "Cult UI — анимированные компоненты и мокапы устройств.",
+  "steal_ru": "Наложение «рифлёного стекла» на фото."
  },
  {
   "name": "shadcn/ui",
@@ -15023,7 +15467,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-shadcn-ui.jpg"
+  "shot": "shots/web-animation-shadcn-ui.jpg",
+  "what_ru": "shadcn/ui — доступная система компонентов.",
+  "steal_ru": "Блоки графиков как основа чистых диаграмм."
  },
  {
   "name": "Uiverse",
@@ -15037,7 +15483,9 @@
   "license_or_price": "MIT, free for commercial use",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-uiverse.jpg"
+  "shot": "shots/web-animation-uiverse.jpg",
+  "what_ru": "Uiverse — 7475 UI-элементов сообщества.",
+  "steal_ru": "Свой CSS-прелоадер из раздела loader."
  },
  {
   "name": "Animista",
@@ -15051,7 +15499,9 @@
   "license_or_price": "Free (FreeBSD license)",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-animista.jpg"
+  "shot": "shots/web-animation-animista.jpg",
+  "what_ru": "Animista — настраиваемые CSS-анимации.",
+  "steal_ru": "Подобрать появление текста и скопировать CSS."
  },
  {
   "name": "Hover.css",
@@ -15065,7 +15515,9 @@
   "license_or_price": "Free for open source/personal; commercial license paid",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-hover-css.jpg"
+  "shot": "shots/web-animation-hover-css.jpg",
+  "what_ru": "Hover.css — эффекты наведения на CSS.",
+  "steal_ru": "Подчёркивание из центра для интерактивных ссылок."
  },
  {
   "name": "Codrops Hover effects collections",
@@ -15095,7 +15547,9 @@
     "why": "character-scramble hover on text lines"
    }
   ],
-  "shot": "shots/web-animation-codrops-hover-effects-collections.jpg"
+  "shot": "shots/web-animation-codrops-hover-effects-collections.jpg",
+  "what_ru": "Codrops: эффекты наведения (103 статьи).",
+  "steal_ru": "Смещение сетки и WebGL-эффекты при наведении."
  },
  {
   "name": "HyperFrames Studio (HeyGen)",
@@ -15115,7 +15569,9 @@
     "why": "HTML-to-video renderer, 95K stars per page"
    }
   ],
-  "shot": "shots/web-animation-hyperframes.jpg"
+  "shot": "shots/web-animation-hyperframes.jpg",
+  "what_ru": "HyperFrames Studio (HeyGen) — ИИ-видеоредактор с моушн-графикой.",
+  "steal_ru": "Автоматические титры и графика по инструкции."
  },
  {
   "name": "Subframe Motion",
@@ -15155,7 +15611,9 @@
     "why": "signature line-draw"
    }
   ],
-  "shot": "shots/web-animation-subframe-motion.jpg"
+  "shot": "shots/web-animation-subframe-motion.jpg",
+  "what_ru": "Subframe Motion — 309 открытых примеров анимаций и шейдеров.",
+  "steal_ru": "Гильоширный узор (как на банкнотах) как премиальный фон."
  },
  {
   "name": "Motion.page",
@@ -15169,7 +15627,9 @@
   "license_or_price": "Paid plans",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-motion-page.jpg"
+  "shot": "shots/web-animation-motion-page.jpg",
+  "what_ru": "Motion.page — визуальный конструктор анимаций на GSAP.",
+  "steal_ru": "Тонкий акцидентный шрифт с плавным появлением."
  },
  {
   "name": "Webflow Interactions showcase",
@@ -15194,7 +15654,9 @@
     "why": "layout morph technique"
    }
   ],
-  "shot": "shots/web-animation-webflow-interactions-showcase.jpg"
+  "shot": "shots/web-animation-webflow-interactions-showcase.jpg",
+  "what_ru": "Made in Webflow — витрина сайтов с анимациями.",
+  "steal_ru": "Клонировать проект с нужной анимацией и разобрать."
  },
  {
   "name": "Framer templates",
@@ -15219,7 +15681,9 @@
     "why": "type-led portfolio"
    }
   ],
-  "shot": "shots/web-animation-framer-templates.jpg"
+  "shot": "shots/web-animation-framer-templates.jpg",
+  "what_ru": "Шаблоны Framer.",
+  "steal_ru": "Собирать типографические шаблоны агентств и портфолио."
  },
  {
   "name": "Phosphor icons",
@@ -15233,7 +15697,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-phosphor-icons.jpg"
+  "shot": "shots/web-animation-phosphor-icons.jpg",
+  "what_ru": "Phosphor — 9072 иконки в 6 начертаниях.",
+  "steal_ru": "Тонкие или лёгкие начертания для элегантных презентаций."
  },
  {
   "name": "Lucide icons",
@@ -15247,7 +15713,9 @@
   "license_or_price": "ISC",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-lucide-icons.jpg"
+  "shot": "shots/web-animation-lucide-icons.jpg",
+  "what_ru": "Lucide — 2166 иконок.",
+  "steal_ru": "Толщина линии 1–1.25 px — утончённый вид."
  },
  {
   "name": "useAnimations",
@@ -15261,7 +15729,9 @@
   "license_or_price": "MIT",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-useanimations.jpg"
+  "shot": "shots/web-animation-useanimations.jpg",
+  "what_ru": "useAnimations — 300 анимированных микро-иконок.",
+  "steal_ru": "Морфинг меню↔закрыть, плей↔пауза."
  },
  {
   "name": "Lordicon animated icons",
@@ -15275,7 +15745,9 @@
   "license_or_price": "9,700+ free; premium subscription",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-lordicon-animated-icons.jpg"
+  "shot": "shots/web-animation-lordicon-animated-icons.jpg",
+  "what_ru": "Lordicon — 49 000 анимированных иконок.",
+  "steal_ru": "Семейство System для сдержанной анимации иконок."
  },
  {
   "name": "Icons8 animated",
@@ -15289,7 +15761,9 @@
   "license_or_price": "Free with link; paid for no attribution",
   "cyrillic": null,
   "featured": [],
-  "shot": "shots/web-animation-icons8-animated.jpg"
+  "shot": "shots/web-animation-icons8-animated.jpg",
+  "what_ru": "Анимированные иконки Icons8.",
+  "steal_ru": "Для премиальных работ избегать; если брать — один стиль."
  },
  {
   "name": "Popmotion",
