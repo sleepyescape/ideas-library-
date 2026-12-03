@@ -1,10 +1,10 @@
 # Каталог изученных ресурсов
 
-Всего **637**: прочитано полностью 598, частично 30, недоступно 9. Каждый открыт в браузере; описания — по тому, что было на странице. Скриншоты — в `research/shots/`, полные записи — `catalog.json`.
+Всего **783**: прочитано полностью 658, частично 35, недоступно 90. Каждый открыт в браузере; описания — по тому, что было на странице. Скриншоты — в `research/shots/`, полные записи — `catalog.json`.
 
 Колонки: **что это** · **приём, который стоит взять** · лицензия/цена · кириллица.
 
-[Презентации и слайды](#presentation) · [Веб-анимация: библиотеки и демо](#web-animation) · [Моушн-инструменты](#motion-app) · [Видео кодом](#video-code) · [3D и Blender](#3d) · [Принципы движения](#motion-principles) · [Креативное программирование](#creative-coding) · [Студии и агентства](#studio) · [Галереи, Pinterest, вдохновение](#inspiration) · [Шрифты и типографика](#type) · [Цвет](#color) · [Иллюстрация](#illustration) · [Фото и текстуры](#photo) · [Визуализация данных](#dataviz) · [Сторителлинг и мышление](#thinking)
+[Презентации и слайды](#presentation) · [Веб-анимация: библиотеки и демо](#web-animation) · [Моушн-инструменты](#motion-app) · [Видео кодом](#video-code) · [3D и Blender](#3d) · [Принципы движения](#motion-principles) · [Креативное программирование](#creative-coding) · [Студии и агентства](#studio) · [Галереи, Pinterest, вдохновение](#inspiration) · [Шрифты и типографика](#type) · [Цвет](#color) · [Иллюстрация](#illustration) · [Фото и текстуры](#photo) · [Визуализация данных](#dataviz) · [Сторителлинг и мышление](#thinking) · [Найдено по ходу](#extra)
 
 <a id="presentation"></a>
 ## Презентации и слайды (41)
@@ -54,7 +54,7 @@
 | [Linear method](https://linear.app/method) [📷](research/shots/presentation-linear-method.jpg) | Linear Method: Linear's essays on product-building practices (direction, goals, scoping, momentum). | Numbered chapter TOC slide (2.1, 2.2...) in dark serif-editorial style for a long strategy deck. |  |  |
 
 <a id="web-animation"></a>
-## Веб-анимация: библиотеки и демо (68)
+## Веб-анимация: библиотеки и демо (70)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -126,9 +126,11 @@
 | [useAnimations](https://useanimations.com/) [📷](research/shots/web-animation-useanimations.jpg) | useAnimations: 300 free animated micro-icons for React/shadcn/Lottie with hover/click/loop interactions. | Menu↔close and play↔pause morph icons for interactive deck controls. | MIT |  |
 | [Lordicon animated icons](https://lordicon.com/) [📷](research/shots/web-animation-lordicon-animated-icons.jpg) | Lordicon: 49,000+ hand-animated icons (Wired, System, Doodle families), export to Lottie, GIF, MP4, AEP, MOGRT. | Use 'System' family solid icons with 'morph' state for status changes in explainer videos; recolour to brand. | 9,700+ free; premium subscription |  |
 | [Icons8 animated](https://icons8.com/icons/set/popular--animated) [📷](research/shots/web-animation-icons8-animated.jpg) | Icons8 animated icon sets (GIF/Lottie) with style filters. | Mostly avoid for premium work; filter by a single style pack for consistency if used. | Free with link; paid for no attribution |  |
+| [Popmotion](https://popmotion.io) ❌ | Popmotion JavaScript animation library homepage — not readable. |  |  |  |
+| [Zdog](https://zdog.xyz) ❌ | Zdog pseudo-3D canvas engine homepage — not readable. |  |  |  |
 
 <a id="motion-app"></a>
-## Моушн-инструменты (26)
+## Моушн-инструменты (29)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -158,6 +160,9 @@
 | [Coverr](https://coverr.co/) [📷](research/shots/motion-app-coverr.jpg) | Coverr: free stock videos/music/images plus AI studio with many models (Kling, Seedance, Nano Banana...). |  | Free stock; AI paid |  |
 | [Freesound](https://freesound.org/) [📷](research/shots/motion-app-freesound.jpg) | Freesound: collaborative database of 744,554 CC-licensed sounds. | Layer a subtle whoosh + room tone under slide transitions in video versions of decks (check CC0 vs CC-BY). | Free; Creative Commons per sound |  |
 | [Pixabay music](https://pixabay.com/music/) [📷](research/shots/motion-app-pixabay-music.jpg) | Pixabay royalty-free music (300,000+ tracks) under Pixabay content license. |  | Pixabay License, free commercial |  |
+| [After Effects](https://www.adobe.com/products/aftereffects.html) ❌ | Adobe After Effects product page — not readable. |  |  |  |
+| [Pexels videos](https://www.pexels.com/videos/) ❌ | Pexels free stock videos — not readable. |  |  |  |
+| [Uppbeat music](https://uppbeat.io) ❌ | Uppbeat royalty-free music for creators — page title only ("Human-Made Music & Creative Assets"). |  |  |  |
 
 <a id="video-code"></a>
 ## Видео кодом (11)
@@ -177,7 +182,7 @@
 | [ffmpeg filters](https://ffmpeg.org/ffmpeg-filters.html) | FFmpeg filters documentation (audio/video filtergraphs, timeline editing). | xfade=transition=smoothleft / zoompan for Ken Burns moves on stills when assembling a video presentation. | LGPL/GPL |  |
 
 <a id="3d"></a>
-## 3D и Blender (61)
+## 3D и Blender (72)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -242,9 +247,20 @@
 | [AgX color management](https://github.com/sobotka/AgX) [📷](research/shots/3d-agx-color-management.jpg) | AgX by Troy Sobotka: OCIO view transform/LUTs (basis for Blender's AgX) for filmic highlight handling. | Render with AgX (Blender default since 4.0) to avoid 'CG-looking' oversaturated highlights; add a punchy look on top. | Open (repo) |  |
 | [Fspy camera matching](https://fspy.io/) [📷](research/shots/3d-fspy-camera-matching.jpg) | fSpy: open-source still-image camera matching with Blender importer. | Place a 3D product or 3D type into a real photo of an office/street with correct perspective for an 'in context' slide. | Free, open source |  |
 | [Stop Motion Obsession](https://stopmotionanimation.com/) ⚠️ [📷](research/shots/3d-stop-motion-obsession.jpg) | StopMotionAnimation.com: 25-year stop-motion community with mentors, Stopmo Jam and archive. |  |  |  |
+| [Blender](https://www.blender.org) ❌ | Blender — free open-source 3D suite; homepage content not loaded. |  |  |  |
+| [Blender demo files](https://www.blender.org/download/demo-files/) ❌ | Blender demo files page — not loaded. |  |  |  |
+| [CGTrader free](https://www.cgtrader.com/free-3d-models) ❌ | CGTrader free 3D models — not readable. |  |  |  |
+| [Substance 3D](https://www.adobe.com/products/substance3d.html) ❌ | Adobe Substance 3D product page — not readable. |  |  |  |
+| [Polycount](https://polycount.com) ❌ | Polycount 3D art community/forum — not readable. |  |  |  |
+| [Physical Starlight & Atmosphere](https://www.blendermarket.com/products/physical-starlight-and-atmosphere) ❌ | Physical Starlight and Atmosphere Blender add-on — not readable. |  |  |  |
+| [Blosm (city models)](https://prochitecture.com/blender-osm/) ❌ | Blosm (Blender OSM city import) page — under construction. |  |  |  |
+| [Botaniq](https://botaniq.xyz) ❌ | Botaniq vegetation asset library — domain for sale. |  |  |  |
+| [Ducky 3D YouTube](https://www.youtube.com/@Ducky3D) ⚠️ | YouTube channel at the listed handle — appears to be the wrong channel (72 subscribers, 3 videos). | Re-check the intended Ducky 3D Blender tutorial channel handle before use. | Free. |  |
+| [Joey Carlino YouTube](https://www.youtube.com/@JoeyCarlino) [📷](research/shots/3d-joey-carlino-youtube.jpg) | Joey Carlino YouTube (278K subscribers, 229 videos): short, clear Blender tutorials — geometry nodes, shading, procedural tricks; second channel and collaborat… | Learn geometry-nodes setups (scatter, procedural growth) for 3D presentation backgrounds and abstract loops. | Free. |  |
+| [Behance 3D art](https://www.behance.net/galleries/3d-art) [📷](research/shots/3d-behance-3d-art.jpg) | Behance 3D Art gallery: curated three-dimensional digital art projects hand-picked by Behance curators. | Moodboard source for 3D render lighting and material looks before building scenes. | Free to browse. |  |
 
 <a id="motion-principles"></a>
-## Принципы движения (26)
+## Принципы движения (29)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -274,9 +290,12 @@
 | [Easing gradients](https://larsenwork.com/easing-gradients/) [📷](research/shots/motion-principles-easing-gradients.jpg) | Andreas Larsen's Easing Gradients: non-linear colour stops in gradients to avoid hard edges; editor and PostCSS/Sketch plugins. | Use an eased (ease-in-out) black scrim under text on photos — invisible yet readable, no visible gradient band. | Free |  |
 | [Interface craft (Josh Puckett)](https://www.interfacecraft.dev/) [📷](research/shots/motion-principles-interface-craft-josh-puckett.jpg) | Interface Craft by Josh Puckett: library of 40+ articles, walkthroughs, interactive videos and AI-collaboration lessons on interface design. | Fanned card stack with distinct material textures for a chapter overview slide. | Paid library (reopens Jan 2027) |  |
 | [Devouring details](https://devouringdetails.com/) [📷](research/shots/motion-principles-devouring-details.jpg) | Devouring Details by Rauno Freiberg: interactive reference manual on interaction design (23 chapters, 23 React components). | Add a 50–100ms delay before secondary elements follow the primary — makes sequences readable. | Paid |  |
+| [IBM motion](https://www.ibm.com/design/language/animation/) ❌ | IBM Design Language animation guidelines — page removed. |  |  |  |
+| [12 principles (School of Motion)](https://www.schoolofmotion.com/blog/12-principles-of-animation) ❌ | School of Motion 12 principles article — 404. |  |  |  |
+| [UX in Motion manifesto](https://medium.com/ux-in-motion/creating-usability-with-motion-the-ux-in-motion-manifesto-a87a4584ddc) [📷](research/shots/motion-principles-ux-in-motion-manifesto.jpg) | Issara Willenskomer's 'Creating Usability with Motion: The UX in Motion Manifesto' (Medium, 2017, 21-min read): motion supports usability in four ways; 12 prin… | Use 'offset & delay' and 'parenting' to sequence slide builds; 'masking' and 'transformation' for morph transitions. | Free (Medium). |  |
 
 <a id="creative-coding"></a>
-## Креативное программирование (50)
+## Креативное программирование (58)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -330,15 +349,22 @@
 | [Dither (Lucas Pope Obra Dinn)](https://dukope.com/) [📷](research/shots/creative-coding-dither-lucas-pope-obra-dinn.jpg) | Lucas Pope's games site: Mars After Midnight (Playdate, 2024), Return of the Obra Dinn (1-bit dithered 3D insurance mystery), Papers, Please; dev logs includin… | Obra Dinn dev log explains stable dithering for moving cameras — reference for 1-bit animated presentations. | Free site; games paid. |  |
 | [Pixel art Lospec](https://lospec.com/) [📷](research/shots/creative-coding-pixel-art-lospec.jpg) | Lospec: pixel-art and low-spec art hub — palette list (thousands of limited palettes), gallery, dailies, tutorials, scaler/rotator tools, Pixel School course. | Limited palettes (e.g. 8–16 colours) as strict constraint palettes for retro or editorial decks. | Free (own ad system); courses paid. |  |
 | [Aseprite](https://aseprite.org/) [📷](research/shots/creative-coding-aseprite.jpg) | Aseprite: animated sprite editor — layers, frames, tags, onion skin, palette control, shading mode, pixel-perfect stroke, RotSprite, import/export GIF/PNG shee… | Pixel-art loops for playful slides. | Paid ($19.99); source-available, can compile free. |  |
+| [Shadertoy](https://www.shadertoy.com) ❌ | Shadertoy shader community — not readable. |  |  |  |
+| [Observable explore](https://observablehq.com/explore) ❌ | Observable explore — not readable. |  |  |  |
+| [ertdfgcvb play (ASCII)](https://play.ertdfgcvb.xyz) ❌ | ertdfgcvb play — ASCII live-coding playground — blank in headless. |  |  |  |
+| [Zach Lieberman](https://zach.li) ❌ | Zach Lieberman portfolio — not readable. |  |  |  |
+| [Generative art (fxhash)](https://www.fxhash.xyz) ❌ | fxhash generative art platform — not readable. |  |  |  |
+| [Bruno Simon](https://bruno-simon.com/) ⚠️ [📷](research/shots/creative-coding-bruno-simon.jpg) | Bruno Simon's interactive 3D portfolio (Three.js) — sections Three.js, Three.js Journey, Devlogs, Source code, Musics. | For a memorable pitch: turn the portfolio/deck into a small explorable 3D scene. | Free to view; source code published. |  |
+| [OpenProcessing](https://openprocessing.org/) [📷](research/shots/creative-coding-openprocessing.jpg) | OpenProcessing: community and p5.js editor for creative coders — discover/fork sketches (generative art, particles, games), portfolios, class platform for teac… | Fork generative sketches as starting points for animated backgrounds; record canvas to video. | Free; Plus plan. |  |
+| [Codepen trending](https://codepen.io/trending) ⚠️ [📷](research/shots/creative-coding-codepen-trending.jpg) | CodePen: front-end playground for building, testing and sharing HTML/CSS/JS pens; trending, challenges, Spark. | Search pens for specific effects (text reveal, gradient border) and adapt for web decks. | Free; Pro paid. |  |
 
 <a id="studio"></a>
-## Студии и агентства (61)
+## Студии и агентства (72)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
 | [Buck](https://buck.co/) [📷](research/shots/studio-buck.jpg) | BUCK: global creative company (LA, NY, Sydney...) doing brand, animation, design, tech. | Live local-time list of studio cities in the footer — a nice 'global team' detail for an about slide. |  |  |
 | [ManvsMachine](https://mvsm.com/) [📷](research/shots/studio-manvsmachine.jpg) | ManvsMachine: London/LA design & direction company (part of Landor & Fitch). | Single saturated colour field per project tile with one hero object — gallery grid for a case-study index. |  |  |
-| [Tendril](https://tendril.studio/) [📷](research/shots/studio-tendril.jpg) | Tendril: global studio using design, animation and tech for brands (Alo, IBM, Meta, Figure, Coinbase). | Extreme macro close-ups of materials with shallow depth of field to make tech feel tactile. |  |  |
 | [Ordinary Folk](https://www.ordinaryfolk.co/) [📷](research/shots/studio-ordinary-folk.jpg) | Ordinary Folk: Vancouver motion design/animation studio (Google, Webflow, TED). | Their process page structure (brief → script → styleframes → animatic → animation) as a slide for client onboarding. |  |  |
 | [Giant Ant](https://www.giantant.ca/) [📷](research/shots/studio-giant-ant.jpg) | Giant Ant: Vancouver creative/animation studio (Optimizely, OpenTable, Genshin Impact, Duolingo). | 'Mark Eting' — personify an abstract business concept as a character in a surreal world. |  |  |
 | [Animade](https://animade.tv/) [📷](research/shots/studio-animade.jpg) | Animade: notice that the studio team joined Duolingo after 16 years; archive available. |  |  |  |
@@ -392,14 +418,26 @@
 | [Plenum Brand Consultancy](https://plenum.ru/) [📷](research/shots/studio-plenum-brand-consultancy.jpg) | Plenum: Moscow branding agency (20 years, 500+ brands) for B2B, IT, fintech. | Giant cropped white letters on a black band as a section divider. |  |  |
 | [Bang Bang Education](https://bangbangeducation.ru/) [📷](research/shots/studio-bang-bang-education.jpg) | Bang Bang Education: Russian online design school (80+ courses: graphic, product, 3D, motion). |  | Paid courses |  |
 | [Skillbox design blog](https://skillbox.ru/media/design/) [📷](research/shots/studio-skillbox-design-blog.jpg) | Skillbox Media — Design: Russian design media (news, guides, cases, interviews). |  | Free |  |
-| [Sber design](https://www.sberbank.com/ru/designsystem) ❌ | Sber design system page (not reachable). |  |  |  |
 | [Kontur Guides](https://guides.kontur.ru/) | Kontur.Guides: Kontur's interface design requirements (principles, components, typography, accessibility) in Russian. | 'Экранная типографика' rules for Cyrillic text sizes/line-heights in UI-heavy slides. | Free |  |
 | [Ozon design](https://ozon.design/) ❌ | Domain shows a Chinese-template e-commerce page using Ozon branding; not an official design resource. |  |  |  |
 | [VK design](https://vk.ru/vkdesigners) ⚠️ [📷](research/shots/studio-vk-design.jpg) | VK Designers: official community of the VKontakte design team (67K followers). |  |  |  |
 | [Behance: Russian branding search](https://www.behance.net/search/projects?search=russian%20branding) [📷](research/shots/studio-kotyaz-skip.jpg) | Behance search 'russian branding' (10,000+ results). | Folk-ornament + modern grotesk combos for Russian-market decks. |  |  |
+| [Oddfellows](https://oddfellows.tv) ❌ | Oddfellows motion studio — not readable. |  |  |  |
+| [Active Theory](https://activetheory.net) ❌ | Active Theory WebGL studio — refuses this browser. |  |  |  |
+| [Cartoon Saloon](https://www.cartoonsaloon.ie) ❌ | Cartoon Saloon animation studio — not readable. |  |  |  |
+| [Studio AKA](https://studioaka.co.uk) ❌ | Studio AKA animation studio — not readable. |  |  |  |
+| [Moth Studio](https://www.mothcollective.com) ❌ | Moth Studio — site private/moved. |  |  |  |
+| [Hornet](https://hornet.studio) ❌ | Hornet animation studio — page blank. |  |  |  |
+| [Slanted Studios](https://slantedstudios.com) ❌ | Slanted Studios — domain for sale. |  |  |  |
+| [Aesop / Tendril? Abstract](https://www.abstract.studio) ❌ | Abstract studio (Aesop/Tendril reference) — not readable. |  |  |  |
+| [Tinkoff/T-Bank design](https://t-bank.design?) ❌ | T-Bank (Tinkoff) design site — not readable. |  |  |  |
+| [Yandex Praktikum design](https://practicum.yandex.ru/designer/) ❌ | Yandex Practicum design course page — 404. |  |  |  |
+| [Sber design](https://www.sberbank.com/ru/designsystem) ❌ | Sber design system page — not readable. |  |  |  |
+| [Studio Mitroshkin? Mitroshkin Studio](https://mitroshkin.studio) ❌ | Mitroshkin studio — not readable. |  |  |  |
+| [Suprematika](https://suprematika.ru/) [📷](research/shots/studio-suprematika.jpg) | Suprematika (Russia): branding agency — identity, brandbooks, naming and copywriting, strategy; 'Мы создаём говорящие образы'; project cases with video. | Their case format (brand name, deliverables tags, hero video) as a template for presenting branding work in Russian. | Commercial agency. |  |
 
 <a id="inspiration"></a>
-## Галереи, Pinterest, вдохновение (73)
+## Галереи, Pinterest, вдохновение (93)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -476,9 +514,29 @@
 | [Codrops](https://tympanus.net/codrops/) [📷](research/shots/inspiration-codrops.jpg) | Codrops: creative web tutorials, case studies, Creative Hub and Webzibition (2,000+ sites). | 'What the Rain Saw' — a frozen single moment painted live in browser: freeze-time 3D scene as a cinematic slide. | Free |  |
 | [Codrops demos](https://tympanus.net/codrops/demos/) [📷](research/shots/inspiration-codrops-demos.jpg) | Codrops Demos Hub: 500+ free MIT demos (WebGPU cloth posters, kinetic type on scroll, ghost trails, page transitions). | 'Choreographing Kinetic Typography on Scroll with GSAP' — kinetic type sequence for a web-based title section. | MIT |  |
 | [Codrops collective](https://tympanus.net/codrops/collective/) | Codrops Collective archive: weekly link roundups 2012–June 2025 (now ended). |  | Free |  |
+| [Awwwards](https://www.awwwards.com) ❌ | Awwwards — web design awards — not readable. |  |  |  |
+| [Awwwards SOTD](https://www.awwwards.com/websites/sites_of_the_day/) ❌ | Awwwards Sites of the Day — not readable. |  |  |  |
+| [Awwwards three.js](https://www.awwwards.com/websites/three-js/) ❌ | Awwwards three.js collection — not readable. |  |  |  |
+| [Awwwards GSAP](https://www.awwwards.com/websites/gsap/) ❌ | Awwwards GSAP collection — not readable. |  |  |  |
+| [SiteInspire](https://www.siteinspire.com) ❌ | Siteinspire web design gallery — not readable. |  |  |  |
+| [Lapa Ninja](https://www.lapa.ninja) ❌ | Lapa Ninja landing page gallery — not readable. |  |  |  |
+| [CSS Design Awards](https://www.cssdesignawards.com) ❌ | CSS Design Awards — not readable. |  |  |  |
+| [Screenlane](https://screenlane.com) ❌ | Screenlane UI patterns — redirects to Page Flows, blocked. |  |  |  |
+| [Maxibestof](https://maxibestof.one) ❌ | Maxibestof one-page sites gallery — not readable. |  |  |  |
+| [The Dieline](https://thedieline.com) ❌ | The Dieline packaging design — not readable. |  |  |  |
+| [Logo Archive](https://www.logoarchive.com) ❌ | LogoArchive — old domain for sale. |  |  |  |
+| [Logobook](http://www.logobook.com) ❌ | Logobook logo archive — rate-limited. |  |  |  |
+| [Display (graphic design archive)](https://www.display.3st.dk?) ❌ | Display graphic design archive (display.3st.dk) — not readable. |  |  |  |
+| [Cooper Hewitt collection](https://collection.cooperhewitt.org) ❌ | Cooper Hewitt collection — not readable. |  |  |  |
+| [MoMA collection](https://www.moma.org/collection/) ❌ | MoMA online collection — not readable. |  |  |  |
+| [Unsplash](https://unsplash.com) ❌ | Unsplash free photos — not readable. |  |  |  |
+| [Pexels](https://www.pexels.com) ❌ | Pexels free photos — not readable. |  |  |  |
+| [ADC](https://adcglobal.org) ❌ | ADC (Art Directors Club) global awards — not readable. |  |  |  |
+| [Codepen picks](https://codepen.io/picks/pens/) ❌ | CodePen picked pens — not readable. |  |  |  |
+| [Dribbble popular](https://dribbble.com/shots/popular) [📷](research/shots/inspiration-dribbble-popular.jpg) | Dribbble Popular shots: trending design shots (identity, logos, UI, illustration) filterable by category, tags, colour, timeframe. | Spot trends to avoid looking generic; filter by colour to find palettes in use. | Free to browse. |  |
 
 <a id="type"></a>
-## Шрифты и типографика (48)
+## Шрифты и типографика (53)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -530,9 +588,14 @@
 | [Fontstand](https://fontstand.com/) [📷](research/shots/type-fontstand.jpg) | Fontstand: try fonts free or rent monthly via desktop app; Fontstand News. | Rent a premium font for one month for a specific pitch deck instead of buying. | Rent monthly |  |
 | [Glyphs app](https://glyphsapp.com/) [📷](research/shots/type-glyphs-app.jpg) | Glyphs 4: Mac font editor (variable strokes, COLRv1 colour fonts, visual kerning). | Build a custom icon font or lettering for a brand deck. | Paid |  |
 | [Fontra](https://fontra.xyz/) [📷](research/shots/type-fontra.jpg) | Fontra: browser-based open-source font editor (Fontra Pak for macOS/Windows/Linux). |  | Open source (free) |  |
+| [Manrope](https://manropefont.com) ❌ | Manrope free font site — not readable. |  |  |  |
+| [Sharp Type](https://sharptype.co) ❌ | Sharp Type foundry — not readable. |  |  |  |
+| [Letterform? Lettering daily](https://www.letteringdaily.com) ❌ | Lettering Daily — domain for sale. |  |  |  |
+| [Newglyph](https://newglyph.com/) [📷](research/shots/type-newglyph.jpg) | newglyph — Swiss type foundry: Classic, Discovery and SwissKnife collections (Baikal: 144 styles, 434 glyphs, variable, from CHF 200; Atacama: 180 styles; NeoG… | Large variable families for kinetic type (animate weight/width). | Paid (from CHF 200); student licences. |  |
+| [Typewolf cheatsheet](https://www.typewolf.com/cheatsheet) [📷](research/shots/type-typewolf-cheatsheet.jpg) | Typewolf Typography Cheatsheet: correct typographic characters — smart quotes and apostrophes, dashes and hyphens, useful symbols (×, …, ′ ″), accented charact… | Final proofreading pass for slides: curly quotes, en/em dashes, true multiplication sign, ellipsis. | Free. |  |
 
 <a id="color"></a>
-## Цвет (38)
+## Цвет (40)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -574,9 +637,11 @@
 | [Unicorn gradient? ShaderGradient](https://shadergradient.co/) [📷](research/shots/color-unicorn-gradient-shadergradient.jpg) | ShaderGradient: 3D moving gradients (plane/sphere/waterPlane) with noise, spiral, grain, lighting, camera controls; Framer plugin, Figma export, React package;… | Export short looping 3D gradient video for keynote openers; use grain + slow speed for premium feel. | Free (open source package; Framer plugin). |  |
 | [Photopea](https://www.photopea.com/) [📷](research/shots/color-photopea.jpg) | Photopea: free browser Photoshop-like editor running locally on device; full PSD, RAW, 40+ formats, AI tools (remove bg, generative fill), templates, API. | Edit client PSD assets without Photoshop; quick mockups on any machine. | Free with ads; Premium removes ads. |  |
 | [Remove.bg](https://www.canva.com/features/background-remover/) [📷](research/shots/color-remove-bg.jpg) | remove.bg now redirects to Canva's Background Remover (remove.bg services moved to Canva on 1 Dec 2026). | Cut-out portraits for team slides; note the migration — remove.bg API users must check Canva's help page. | Free tier in Canva; Pro for bulk/HD. |  |
+| [Sanzo Wada dictionary](https://sanzo-wada.dmbk.io) ❌ | Sanzo Wada Dictionary of Color Combinations web version — not readable. |  |  |  |
+| [Texturelabs](https://texturelabs.org) ❌ | Texturelabs free textures and Photoshop tutorials — not readable. |  |  |  |
 
 <a id="illustration"></a>
-## Иллюстрация (23)
+## Иллюстрация (28)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -603,9 +668,14 @@
 | [Rosi Feist? Chris Spooner Spoon graphics](https://blog.spoongraphics.co.uk/) [📷](research/shots/illustration-rosi-feist-chris-spooner-spoon-graphics.jpg) | Spoon Graphics (Chris Spooner): Photoshop/Illustrator tutorials, articles and free resources — vintage fonts, '114 Ways to Wreck Your Artwork', grunge effects,… | Grunge, halftone and print-wear techniques to make digital art feel physical; article on Y2K/brutalist trends for style framing. | Free tutorials/freebies; membership paid. |  |
 | [Risograph (Wikipedia)](https://en.wikipedia.org/wiki/Risograph) | Wikipedia article on the Risograph: stencil duplicator process, master making, common print errors (misregistration, uneven ink), use in art/zines, printer ser… | Simulate riso: 2–3 spot inks (e.g. Fluorescent Pink, Blue, Yellow) multiplied, slight offsets and grain. | Free (CC BY-SA). |  |
 | [Riso colors (Stencil)](https://www.stencil.wiki/colors) ❌ | Stencil riso colour reference page — URL gone; needs replacement URL. |  |  |  |
+| [Flaticon](https://www.flaticon.com) ❌ | Flaticon icons — not readable. |  |  |  |
+| [Microsoft 3D emoji](https://emojipedia.org/microsoft-3D-fluent) ❌ | Emojipedia Microsoft 3D Fluent emoji page — app error. |  |  |  |
+| [Tom Haugomat](https://www.tomhaugomat.com) ❌ | Tom Haugomat illustration portfolio — not readable. |  |  |  |
+| [James Gilleard](https://www.jamesgilleard.com) ❌ | James Gilleard illustration portfolio — not readable. |  |  |  |
+| [Streamline](https://www.streamlinehq.com/) [📷](research/shots/illustration-streamline.jpg) | Streamline: icon/illustration library — own families (Ultimate, Core, Flex, Sharp, Plump, Micro, Freehand, Nova, Cyber, Pixel) plus hosted open sets (Material,… | Pick one family + one style (e.g. Plump or Freehand) for a whole deck for consistency. | Free sets and Pro subscription. |  |
 
 <a id="photo"></a>
-## Фото и текстуры (12)
+## Фото и текстуры (16)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -621,9 +691,13 @@
 | [Mockuuups](https://mockuuups.studio/) [📷](research/shots/photo-mockuuups.jpg) | Mockuuups Studio: 5,300+ mockup templates (Apple devices, books, posters, diverse hands, device in pocket, e-commerce) — drag, drop, instant preview across man… | Lifestyle mockups to show an app in context in pitch decks. | Some free; subscription. |  |
 | [Artboard studio](https://artboard.studio/) [📷](research/shots/photo-artboard-studio.jpg) | Artboard Studio: online mockup generator/editor — thousands of device, apparel, packaging, print, branding mockups; place images/video, AI enhance; Figma plugi… | Branding mockup scenes (box, card, tee) for identity presentation slides. | Free tier; Pro paid. |  |
 | [Device frames (Facebook)](https://www.meta.com/design-at-meta/) ⚠️ [📷](research/shots/photo-device-frames-facebook.jpg) | Design at Meta hub (blog, teams, tools, technologies); the classic Facebook Design 'Devices' frames page now redirects here. | Check the Tools section for device frames; otherwise use Shots.so / LS Graphics. | Free. |  |
+| [Pixabay](https://pixabay.com) ❌ | Pixabay — not readable. |  |  |  |
+| [Smithsonian open access](https://www.si.edu/openaccess) ❌ | Smithsonian Open Access — not readable. |  |  |  |
+| [Library of Congress photos](https://www.loc.gov/photos/) ❌ | Library of Congress photos — not readable. |  |  |  |
+| [Russia in color (Prokudin-Gorsky)](https://www.loc.gov/pictures/collection/prok/) ❌ | Prokudin-Gorsky colour photos of Russia (LoC) — not readable. |  |  |  |
 
 <a id="dataviz"></a>
-## Визуализация данных (51)
+## Визуализация данных (62)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -678,9 +752,20 @@
 | [Noun Project](https://thenounproject.com/) [📷](research/shots/dataviz-noun-project.jpg) | Noun Project: 10M icons and photos 'made by humans' — SVG/PNG, Noun Studio icon generator, PowerPoint/Office add-in, Figma plugins, API. | Use 'Icons for PowerPoint' add-in; filter by one creator/style for consistency. | Free with attribution; Icon Pro subscription for… |  |
 | [Alberto Cairo](https://www.albertocairo.com/) [📷](research/shots/dataviz-alberto-cairo.jpg) | Alberto Cairo's site (University of Miami; author of The Functional Art, The Truthful Art, How Charts Lie): latest book 'The Art of Insight: How Great Visualiz… | 'How Charts Lie' checklist (truncated axes, cherry-picked ranges, area distortions) as a QA pass for every chart slide. | Free site; books paid. |  |
 | [Junk charts](https://www.junkcharts.com/) [📷](research/shots/dataviz-junk-charts.jpg) | Junk Charts by Kaiser Fung (blogging since 2006): critiques and remakes of published charts — recent posts 'Speak loudly', 'Maps of red-blue splits', 'Aligning… | Before designing a chart slide, write the question it answers; then check data and visual both serve it (Trifecta). | Free. |  |
+| [NYT graphics](https://www.nytimes.com/spotlight/graphics) ❌ | NYT graphics spotlight — not readable. |  |  |  |
+| [Bloomberg graphics](https://www.bloomberg.com/graphics/) ❌ | Bloomberg Graphics — not readable. |  |  |  |
+| [FT visual journalism](https://www.ft.com/visual-and-data-journalism) ❌ | FT visual & data journalism — not readable. |  |  |  |
+| [Economist graphic detail](https://www.economist.com/graphic-detail) ❌ | Economist Graphic detail — not readable. |  |  |  |
+| [Washington Post graphics](https://www.washingtonpost.com/graphics/) ❌ | Washington Post graphics — not readable. |  |  |  |
+| [D3 gallery](https://observablehq.com/@d3/gallery) ❌ | D3 gallery on Observable — not readable. |  |  |  |
+| [R2D3](http://www.r2d3.us) ❌ | R2D3 visual intro to machine learning — site down. |  |  |  |
+| [SCMP graphics](https://multimedia.scmp.com) ❌ | SCMP multimedia graphics — not readable. |  |  |  |
+| [TASS infographics](https://tass.ru/infographics) ❌ | TASS infographics — not readable. |  |  |  |
+| [Мы — Тинькофф журнал data? T-Journal](https://journal.tinkoff.ru) ❌ | T-Journal (Тинькофф Журнал) — not readable. |  |  |  |
+| [Observable Plot](https://observablehq.com/plot/) ❌ | Observable Plot docs — page title only ("Plot / The JavaScript library for exploratory data visualization") on one probe. |  |  |  |
 
 <a id="thinking"></a>
-## Сторителлинг и мышление (48)
+## Сторителлинг и мышление (56)
 
 | Ресурс | Что это | Что взять | Лицензия | Кир. |
 |---|---|---|---|---|
@@ -728,7 +813,74 @@
 | [Edward Tufte PowerPoint essay](https://www.edwardtufte.com/notebook/new-edition-of-the-cognitive-style-of-powerpoint/) ⚠️ [📷](research/shots/thinking-edward-tufte-powerpoint-essay.jpg) | Edward Tufte's notebook note (Oct 2003) on the new edition of 'The Cognitive Style of PowerPoint: Pitching Out Corrupts Within' — critique of bullet-outline co… | For analytical decks, give a dense one-page handout; avoid nested bullets; put key evidence on the slide not in hierarchy. | Note free; booklet paid. |  |
 | [Garr Reynolds Presentation Zen](https://presentationzen.com/blog) [📷](research/shots/thinking-garr-reynolds-presentation-zen.jpg) | Presentation Zen blog (Garr Reynolds, Nara, Japan; 20+ years): e.g. 'Presentation lessons from Steve Martin' (stand-up comedy lessons), Zen design principles:… | Kanso/simplicity: full-bleed photo + few words; rehearse like a comedian. | Free blog; books paid. |  |
 | [Lawrence Lessig style](https://ethos3.com/designstyles-and-approachespresenting-lessig-way/) [📷](research/shots/thinking-lawrence-lessig-style.jpg) | Ethos3 'Presenting the Lessig Way' (Scott Schwertly): Lessig's style combines Takahashi (text only) and Godin (image only) — very many slides, one word/phrase/… | For keynotes: cut text into single phrases timed to speech; black slides, white type, occasional image punch. | Free. |  |
-| [TED slides tips](https://www.ted.com/ideas/6-dos-and-donts-for-next-level-slides-from-a-ted-presentation-expert/) [📷](research/shots/thinking-ted-design-guidelines.jpg) | ideas.ted.com '6 dos and don'ts for next-level slides' (Amanda Miller, 2019) with real before/after slides: keep slides simple, choose colours and fonts with c… | Replace cliché stock (handshakes, puzzle pieces) with metaphorical nature/real photos; one message per slide; strong sans font. | Free. |  |
+| [TED design guidelines](https://www.ted.com/ideas/6-dos-and-donts-for-next-level-slides-from-a-ted-presentation-expert/) [📷](research/shots/thinking-ted-design-guidelines.jpg) | ideas.ted.com '6 dos and don'ts for next-level slides' (Amanda Miller, 2019) with real before/after slides: keep slides simple, choose colours and fonts with c… | Replace cliché stock (handshakes, puzzle pieces) with metaphorical nature/real photos; one message per slide; strong sans font. | Free. |  |
 | [Airbnb pitch deck (Slidebean)](https://slidebean.com/blog/airbnb-pitch-deck) [📷](research/shots/thinking-airbnb-pitch-deck-slidebean.jpg) | Slidebean 'AirBnb Pitch Deck: Teardown and Redesign': the 2009 deck (recovered from Blecharczyk's 2011 Startup Bootcamp talk) used to raise ~$600K (Sequoia, Y… | Competition 2×2 (cheap↔expensive, offline↔online) and three-circle market sizing as reusable slide patterns. | Free (email for download). |  |
 | [Grid systems (Vignelli canon)](https://www.rit.edu/vignellicenter/sites/rit.edu.vignellicenter/files/documents/The%20Vignelli%20Canon.pdf) | The Vignelli Canon (Massimo Vignelli, 2009 PDF, 4 MB): his guidelines on semantics, syntactics, pragmatics, discipline, appropriateness, ambiguity, grids, marg… | Limit a deck to 1–2 typefaces and 2–3 sizes; use a strict grid with generous margins; red as the single accent. | Free PDF (distributed by Vignelli/RIT); print edi… |  |
 | [Trends: Envato design trends](https://elements.envato.com/learn/c/design/trends) ⚠️ [📷](research/shots/thinking-trends-envato-design-trends.jpg) | Envato Blog 'Design Trends' category — articles on yearly design trends; Envato's Creative Trends 2026 (per search) cited rising searches for distorted graphic… | Use 'imperfection' trends (film grain, motion blur, lo-fi) to argue for anti-AI texture in decks. | Free. |  |
+| [Y2K aesthetic (Aesthetics wiki)](https://aesthetics.fandom.com/wiki/Y2K) ❌ | Aesthetics Wiki Y2K page — not readable. |  |  |  |
+| [Aesthetics wiki](https://aesthetics.fandom.com/wiki/List_of_Aesthetics) ❌ | Aesthetics Wiki list of aesthetics — not readable. |  |  |  |
+| [Trends: Shutterstock creative trends](https://www.shutterstock.com/discover/creative-trends) ❌ | Shutterstock creative trends — not readable. |  |  |  |
+| [Trends: Adobe Creative Trends](https://stock.adobe.com/artisthub/trends) ❌ | Adobe Stock creative trends — not readable. |  |  |  |
+| [Arcane look (Fortiche)](https://www.fortichestudio.fr) ❌ | Fortiche (Arcane) studio — not readable. |  |  |  |
+| [Wes Anderson palettes](https://wesandersonpalettes.tumblr.com) ❌ | Wes Anderson Palettes Tumblr — not readable. |  |  |  |
+| [Film grab](https://film-grab.com) ❌ | Film-Grab film stills archive — not readable. |  |  |  |
+| [Shot deck](https://shotdeck.com/) ⚠️ [📷](research/shots/thinking-shot-deck.jpg) | ShotDeck — library of cinematic film stills searchable by colour, lighting, framing (title: 'The Library of Cinematic Imagery'). | Reference lighting and composition for title sequences (account needed). | Subscription. |  |
+
+<a id="extra"></a>
+## Найдено по ходу (53)
+
+| Ресурс | Что это | Что взять | Лицензия | Кир. |
+|---|---|---|---|---|
+| [Colormind](http://colormind.io/) [📷](research/shots/color-colormind.jpg) | Colormind: deep-learning palette generator that learns colour styles from photos, films and art; daily datasets, website-colour mode, image upload, API. | Generate film-derived 5-colour palettes and lock the ones you like. | Free. |  |
+| [gggrain grainy gradients](https://www.fffuel.co/gggrain/) [📷](research/shots/color-gggrain-grainy-gradients.jpg) | fffuel gggrain: grainy SVG gradient generator — 3 colours, oversaturate, blend modes (soft light, overlay, exclusion), linear/radial, granularity, grain opacit… | Grain gradient backgrounds that look printed, not 'AI glossy'. | Free. |  |
+| [Happy Hues](https://www.happyhues.co/) [📷](research/shots/color-happy-hues.jpg) | Happy Hues: curated palettes shown applied to a real page — each colour labelled by role (background, headline, paragraph, button, stroke, highlight). | Assign every colour a role before designing slides (bg, headline, body, accent, stroke). | Free. |  |
+| [Harmonizer (Evil Martians)](https://harmonizer.evilmartians.com/#hZK7csMgEEX_ZdNqMjyEHnSJM6niJnaXSYFl9JhgUAC5iMf_nsETW8gFobyXPexd9gRHad1gNHCcgZJHqRzwjxNocZDAASMEGTRGeyucB44RyqDprTkI4OgR4apkV2ElRuB6Uuqc3erJXX29LM8ZxYSh2ylSLHrHKssFqyJVzMIpVH6HKliMwiTEmrvKUyh2h2J4gSpYEQckKVSR7iqncVPprsrkrDChCxhNoar0F9bFYlbJgPU_21Qi-s8XfmbQT3Kxou9yDxkI3SkJnKDoufXkvLCRW8fudrLfkxmcnH1cxReefiYbmYTF5uvU9G4Qs00JCt056f2gOwf8dAu6NnupgIMYm1CwH6xs_GB00IFD223NcwfXsH-qPEoNGey6lVHGvg1d74HDQ9u2s_oi7FcQ0WWuu-5ya-OFDXsYBq2M3YyiCbyRwvn8Cw) [📷](research/shots/color-harmonizer-evil-martians.jpg) | Harmonizer (Evil Martians): builds palettes in OKLCH with consistent APCA contrast per level across hues; even or max chroma; Figma plugin. | Chart and category colours that are equally readable and equally 'loud'. | Free. |  |
+| [Inigo Quilez cosine palettes](https://iquilezles.org/articles/palettes/) | Inigo Quilez 'palettes' article: procedural colour palettes via a cosine formula color(t)=a+b·cos(2π(c·t+d)) with interactive examples. | Smooth procedural gradients for generative backgrounds and data ramps. | Free (code MIT). |  |
+| [MagicPattern shader gradient editor](https://www.magicpattern.design/tools/shader-background-generator) [📷](research/shots/color-magicpattern-shader-gradient-editor.jpg) | MagicPattern Shader Gradient Editor: animated WebGL gradient backgrounds with mesh waves, frequency, sharpness, warp, distortion, filters, presets; export imag… | Looping animated background for title/section slides exported as MP4. | Free tier; paid export options. |  |
+| [Moniker Press riso colours](https://www.monikerpress.ca/colours/) [📷](research/shots/color-moniker-press-riso-colours.jpg) | Moniker Press (Canada): Risograph studio colour page — 17 ink drums, translucent soy/rice-bran inks, combination examples and print log. | Riso palette (fluorescent pink, blue, yellow…) with multiply overprints for a print-zine look. | Free to view. |  |
+| [Paper Shaders fluted glass](https://shaders.paper.design/fluted-glass) [📷](research/shots/color-paper-shaders-fluted-glass.jpg) | Paper Shaders fluted-glass filter page: upload image, presets (Abstract, Waves, Folds), shape (lines, wave, zigzag, pattern), distortion (prism, lens, contour,… | Fluted glass over hero photos for a premium, tactile look. | Free. |  |
+| [Poolors](https://poolors.com/) [📷](research/shots/color-poolors.jpg) | Poolors: generates two-colour combinations least used by designers. | Find an unexpected duotone to stand out from template palettes. | Free. |  |
+| [eBoy Synthetica](https://www.eboy.com/pages/synthetica) [📷](research/shots/creative-coding-eboy-synthetica.jpg) | eBoy 'Synthetica' (2026): new tech Pixorama after FooBar (2006) and BazQux (2013) — AI, social media, crypto, robots and goats; making-of since June 2021. | Satirical 'whole world in one picture' illustration for a tech-trends talk opener. | Prints paid. |  |
+| [Experiments with Google: Arts & Culture](https://experiments.withgoogle.com/collection/arts-culture) [📷](research/shots/creative-coding-experiments-with-google-arts-culture.jpg) | Google Arts & Culture experiments: art-meets-technology projects by artists and creative coders. | Ideas for interactive exhibits or art-themed presentations. | Free. |  |
+| [inconvergent: differential line](https://inconvergent.net/generative/differential-line/) [📷](research/shots/creative-coding-inconvergent-differential-line.jpg) | inconvergent 'Differential Line': algorithm mimicking surfaces that fold in on themselves (walnuts, cabbage), with process images and GitHub code. | Organic growth line as a motif or animated divider. | Free; code open source. |  |
+| [100 Visualizations (Ferdio)](https://100.datavizproject.com/) [📷](research/shots/dataviz-100-visualizations-ferdio.jpg) | Ferdio's '1 dataset. 100 visualizations.': the same simple dataset visualised 100 ways, filterable by story, property and shape. | Show clients alternatives for the same numbers; pick the form that matches the message. | Free. |  |
+| [Colors of Motion: 2001](https://www.thecolorsofmotion.com/print/2001-a-space-odyssey-1968) [📷](research/shots/dataviz-colors-of-motion-2001.jpg) | The Colors of Motion print page for 2001: A Space Odyssey — frame-average colour barcode, concept, colour view; framed archival prints $150. | Extract a cinematic palette from a film barcode for a deck theme. | Free to view; print $150. |  |
+| [Datawrapper do's and don'ts](https://www.datawrapper.de/blog/category/datavis-dos-and-donts) [📷](research/shots/dataviz-datawrapper-do-s-and-don-ts.jpg) | Datawrapper blog 'Data vis do's & don'ts' category: 'What to consider' articles — dual-axis charts, pie charts, line charts, colour keys, annotations. | Checklist per chart before putting it on a slide. | Free. |  |
+| [Distill: interactive articles](https://distill.pub/2020/communicating-with-interactive-articles/) [📷](research/shots/dataviz-distill-interactive-articles.jpg) | Distill 'Communicating with Interactive Articles' (Hohman, Conlen, Heer, Chau, 2020): theory and exemplars of interactive articles from education, journalism a… | Use its techniques (connecting people to data, making systems playful, prompting self-reflection) in interactive web decks. | Free, CC BY. |  |
+| [eagereyes (Robert Kosara)](https://eagereyes.org/) [📷](research/shots/dataviz-eagereyes-robert-kosara.jpg) | eagereyes (Robert Kosara): visualisation and visual communication blog, rebuilt in 2026; posts on visualisation research, photography (solargraphs), apps, pape… | Evidence-based guidance on pie charts, uncertainty and storytelling. | Free. |  |
+| [FlowingData: Buffett headlines timeline](https://flowingdata.com/2026/12/02/warren-buffett-life-wsj/) [📷](research/shots/dataviz-flowingdata-buffett-headlines-timeline.jpg) | FlowingData post (Dec 2, 2026): WSJ's timeline of Warren Buffett's life told through its own headlines since 1965. | Timeline built from real headlines/quotes instead of icons — credible and editorial. | Free. |  |
+| [Gapminder Tools](https://www.gapminder.org/tools/) [📷](research/shots/dataviz-gapminder-tools.jpg) | Gapminder Tools: Hans Rosling's animated bubble chart — income vs life expectancy by country over time, with colour by region, size by population, other chart… | Animate data over time and narrate live; record the tool for video slides. | Free (CC BY data). |  |
+| [Gerd Arntz web archive](https://www.gerdarntz.org/) [📷](research/shots/dataviz-gerd-arntz-web-archive.jpg) | Gerd Arntz Web Archive: the Isotype pictograms of Gerd Arntz (1900–1988) — statistics, activism, biography. | Pictogram style: flat silhouettes, consistent proportions, counts by repetition. | Free to view; usage rights apply. |  |
+| [Giorgia Lupi: Data Humanism](https://giorgialupi.com/philosophy) [📷](research/shots/dataviz-giorgia-lupi-data-humanism.jpg) | Giorgia Lupi 'Data Humanism' manifesto (2017): data as qualitative and personal; embrace complexity, imperfection, context. | Quote and principles for pitching hand-crafted data visuals over generic dashboards. | Free. |  |
+| [Parametric Press: carbon history](https://parametric.press/issue-02/carbon-history/) [📷](research/shots/dataviz-parametric-press-carbon-history.jpg) | Parametric Press 'Your Personal Carbon History' (Aatish Bhatia): scrollytelling showing how much CO₂ was emitted in your lifetime. | Personalised data opener ('since you were born…'). | Free. |  |
+| [Pudding: afterlife of pi](https://pudding.cool/2026/11/pi/) [📷](research/shots/dataviz-pudding-afterlife-of-pi.jpg) | The Pudding 'The Afterlife of Pi' (Nov 2026): 150-year visual history of what happened to pi's digits after calculation; animated two-character story. | Personify an abstract subject as a character to drive the narrative. | Free. |  |
+| [Stefaner: A Hidden Infrastructure](https://truth-and-beauty.net/projects/spun-a-hidden-infrastructure) [📷](research/shots/dataviz-stefaner-a-hidden-infrastructure.jpg) | Moritz Stefaner 'A Hidden Infrastructure' (for SPUN): mapping underground mycorrhizal fungal networks that connect 70%+ of plants. | Visualise invisible systems with textured organic maps. | Free to view. |  |
+| [Visualising Data (Andy Kirk)](https://visualisingdata.com/) [📷](research/shots/dataviz-visualising-data-andy-kirk.jpg) | Visualising Data (Andy Kirk): training, book, podcast 'Explore Explain', newsletter, work and posts on data visualisation craft. | His chart-design workflow (formulate → work with data → establish purpose → design) for client projects. | Free posts; training paid. |  |
+| [Designsystems.surf](https://designsystems.surf/) [📷](research/shots/inspiration-designsystems-surf.jpg) | Designsystems.surf: library of public design systems plus tools to audit, improve and maintain foundations. | Look up tokens of mature systems to set up a deck's colour/type tokens. | Free browse; paid tools. |  |
+| [Logo Archive](https://www.logo-archive.org/) [📷](research/shots/inspiration-logo-archive.jpg) | LogoArchive (logo-archive.org): 5,500 curated historical modernist logos, new daily; subscription logo book. | Reference for timeless geometric marks instead of trendy logos. | £8.22/month. |  |
+| [Recent Design](https://recent.design/) [📷](research/shots/inspiration-recent-design.jpg) | Recent: daily curation of design, websites, launch videos, OG images, app screenshots and icons, tools; 37,781 members. | Launch Videos section for product-reveal motion ideas. | Free; membership. |  |
+| [Standards Manual](https://standardsmanual.com/) [📷](research/shots/inspiration-standards-manual.jpg) | Standards Manual: publisher of reissued graphic standards manuals — NASA Graphics Standards Manual (back in stock), NYCTA, EPA etc. | NASA 'worm' manual as a model for strict brand-system slides. | Books paid. |  |
+| [The Brand Identity](https://the-brandidentity.com/) [📷](research/shots/inspiration-the-brand-identity.jpg) | The Brand Identity: editorial on graphic and brand design — e.g. Velvele's rebrand of a Turkish dessert chain, Wedge for Ojalá frozen food, Mude for SurrealSca… | Case-study structure: context → idea → system → applications. | Free. |  |
+| [This is Colossal](https://www.thisiscolossal.com/) [📷](research/shots/inspiration-this-is-colossal.jpg) | Colossal: art, craft, photography and natural world since 2010 — e.g. artist growing 81 natural pigments in a Chicago garden. | Material and craft references for non-digital-looking visuals. | Free; membership. |  |
+| [Animography animated typefaces](https://animography.net/) [📷](research/shots/motion-animography-animated-typefaces.jpg) | Animography: animated typefaces for After Effects (Voyager Neue, Chubs bubble graffiti, Compression…), tools and tutorials. | Kinetic titles in minutes with animated fonts. | Paid. |  |
+| [Ciechanowski: Moon](https://ciechanow.ski/moon/) [📷](research/shots/motion-ciechanowski-moon.jpg) | Bartosz Ciechanowski 'Moon' (Dec 2024): interactive explainer of the Moon's orbit, phases and motion with draggable 3D models and time sliders. | Explain step by step with one model gaining one variable per step. | Free. |  |
+| [Codrops: What the Rain Saw](https://tympanus.net/codrops/2026/12/02/what-the-rain-saw/) [📷](research/shots/motion-codrops-what-the-rain-saw.jpg) | Codrops case study (Dec 2, 2026, Canberk Polat): 'What the Rain Saw' — a city frozen in one second, painted live as real-time oil painting with Three.js/GLSL. | Painterly shader look for cinematic, non-CG intros. | Free. |  |
+| [Frontend Horse: painting SVG paths](https://frontend.horse/articles/painting-svg-paths-with-masks/) [📷](research/shots/motion-frontend-horse-painting-svg-paths.jpg) | Frontend Horse 'Painting SVG Paths with Masks' (featuring Tom Miller): raster mask + SVG paths drawn with GSAP DrawSVG, stagger, stroke colour for a painterly… | Brush-stroke reveal for logos and headings. | Free. |  |
+| [Kurzgesagt videos](https://kurzgesagt.org/what-we-do?visit=videos) [📷](research/shots/motion-kurzgesagt-videos.jpg) | Kurzgesagt 'What we do': science storytelling videos based on detailed research, plus products and interactive experiences. | Script research first, then flat vector motion with consistent characters. | Free. |  |
+| [Maxime Heckel: Shades of Halftone](https://blog.maximeheckel.com/posts/shades-of-halftone/) [📷](research/shots/motion-maxime-heckel-shades-of-halftone.jpg) | Maxime Heckel 'Shades of Halftone' (Feb 2026): pattern-based post-processing — halftone, dithering-style shaders popularised by Paper, Efecto, Unicorn Studio. | Halftone post-effect on 3D renders and video for a print feel. | Free. |  |
+| [Maxime Heckel: Shading Motion](https://blog.maximeheckel.com/posts/shading-motion/) [📷](research/shots/motion-maxime-heckel-shading-motion.jpg) | Maxime Heckel 'Shading Motion' (Aug 2026): screen-space shaders that show motion — trails, motion blur, smears. | Trails and smears to make transitions feel fast and physical. | Free. |  |
+| [Spline: Hasselblad 500 EL](https://spline.design/examples/hasselblad-500-el) [📷](research/shots/motion-spline-hasselblad-500-el.jpg) | Spline showcase (Nov 25, 2026): Hasselblad 500 EL rebuilt as interactive 3D exploded view with an AI agent — reference photos, repair manual, clickable parts. | Exploded view for product explanations; process write-up shows prompting workflow. | Free to view. |  |
+| [14islands](https://www.14islands.com/) [📷](research/shots/studio-14islands.jpg) | 14islands: design & technology agency — digital products for Cartier, Breakthrough Energy, health and bio-tech clients. | Client list as sector-tagged list (Cartier / Luxury) — clean credentials slide. | Agency. |  |
+| [Aristide Benoist](https://aristidebenoist.com/) [📷](research/shots/studio-aristide-benoist.jpg) | Aristide Benoist: independent developer specialising in motion and interaction — e.g. House of Gucci behind-the-scenes site (MGM), Paul & Henriette portfolio. | Large-type project index with image reveals on hover. | Freelancer. |  |
+| [Basic/Dept](https://www.basicagency.com/) [📷](research/shots/studio-basic-dept.jpg) | BASIC/DEPT®: digital branding and product agency — internal projects (B/D Jams playlist, Applied panels). | Show culture projects as part of an agency deck. | Agency. |  |
+| [Cuberto](https://cuberto.com/) [📷](research/shots/studio-cuberto.jpg) | Cuberto: digital design & development agency since 2010 — products, brands, websites, AI video production. | Micro-interactions as signature details in web decks. | Agency. |  |
+| [Obys](https://obys.agency/) [📷](research/shots/studio-obys.jpg) | Obys Agency (Ukraine): award-winning web design and creative direction — projects Makhno, Autex, Porsche Taycan, AI Modernism of Kharkiv, Obys design books. | Editorial serif + grid motion for premium storytelling decks. | Agency. |  |
+| [Set Studio](https://set.studio/) [📷](research/shots/studio-set-studio.jpg) | Set Studio: 'When anyone can make anything, we can make you stand out' — equitable, accessible web experiences. | Their AI-era positioning line as inspiration for pitches. | Agency. |  |
+| [Tendril](https://tendril.studio/) [📷](research/shots/studio-tendril.jpg) | Tendril: design and animation studio — Alo handbag launch, IBM software toolkits design system, Meta 'Little Wonders'; 'we make the unseen impossible to miss'. | Abstract CG metaphors for invisible tech products. | Studio. |  |
+| [Unseen Studio](https://unseen.co/) [📷](research/shots/studio-unseen-studio.jpg) | Unseen Studio (Bristol): brand, digital and motion studio; immersive 'World' site with audio, 2025 Wrapped. | Sound design as part of a digital presentation. | Studio. |  |
+| [Laws of UX articles](https://lawsofux.com/articles/) | Laws of UX articles: psychology × UX — 'Familiar vs Novel', 'Onboarding for Active Users', etc. | 'Familiar vs Novel' for deciding when a deck should surprise. | Free. |  |
+| [TEDx guide: prepare speakers](https://www.ted.com/tedx/organizer-guide/prepare-speakers-and-program) | TEDx Organizer Guide 'Prepare speakers and program': content guidelines and fact-checking, speaker prep, release, programme design, rehearsals. | Rehearsal and content-check workflow for important talks. | Free. |  |
+| [Tufte ET Notebooks](https://www.edwardtufte.com/notes-sketches/) | Edward Tufte Notebooks & Sketches: essays and notes on analytical design, sparklines, PowerPoint, art and sculpture. | Sparklines and small multiples essays. | Free. |  |
+| [Typeroom](https://www.typeroom.eu/) [📷](research/shots/type-typeroom.jpg) | TypeRoom: typography magazine — Scanner, Inspiration, Origins, Archive; e.g. Letterform Archive 'Lettres Décoratives', PF Optik legibility. | Type history references for distinctive headline choices. | Free. |  |
+| [Typographica](https://typographica.org/) [📷](research/shots/type-typographica.jpg) | Typographica: type reviews, book reviews, commentary; annual Favorite Typefaces; new Typographica Library. | Annual favourites list as a shortlist of fresh fonts. | Free. |  |
+| [Igloo Inc](https://www.igloo.inc/) ⚠️ [📷](research/shots/studio-igloo-inc.jpg) | Igloo Inc. homepage — WebGL-only site; no readable text in headless browser. |  | — |  |
