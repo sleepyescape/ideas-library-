@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>32 стиля — слайды</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&family=Unbounded:wght@600;800;900&family=Manrope:wght@500;800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Golos+Text:wght@400;600&family=Dela+Gothic+One&family=Oswald:wght@500;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Geologica:wght@400;900&family=Lora:wght@500;700&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@500;900&family=Russo+One&family=Ruslan+Display&family=Tektur:wght@500;900&family=Exo+2:wght@500;800&family=Press+Start+2P&family=Jost:wght@400;600&family=Neucha&display=swap" rel="stylesheet">
+<style>
+/* Один движок, 32 слайда: каждый — пример стиля из styles.md (коды S01–S32). */
+:root{--spring:cubic-bezier(.3,1.6,.5,1);--ease:cubic-bezier(.2,.8,.2,1);--out:cubic-bezier(.16,1,.3,1);--snap:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#0d0d0d;overflow:hidden;font-family:Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#vp{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;overflow:hidden}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.slide.on{visibility:visible;z-index:2;animation:sIn .8s var(--snap) both}
+.slide.off{visibility:visible;z-index:1;animation:sOut .8s var(--snap) both}
+@keyframes sIn{from{clip-path:inset(0 0 0 100%)}}
+@keyframes sOut{to{transform:translateX(-18%);filter:brightness(.5)}}
+.a{opacity:0}
+.on .a{animation:pop .7s var(--spring) both;animation-delay:calc(var(--d,0)*100ms + 550ms)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+.on .f{animation:fade 1s ease both;animation-delay:calc(var(--d,0)*100ms + 450ms)}
+@keyframes fade{from{opacity:0}}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.w>span{display:inline-block}
+.on .w>span{animation:wUp .7s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--wi)*70ms + 450ms)}
+@keyframes wUp{from{transform:translateY(110%)}}
+.abs{position:absolute}
+.img{background:center/cover no-repeat}
+#tag{position:fixed;left:max(12px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px));z-index:9;display:flex;gap:8px;align-items:center;font:600 13px Onest,sans-serif}
+#tag a,#tag span,#tag button{background:rgba(255,255,255,.94);color:#141414;border-radius:10px;padding:8px 12px;text-decoration:none;border:0;font:inherit;cursor:pointer}
+#tag b{font-weight:800}
+#nav{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:9;display:flex;gap:6px}
+#nav button{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.94);font:700 18px Onest;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important}.a{opacity:1}}
+
+/* ── S01 экран продукта ── */
+.s01{background:radial-gradient(800px 460px at 75% 25%,#F6F9FB,transparent 70%),#E3ECF2;color:#21201F}
+.s01 .bar{left:64px;top:60px;width:640px;height:64px;background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(30,35,45,.12);display:flex;align-items:center;gap:14px;padding:0 20px;font:500 20px Onest}
+.s01 .bar i{width:30px;height:30px;border-radius:50%;background:#FFDB4D;flex:none}
+.s01 .typed{overflow:hidden;white-space:nowrap;border-right:2px solid #21201F;width:0}
+.on.s01 .typed{animation:type 1.6s steps(28) .7s forwards,caret 1s steps(1) infinite}
+@keyframes type{to{width:28ch}}@keyframes caret{50%{border-color:transparent}}
+.s01 h1{left:64px;top:170px;width:560px;margin:0;font:800 56px/1.04 Onest;letter-spacing:-.03em}
+.s01 .card{position:absolute;width:300px;background:#fff;border-radius:22px;box-shadow:0 6px 24px rgba(30,35,45,.12),0 1px 4px rgba(30,35,45,.06);padding:18px 20px}
+.s01 .card b{display:block;font:700 19px Onest;margin-bottom:6px}.s01 .card span{font-size:15px;color:#6F6E6B}
+.s01 .rt{float:right;background:#FFF6CC;border-radius:8px;padding:2px 8px;font:700 14px Onest}
+.s01 .ph{left:680px;top:150px;width:520px;height:420px;border-radius:30px;box-shadow:0 20px 40px rgba(30,35,45,.18)}
+.s01 .dot{width:10px;height:10px;border-radius:50%;background:#2DB84D;display:inline-block;margin-right:6px;animation:live 1.8s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(45,184,77,.6)}70%{box-shadow:0 0 0 9px transparent}}
+
+/* ── S02 бенто ── */
+.s02{background:#F4F4F2;color:#111;padding:56px 64px}
+.s02 h2{margin:0;font:800 44px/1 Unbounded;letter-spacing:-.03em}
+.s02 .g{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:230px 230px;gap:14px;margin-top:34px}
+.s02 .c{border-radius:26px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.s02 .c small{font:600 14px Manrope;opacity:.65}
+.s02 .c b{font:800 64px/1 Unbounded;letter-spacing:-.04em}
+.s02 .c p{margin:0;font:500 16px/1.35 Manrope}
+.s02 .big{grid-row:span 2;background:#111;color:#F4F4F2}
+.s02 .big b{font-size:150px}
+.s02 .acc{background:#FF5A1F;color:#fff}
+.s02 .wh{background:#fff}
+.s02 .ph{background:url(previews/clay.jpg) center/cover}
+.s02 .ph p{color:#fff;background:rgba(0,0,0,.35);padding:8px 12px;border-radius:12px;align-self:flex-start}
+.on.s02 .c{animation:pop .7s var(--spring) both;animation-delay:calc(var(--d)*90ms + 500ms)}
+.s02 .spark{position:absolute;right:20px;bottom:20px;width:160px;height:60px}
+.s02 .spark path{fill:none;stroke:#FF5A1F;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1}
+.on.s02 .spark path{animation:draw 1.4s var(--ease) 1.2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ── S03 тёмный софт ── */
+.s03{background:radial-gradient(700px 380px at 50% -12%,rgba(255,255,255,.09),transparent 70%),#08090A;color:#EDEDEF;font-family:'Inter Tight'}
+.s03::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;mask:radial-gradient(70% 70% at 50% 40%,#000,transparent)}
+.s03 .pill{left:50%;top:92px;transform:translateX(-50%);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:7px 14px;font:500 14px 'Inter Tight';color:#8A8F98;white-space:nowrap}
+.s03 .pill b{color:#00DC82;font-weight:600}
+.s03 h1{left:0;right:0;top:140px;margin:0;text-align:center;font:600 76px/1.02 'Inter Tight';letter-spacing:-.045em;background:linear-gradient(180deg,#fff 30%,#8A8F98);-webkit-background-clip:text;background-clip:text;color:transparent}
+.on.s03 h1{animation:blurIn 1s var(--out) .4s both}
+@keyframes blurIn{from{filter:blur(10px);opacity:0;transform:translateY(12px)}}
+.s03 p.l{left:0;right:0;top:310px;text-align:center;font:400 20px 'Inter Tight';color:#8A8F98;margin:0}
+.s03 .win{left:190px;top:390px;width:900px;height:290px;border-radius:14px;background:#111214;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px rgba(0,0,0,.6);padding:18px 22px;font:400 15px/1.9 'JetBrains Mono';color:#8A8F98}
+.s03 .win b{color:#EDEDEF;font-weight:400}.s03 .win i{font-style:normal;color:#5E6AD2}.s03 .win u{text-decoration:none;color:#00DC82}
+.s03 .win .row{opacity:0}
+.on.s03 .win .row{animation:show .01s forwards;animation-delay:calc(var(--r)*260ms + 1.2s)}
+@keyframes show{to{opacity:1}}
+
+/* ── S04 терминал ── */
+.s04{background:#0C0C0C;color:#33FF66;font-family:'JetBrains Mono';padding:60px 72px}
+.s04::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);pointer-events:none}
+.s04 .ln{font:400 22px/1.75 'JetBrains Mono';white-space:pre;opacity:0}
+.on.s04 .ln{animation:show .01s forwards;animation-delay:calc(var(--r)*330ms + 500ms)}
+.s04 .am{color:#FFB000}.s04 .gr{color:#5A5A5A}
+.s04 .big{font:700 92px/1 'JetBrains Mono';margin-top:26px;color:#33FF66;text-shadow:0 0 18px rgba(51,255,102,.35)}
+.s04 .cur{display:inline-block;width:.6em;height:1em;background:#33FF66;vertical-align:-.12em;animation:caret 1s steps(1) infinite}
+
+/* ── S05 журнал ── */
+.s05{background:#F3EFE7;color:#141414;font-family:'Golos Text'}
+.s05 .rule{left:64px;right:64px;top:54px;border-top:2px solid #141414;padding-top:10px;display:flex;justify-content:space-between;font:600 13px 'Golos Text';letter-spacing:.04em}
+.s05 h1{left:64px;top:96px;width:740px;margin:0;font:900 86px/.96 'Playfair Display';letter-spacing:-.02em}
+.s05 h1 em{font-style:italic;font-weight:700;color:#D7261E}
+.s05 .cols{left:64px;top:430px;width:740px;columns:2;column-gap:32px;font:400 16px/1.55 'Golos Text';color:#333}
+.s05 .cols::first-letter{float:left;font:900 74px/.8 'Playfair Display';margin:6px 8px 0 0;color:#D7261E}
+.s05 .ph{left:850px;top:96px;width:366px;height:470px;background:url(previews/iso.jpg) 30% center/cover;filter:grayscale(1) contrast(1.05)}
+.on.s05 .ph{animation:mask 1.2s var(--out) .5s both}
+@keyframes mask{from{clip-path:inset(0 0 100% 0)}}
+.s05 .cap{left:850px;top:578px;width:366px;font:italic 400 14px/1.4 'PT Serif';color:#55504A}
+.s05 .no{right:64px;bottom:40px;font:900 120px/1 'Playfair Display';color:#D7261E}
+
+/* ── S06 швейцарский ── */
+.s06{background:#fff;color:#000;font-family:'Inter Tight'}
+.s06 .red{right:0;top:0;width:400px;height:720px;background:#E30613;transform-origin:right}
+.on.s06 .red{animation:grow-x .9s var(--snap) .3s both}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.s06 .n{left:64px;top:56px;font:700 15px 'Inter Tight'}
+.s06 h1{left:64px;top:150px;width:720px;margin:0;font:700 88px/.95 'Inter Tight';letter-spacing:-.05em}
+.s06 .grid{left:64px;top:480px;width:760px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:3px solid #000;padding-top:14px}
+.s06 .grid b{display:block;font:700 46px/1 'Inter Tight';letter-spacing:-.04em}
+.s06 .grid span{font:400 15px/1.35 'Inter Tight'}
+.s06 .circ{right:90px;top:180px;width:220px;height:220px;border-radius:50%;border:3px solid #fff}
+.s06 .vt{right:40px;bottom:50px;color:#fff;font:700 15px 'Inter Tight';writing-mode:vertical-rl;transform:rotate(180deg)}
+
+/* ── S07 кинетическая ── */
+.s07{background:#111;color:#F2F0EA;font-family:Unbounded}
+.s07 .row{left:-40px;white-space:nowrap;font:900 160px/1 Unbounded;letter-spacing:-.05em}
+.s07 .r1{top:60px}.s07 .r2{top:250px;color:#0033FF;-webkit-text-stroke:0}.s07 .r3{top:440px;color:transparent;-webkit-text-stroke:2px #F2F0EA}
+.on.s07 .r1{animation:slideL 6s linear infinite}.on.s07 .r2{animation:slideR 6s linear infinite}.on.s07 .r3{animation:slideL 8s linear infinite}
+@keyframes slideL{from{transform:translateX(0)}to{transform:translateX(-600px)}}
+@keyframes slideR{from{transform:translateX(-600px)}to{transform:translateX(0)}}
+.s07 .squash{display:inline-block;transform-origin:bottom}
+.on.s07 .squash{animation:sq 1.2s var(--spring) .3s both}
+@keyframes sq{0%{transform:scaleX(.2) scaleY(1.6)}100%{transform:none}}
+
+/* ── S08 огромная цифра ── */
+.s08{background:#FFDB4D;color:#111;font-family:Onest}
+.s08 .k{left:64px;top:60px;font:600 18px Onest}
+.s08 .giant{left:44px;top:90px;font:900 400px/.85 Unbounded;letter-spacing:-.07em;display:flex;align-items:flex-start}
+.s08 .odo{display:inline-flex;overflow:hidden;height:.85em}
+.s08 .col{display:flex;flex-direction:column;transition:transform 1.6s cubic-bezier(.2,.9,.2,1)}
+.s08 .col span{height:.85em;line-height:.85}
+.s08 .pct{font-size:.45em;margin-top:.08em}
+.s08 p{left:64px;bottom:64px;width:620px;margin:0;font:500 26px/1.3 Onest}
+.s08 p b{background:#111;color:#FFDB4D;padding:0 6px}
+.s08 .vs{right:64px;bottom:64px;width:330px;font:500 18px/1.4 Onest;border-top:2px solid #111;padding-top:12px}
+
+/* ── S09 брутализм ── */
+.s09{background:#fff;color:#000;font-family:'JetBrains Mono'}
+.s09 .frame{inset:22px;border:4px solid #000}
+.s09 h1{left:56px;top:44px;margin:0;font:400 150px/.9 'Dela Gothic One';letter-spacing:-.02em}
+.s09 .acid{background:#C6FF00;padding:0 12px}
+.s09 .box{position:absolute;border:4px solid #000;background:#fff;padding:16px 18px;font:400 17px/1.45 'JetBrains Mono'}
+.s09 .btn{right:56px;bottom:56px;background:#FF3EA5;border:4px solid #000;font:700 30px 'JetBrains Mono';padding:16px 26px}
+.on.s09 .btn{animation:jitter .3s steps(2) 1.6s 4}
+@keyframes jitter{50%{transform:translate(6px,-4px)}}
+.s09 .tick{left:22px;right:22px;bottom:22px;border-top:4px solid #000;height:44px;overflow:hidden;white-space:nowrap;font:700 22px/40px 'JetBrains Mono';background:#C6FF00}
+.s09 .tick span{display:inline-block;animation:tickx 10s linear infinite}
+@keyframes tickx{to{transform:translateX(-50%)}}
+
+/* ── S10 нео-брутализм ── */
+.s10{background:#FFF8E7;color:#111;font-family:Manrope}
+.s10 h1{left:64px;top:64px;width:760px;margin:0;font:800 54px/1.04 Unbounded;letter-spacing:-.03em}
+.s10 .nb{position:absolute;border:3px solid #111;border-radius:16px;box-shadow:7px 7px 0 #111;padding:20px 22px;font:600 18px/1.35 Manrope;transition:transform .15s,box-shadow .15s}
+.s10 .nb:hover{transform:translate(7px,7px);box-shadow:0 0 0 #111}
+.s10 .nb b{display:block;font:800 40px/1 Unbounded;margin-bottom:8px}
+.s10 .btn{left:64px;top:320px;background:#111;color:#FFE66D;font:800 22px Manrope;padding:16px 28px;border-radius:14px;box-shadow:7px 7px 0 #FFAEBC;border:3px solid #111}
+.s10 .star{right:120px;top:52px;width:120px;height:120px;background:#FFE66D;border:3px solid #111;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── S11 коллаж ── */
+.s11{background:#E9DFCC;color:#121319;font-family:'PT Serif'}
+.s11::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.5;pointer-events:none}
+.s11 h1{left:64px;top:70px;margin:0;font:700 80px/.92 Oswald;text-transform:uppercase;letter-spacing:-.01em}
+.s11 .sub{left:68px;top:280px;width:440px;font:400 19px/1.5 'PT Serif'}
+.s11 .pol{position:absolute;background:#fff;padding:12px 12px 44px;box-shadow:0 14px 30px rgba(18,19,25,.28)}
+.s11 .pol div{width:100%;height:100%;background:center/cover;filter:grayscale(1) contrast(1.1) sepia(.2)}
+.s11 .pol span{position:absolute;left:14px;bottom:10px;font:700 24px Caveat;color:#333}
+.on.s11 .pol{animation:drop .8s var(--spring) both;animation-delay:calc(var(--d)*180ms + .6s)}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(calc(var(--r) * 3)) scale(1.15)}}
+.s11 .tape{position:absolute;width:120px;height:34px;background:rgba(242,227,168,.85);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.s11 .stamp{left:90px;top:470px;border:4px solid #E5392C;color:#E5392C;font:700 30px Oswald;padding:6px 16px;transform:rotate(-7deg);letter-spacing:.04em}
+.on.s11 .stamp{animation:stamp .5s cubic-bezier(.3,1.8,.6,1) 1.8s both}
+@keyframes stamp{from{opacity:0;transform:rotate(-7deg) scale(2.2)}}
+.s11 .note{left:420px;top:560px;font:700 30px Caveat;color:#E5392C;transform:rotate(-3deg)}
+
+/* ── S12 ризограф ── */
+.s12{background:#F7F3EA;color:#0078BF;font-family:'Golos Text'}
+.s12 .c{position:absolute;border-radius:50%;mix-blend-mode:multiply}
+.s12 .c1{width:420px;height:420px;background:#FF48B0;right:150px;top:110px}
+.s12 .c2{width:420px;height:420px;background:#0078BF;right:340px;top:220px;background-image:radial-gradient(#F7F3EA 28%,transparent 30%);background-size:12px 12px;background-color:#0078BF}
+.s12 .c3{width:240px;height:240px;background:#FFE800;right:90px;top:400px}
+.on.s12 .c{animation:reg 2.4s ease-in-out infinite alternate}
+.on.s12 .c2{animation-delay:-.6s}.on.s12 .c3{animation-delay:-1.2s}
+@keyframes reg{to{transform:translate(4px,-3px)}}
+.s12 h1{left:64px;top:70px;margin:0;font:900 120px/.88 Geologica;letter-spacing:-.04em;position:absolute}
+.s12 h1 .pk{color:#FF48B0;mix-blend-mode:multiply;position:absolute;left:5px;top:4px}
+.s12 .meta{left:64px;bottom:64px;font:600 20px/1.4 'Golos Text';color:#0078BF}
+
+/* ── S13 бумага ── */
+.s13{background:#F4EBDD;color:#5B3A3A;font-family:'Golos Text'}
+.s13 svg{position:absolute;left:0;bottom:0;width:1280px;height:460px}
+.s13 svg path{filter:drop-shadow(0 -6px 8px rgba(60,30,20,.22))}
+.on.s13 .lay{animation:rise 1.1s var(--out) both;animation-delay:calc(var(--d)*150ms + .3s)}
+@keyframes rise{from{transform:translateY(160px)}}
+.s13 h1{left:64px;top:70px;margin:0;font:700 72px/1 Lora;letter-spacing:-.02em}
+.s13 p{left:66px;top:170px;width:480px;font:400 20px/1.5 'Golos Text';margin:0}
+.s13 .sun{right:200px;top:70px;width:130px;height:130px;border-radius:50%;background:#F2B33D;box-shadow:0 10px 18px rgba(90,50,20,.25)}
+
+/* ── S14 глина ── */
+.s14{background:url(previews/clay.jpg) center/cover}
+.s14::after{content:"";position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(transparent,rgba(239,230,218,.92) 60%)}
+.s14 h1{z-index:1;left:64px;bottom:120px;margin:0;font:800 80px/.95 Unbounded;color:#2F3A56;letter-spacing:-.04em}
+.s14 p{z-index:1;left:68px;bottom:64px;margin:0;font:500 20px Onest;color:#2F3A56}
+.on.s14{animation:sIn .8s var(--snap) both,kb 14s ease-in-out .8s infinite alternate}
+@keyframes kb{to{background-size:108%;background-position:40% 45%}}
+
+/* ── S15 маркер ── */
+.s15{background:#fff;color:#141414;font-family:'Golos Text'}
+.s15 h1{left:64px;top:60px;margin:0;font:700 64px/1 Caveat}
+.s15 .hl{background:linear-gradient(transparent 55%,#FFE45C 0) no-repeat 0 0/0% 100%}
+.on.s15 .hl{animation:mark .9s var(--ease) 1.2s forwards}
+@keyframes mark{to{background-size:100% 100%}}
+.s15 svg{position:absolute;left:0;top:0;width:1280px;height:720px}
+.s15 svg .dr{fill:none;stroke:#141414;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.on.s15 svg .dr{animation:draw 1s var(--ease) forwards;animation-delay:calc(var(--d)*300ms + .8s)}
+.s15 .bx{position:absolute;font:600 34px/1.1 Caveat;text-align:center;width:220px}
+.s15 .red{color:#E5392C}
+
+/* ── S16 документ ── */
+.s16{background:#E8E2D4;color:#1B1B1B;font-family:'IBM Plex Mono'}
+.s16 .rc{left:430px;top:-10px;width:420px;background:#F6F1E4;box-shadow:0 20px 40px rgba(0,0,0,.18);padding:34px 34px 60px;font:400 17px/1.75 'IBM Plex Mono';-webkit-mask:linear-gradient(#000 calc(100% - 14px),transparent 0),conic-gradient(from -45deg at bottom,#0000,#000 1deg 90deg,#0000 91deg) bottom/20px 14px repeat-x}
+.on.s16 .rc{animation:print 2.4s steps(14) .3s both}
+@keyframes print{from{transform:translateY(-100%)}}
+.s16 .rc h3{margin:0 0 10px;text-align:center;font:700 22px 'PT Serif';letter-spacing:.06em}
+.s16 .rc .r{display:flex;justify-content:space-between}
+.s16 .rc hr{border:0;border-top:2px dashed #999;margin:10px 0}
+.s16 .rc .t{font:700 30px 'IBM Plex Mono'}
+.s16 .st{left:720px;top:470px;width:170px;height:170px;border:5px solid #B3261E;border-radius:50%;color:#B3261E;display:grid;place-items:center;text-align:center;font:700 20px/1.1 'PT Serif';transform:rotate(-16deg);opacity:.85}
+.on.s16 .st{animation:stamp2 .5s cubic-bezier(.3,1.8,.6,1) 2.9s both}
+@keyframes stamp2{from{opacity:0;transform:rotate(-16deg) scale(2)}}
+.s16 .side{left:64px;top:90px;width:320px;font:400 17px/1.55 'PT Serif'}
+.s16 .side b{display:block;font:700 40px/1.05 'PT Serif';margin-bottom:14px}
+
+/* ── S17 диорама ── */
+.s17{background:url(previews/iso.jpg) center/cover}
+.s17 .pin{position:absolute;width:44px;height:44px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#FC3F1D;box-shadow:0 6px 12px rgba(0,0,0,.25)}
+.on.s17 .pin{animation:bounce 1.6s ease-in-out infinite;animation-delay:calc(var(--d)*.3s)}
+@keyframes bounce{50%{translate:0 -14px}}
+.s17 .lbl{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;font:600 16px Onest;color:#2B2A28;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.s17 h1{left:56px;top:48px;margin:0;font:800 50px/1 Onest;color:#2B2A28;letter-spacing:-.03em}
+
+/* ── S18 студийный предмет ── */
+.s18{background:url(previews/product.jpg) center/cover,#D9D4CC}
+.s18 h1{left:64px;top:80px;margin:0;font:800 64px/1 Manrope;color:#1E1C1A;letter-spacing:-.04em}
+.s18 .spec{right:64px;top:110px;width:280px;font:500 16px/1.5 Manrope;color:#1E1C1A}
+.s18 .spec div{display:flex;justify-content:space-between;border-top:1px solid rgba(30,28,26,.25);padding:10px 0}
+.s18 .spec b{font-weight:800}
+
+/* ── S19 стекло ── */
+.s19{background:#DDE3F0;color:#1A1F2E;font-family:Manrope}
+.s19 .blob{position:absolute;border-radius:50%;filter:blur(40px)}
+.on.s19 .blob{animation:float 9s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(40px,-30px) scale(1.1)}}
+.s19 .gl{position:absolute;background:rgba(255,255,255,.32);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);border:1px solid rgba(255,255,255,.65);border-radius:28px;box-shadow:0 20px 50px rgba(26,31,46,.12);padding:26px 28px}
+.s19 h1{margin:0;font:800 54px/1.02 Manrope;letter-spacing:-.03em}
+.s19 .gl small{font:600 15px Manrope;opacity:.6}
+.s19 .gl b{display:block;white-space:nowrap;font:800 38px Manrope;letter-spacing:-.03em;margin-top:6px}
+
+/* ── S20 объёмное слово ── */
+.s20{background:url(previews/type-chrome.jpg) center/cover}
+.s20 .cap{left:64px;bottom:60px;color:#C9CED6;font:500 20px/1.4 Onest;width:520px}
+.s20 .cap b{color:#fff;font:400 28px 'Dela Gothic One';display:block;margin-bottom:6px}
+
+/* ── S21 данные как предметы ── */
+.s21{background:url(previews/coins.jpg) center/cover,#1E2A25;color:#F2EDE4}
+.s21 h1{left:64px;top:60px;margin:0;font:900 64px/1 Geologica;letter-spacing:-.04em}
+.s21 p{left:66px;top:140px;margin:0;font:400 20px 'Golos Text';color:#C9C3B8;width:520px}
+
+/* ── S22 тилт-шифт ── */
+.s22{background:#2E4A3A}
+.s22 .im{inset:0;background:url(previews/iso.jpg) center/cover;filter:saturate(1.35) contrast(1.05)}
+.s22 .bl{inset:0;background:url(previews/iso.jpg) center/cover;filter:blur(7px) saturate(1.35);-webkit-mask:linear-gradient(#000 0,transparent 38%,transparent 62%,#000 100%);mask:linear-gradient(#000 0,transparent 38%,transparent 62%,#000 100%)}
+.s22 h1{left:56px;top:48px;margin:0;font:800 56px/1 Onest;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.35);letter-spacing:-.03em}
+.on.s22 .im,.on.s22 .bl{animation:kb2 16s linear infinite alternate}
+@keyframes kb2{to{transform:scale(1.08) translate(-2%,1%)}}
+
+/* ── S23 тёплый минимализм ── */
+.s23{background:#F5F0E8;color:#3D3A35;font-family:Manrope}
+.s23 .arch{right:120px;top:90px;width:380px;height:560px;border-radius:190px 190px 0 0;background:url(previews/product.jpg) 50% 40%/cover,#C4A484}
+.on.s23 .arch{animation:archIn 1.6s var(--out) .3s both}
+@keyframes archIn{from{clip-path:inset(100% 0 0 0 round 190px 190px 0 0)}}
+.s23 h1{left:90px;top:170px;width:560px;margin:0;font:500 84px/1 'Cormorant Garamond';letter-spacing:-.01em}
+.s23 h1 i{font-style:italic;color:#C4A484}
+.s23 p{left:92px;top:440px;width:380px;font:400 17px/1.7 Manrope;margin:0}
+.s23 .ln{left:92px;top:410px;width:60px;border-top:1px solid #3D3A35}
+
+/* ── S24 цветовые поля ── */
+.s24{background:#FF5A1F;color:#1B1464;font-family:Montserrat}
+.s24 .f{position:absolute}
+.s24 .f1{right:0;bottom:0;width:820px;height:820px;border-radius:50%;background:#FFC2E0;translate:40% 40%}
+.on.s24 .f1{animation:flood 1.4s var(--snap) .2s both}
+@keyframes flood{from{transform:scale(0)}}
+.s24 .f2{left:0;top:0;width:200px;height:720px;background:#1B1464}
+.on.s24 .f2{animation:grow-x .8s var(--snap) both}
+.s24 h1{left:260px;top:90px;margin:0;font:900 150px/.84 Montserrat;letter-spacing:-.06em;text-transform:uppercase}
+.s24 p{left:262px;top:420px;width:420px;font:500 22px/1.4 Montserrat;margin:0}
+
+/* ── S25 ночь / неон ── */
+.s25{background:#0B0B12;color:#F2F2F7;font-family:Onest}
+.s25 .floor{left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,rgba(255,46,136,.0),rgba(255,46,136,.18) 40%,rgba(46,242,255,.12));-webkit-mask:repeating-linear-gradient(90deg,#000 0 3px,rgba(0,0,0,.6) 3px 9px)}
+.s25 h1{left:0;right:0;top:170px;text-align:center;margin:0;font:400 150px/1 'Russo One';color:#FF2E88;text-shadow:0 0 12px #FF2E88,0 0 40px rgba(255,46,136,.6)}
+.on.s25 h1{animation:flick 3s steps(1) .5s infinite}
+@keyframes flick{0%,8%,12%,100%{opacity:1}9%,11%{opacity:.35}}
+.s25 .refl{left:0;right:0;top:340px;text-align:center;font:400 150px/1 'Russo One';color:#FF2E88;opacity:.18;transform:scaleY(-1);filter:blur(3px);-webkit-mask:linear-gradient(transparent 20%,#000)}
+.s25 .sub{left:0;right:0;top:540px;text-align:center;font:500 22px Onest;color:#2EF2FF;letter-spacing:.2em}
+
+/* ── S26 советский модерн ── */
+.s26{background:#E8DCC4;color:#1D3557;font-family:'PT Serif'}
+.s26 .rays{right:-200px;top:-250px;width:900px;height:900px;border-radius:50%;background:repeating-conic-gradient(#C1272D 0 6deg,transparent 6deg 16deg)}
+.on.s26 .rays{animation:spin 60s linear infinite}
+.s26 .disc{right:150px;top:100px;width:300px;height:300px;border-radius:50%;background:#F4A259}
+.s26 h1{left:64px;top:110px;width:700px;margin:0;font:400 92px/1 'Ruslan Display';transform:rotate(-6deg);transform-origin:left}
+.s26 .band{left:-40px;top:430px;width:1400px;height:96px;background:#1D3557;color:#E8DCC4;transform:rotate(-6deg);display:flex;align-items:center;padding-left:110px;font:700 34px Podkova,'PT Serif';letter-spacing:.06em}
+.on.s26 .band{animation:bandIn 1s var(--snap) .7s both}
+@keyframes bandIn{from{clip-path:inset(0 100% 0 0)}}
+.s26::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(29,53,87,.18) 1px,transparent 1.4px);background-size:6px 6px;mix-blend-mode:multiply;pointer-events:none}
+
+/* ── S27 Y2K ── */
+.s27{background:radial-gradient(600px 400px at 70% 30%,#FFFFFF,transparent 70%),linear-gradient(135deg,#D8DDE6,#B9C4D6);color:#1A1A2E;font-family:'Exo 2'}
+.s27 h1{left:64px;top:110px;margin:0;font:900 150px/.9 Tektur;letter-spacing:-.02em;background:linear-gradient(180deg,#fff 0%,#9AA3B5 42%,#2c3140 50%,#D8DEE8 62%,#7C8597 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 10px rgba(26,26,46,.25))}
+.s27 .bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0 12%,rgba(127,214,255,.6) 30%,rgba(255,122,217,.45) 70%,rgba(255,255,255,.2));box-shadow:inset 0 0 20px rgba(255,255,255,.7)}
+.on.s27 .bub{animation:float 6s ease-in-out infinite alternate}
+.s27 p{left:68px;top:420px;width:460px;margin:0;font:500 22px/1.4 'Exo 2'}
+.s27 .star4{position:absolute;width:60px;height:60px;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.on.s27 .star4{animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{to{transform:scale(.4) rotate(45deg);opacity:.5}}
+
+/* ── S28 монохром + 1 ── */
+.s28{background:#F2F2F2;color:#1A1A1A;font-family:'Inter Tight'}
+.s28 h1{left:64px;top:60px;width:900px;margin:0;font:700 52px/1.05 'Inter Tight';letter-spacing:-.035em}
+.s28 h1 .hl28,.s28 h1 .hl28 span{color:#FF4D00}
+.s28 .ch{left:64px;right:64px;top:250px;height:380px;display:flex;align-items:flex-end;gap:18px;border-bottom:2px solid #1A1A1A}
+.s28 .ch div{flex:1;background:#C4C4C4;position:relative;transform-origin:bottom}
+.s28 .ch div:nth-child(2n){background:#8C8C8C}
+.s28 .ch .acc{background:#FF4D00!important}
+.s28 .ch div span{position:absolute;left:0;right:0;top:-28px;text-align:center;font:600 16px 'Inter Tight'}
+.on.s28 .ch div{animation:gy 1s var(--spring) both;animation-delay:calc(var(--i)*70ms + .9s)}
+@keyframes gy{from{transform:scaleY(0)}}
+
+/* ── S29 плоская иллюстрация ── */
+.s29{background:#FBE9D7;color:#2A2433;font-family:Onest}
+.s29 svg{position:absolute;right:40px;bottom:0;width:640px;height:640px}
+.s29 h1{left:64px;top:100px;width:520px;margin:0;font:800 64px/1.02 Onest;letter-spacing:-.03em}
+.s29 p{left:66px;top:330px;width:440px;font:400 20px/1.5 Onest;margin:0}
+.s29 .wave{transform-origin:120px 380px}
+.on.s29 .wave{animation:wave 1.4s ease-in-out infinite alternate}
+@keyframes wave{to{transform:rotate(-22deg)}}
+.s29::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.25;pointer-events:none}
+
+/* ── S30 пиксели ── */
+.s30{background:#1A1C2C;color:#F4F4F4;font-family:'IBM Plex Mono';image-rendering:pixelated}
+.s30 h1{left:64px;top:90px;margin:0;font:400 56px/1.3 'Press Start 2P';color:#FFCD75;text-shadow:6px 6px 0 #B13E53}
+.s30 .hp{left:64px;top:270px;display:flex;gap:6px}
+.s30 .hp i{width:40px;height:36px;background:#B13E53;clip-path:polygon(20% 0,40% 0,50% 15%,60% 0,80% 0,100% 20%,100% 50%,50% 100%,0 50%,0 20%)}
+.s30 .xp{left:64px;top:340px;width:520px;height:34px;border:6px solid #F4F4F4;padding:4px}
+.s30 .xp div{height:100%;background:repeating-linear-gradient(90deg,#41A6F6 0 20px,#1A1C2C 20px 24px);width:0}
+.on.s30 .xp div{animation:xp 2s steps(12) 1s forwards}
+@keyframes xp{to{width:78%}}
+.s30 .txt{left:64px;top:410px;font:400 20px/1.6 'Press Start 2P';font-size:16px;color:#94B0C2;width:600px}
+.s30 .sprite{right:140px;top:170px;width:320px;height:320px;background:conic-gradient(#FFCD75 25%,#EF7D57 0 50%,#FFCD75 0 75%,#EF7D57 0) 0 0/40px 40px;clip-path:polygon(25% 0,75% 0,75% 12.5%,87.5% 12.5%,87.5% 25%,100% 25%,100% 75%,87.5% 75%,87.5% 87.5%,75% 87.5%,75% 100%,25% 100%,25% 87.5%,12.5% 87.5%,12.5% 75%,0 75%,0 25%,12.5% 25%,12.5% 12.5%,25% 12.5%)}
+.on.s30 .sprite{animation:hop .8s steps(2) infinite}
+@keyframes hop{50%{transform:translateY(-20px)}}
+
+/* ── S31 маскот ── */
+.s31{background:#FFDB4D;color:#21201F;font-family:Onest}
+.s31 .m{right:200px;top:150px;width:360px;height:360px;border-radius:50% 50% 46% 46%;background:#fff;box-shadow:0 30px 0 -10px rgba(0,0,0,.08)}
+.on.s31 .m{animation:jump 2.2s var(--ease) 1s infinite}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(10px) scale(1.12,.86)}35%{transform:translateY(-90px) scale(.92,1.1)}60%{transform:translateY(0) scale(1.1,.9)}72%{transform:scale(1)}}
+.s31 .eye{position:absolute;top:120px;width:34px;height:64px;border-radius:20px;background:#21201F;animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.s31 .cheek{position:absolute;top:200px;width:50px;height:24px;border-radius:50%;background:#FFB3A0}
+.s31 h1{left:64px;top:150px;width:600px;margin:0;font:800 70px/.98 Unbounded;letter-spacing:-.04em}
+.s31 .bub{left:64px;top:490px;background:#fff;border-radius:22px 22px 22px 4px;padding:16px 22px;font:600 22px Onest;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+
+/* ── S32 чертёж ── */
+.s32{background:#0E3A5B;color:#fff;font-family:'IBM Plex Mono'}
+.s32::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px}
+.s32 svg{position:absolute;inset:0;width:1280px;height:720px}
+.s32 .dr{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
+.on.s32 .dr{animation:draw 1.4s var(--ease) forwards;animation-delay:calc(var(--d)*220ms + .5s)}
+.s32 .dim{stroke:#FFD166;stroke-width:1.4}
+.s32 h1{left:64px;top:56px;margin:0;font:600 40px/1.1 Jost;letter-spacing:.02em}
+.s32 .tb{right:40px;bottom:40px;border:2px solid #fff;font:400 14px/1.6 'IBM Plex Mono';display:grid;grid-template-columns:auto auto}
+.s32 .tb span{padding:4px 12px;border:1px solid rgba(255,255,255,.4)}
+.s32 text{font:400 15px 'IBM Plex Mono';fill:#FFD166}
+</style>
+</head>
+<body>
+<div id="vp">
+
+<section class="slide s01" data-s="S01">
+  <div class="abs bar f" style="--d:0"><i></i><span class="typed">где пообедать рядом с КФУ?</span></div>
+  <h1 class="abs" data-words>Нашли 12 мест, где можно поесть за 300&nbsp;₽</h1>
+  <div class="card a" style="left:64px;top:410px;--d:4"><span class="rt">4,8</span><b>Столовая на Кремлёвской</b><span><span class="dot"></span>свободно 6 мест · 4 мин</span></div>
+  <div class="card a" style="left:64px;top:520px;--d:5"><span class="rt">4,6</span><b>Чак-чак кафе</b><span>бизнес-ланч 290 ₽ · 7 мин</span></div>
+  <div class="card a" style="left:384px;top:465px;--d:6"><span class="rt">4,9</span><b>Пекарня «Утро»</b><span>до 21:00 · 2 мин</span></div>
+  <div class="abs ph img f" style="--d:3;background-image:url(previews/iso.jpg)"></div>
+</section>
+
+<section class="slide s02" data-s="S02">
+  <h2 data-words>2026 в цифрах</h2>
+  <div class="g">
+    <div class="c big" style="--d:0"><small>Заказов</small><b>1,2M</b><p>в 3 раза больше, чем в 2025</p><svg class="spark" viewBox="0 0 160 60"><path pathLength="1" d="M2 55 C 40 50, 60 40, 80 30 S 130 10, 158 4"/></svg></div>
+    <div class="c acc" style="--d:1"><small>Городов</small><b>38</b><p>+11 за год</p></div>
+    <div class="c wh" style="--d:2"><small>Рейтинг</small><b>4,9</b><p>App Store</p></div>
+    <div class="c ph" style="--d:3"><small></small><p>Новый офис в Казани</p></div>
+    <div class="c wh" style="--d:4"><small>Команда</small><b>214</b><p>из них 60 инженеров</p></div>
+  </div>
+</section>
+
+<section class="slide s03" data-s="S03">
+  <div class="abs pill f" style="--d:0"><b>●</b> Новое в версии 4.0</div>
+  <h1 class="abs">Сборка за 40 секунд,<br>а не за 9 минут</h1>
+  <p class="abs l f" style="--d:3">Кэш между ветками и параллельные тесты. Без настроек.</p>
+  <div class="abs win f" style="--d:4">
+    <div class="row" style="--r:0"><i>$</i> <b>ship build --prod</b></div>
+    <div class="row" style="--r:1">  resolving 1 284 packages ........ <u>cached</u></div>
+    <div class="row" style="--r:2">  compiling 312 modules ............ <u>3.1s</u></div>
+    <div class="row" style="--r:3">  running 2 048 tests (16 workers) . <u>24.7s</u></div>
+    <div class="row" style="--r:4">  <b>✓ ready in 39.8s</b>  <i>→ prod.example.dev</i></div>
+  </div>
+</section>
+
+<section class="slide s04" data-s="S04">
+  <div class="ln gr" style="--r:0">user@kfu:~$ ./audit --target=network</div>
+  <div class="ln" style="--r:1">[ok]  сканирование 1 024 узлов</div>
+  <div class="ln" style="--r:2">[ok]  проверка паролей по словарю</div>
+  <div class="ln am" style="--r:3">[!!]  найдено открытых портов: 37</div>
+  <div class="ln am" style="--r:4">[!!]  устаревший TLS на 12 серверах</div>
+  <div class="ln big" style="--r:5">риск: высокий<span class="cur"></span></div>
+</section>
+
+<section class="slide s05" data-s="S05">
+  <div class="abs rule f" style="--d:0"><span>АНАЛИТИКА · ГОРОДСКАЯ СРЕДА</span><span>№ 3 · ДЕКАБРЬ 2026</span></div>
+  <h1 class="abs" data-words>Город, который <em>читает</em></h1>
+  <div class="abs cols f" style="--d:4">Библиотеки Казани за пять лет превратились из хранилищ в коворкинги: посещаемость выросла в 2,4 раза, а средний визит длится 3 часа. Мы поговорили с читателями, библиотекарями и архитекторами, чтобы понять, что изменилось и почему люди возвращаются.</div>
+  <div class="abs ph"></div>
+  <div class="abs cap f" style="--d:6">Национальная библиотека: новый читальный зал открыт до полуночи. Фото — редакция</div>
+</section>
+
+<section class="slide s06" data-s="S06">
+  <div class="abs red"></div><div class="abs circ f" style="--d:5"></div>
+  <div class="abs n f">03 — Методология</div>
+  <h1 class="abs" data-words>Форма следует функции</h1>
+  <div class="abs grid a" style="--d:5"><div><b>12</b><span>колонок модульной сетки</span></div><div><b>8 pt</b><span>шаг всех отступов</span></div><div><b>1</b><span>гарнитура на весь проект</span></div></div>
+  <div class="abs vt">Отчёт об исследовании · 2026</div>
+</section>
+
+<section class="slide s07" data-s="S07">
+  <div class="abs row r1"><span class="squash">ДВИЖЕНИЕ</span> ДВИЖЕНИЕ ДВИЖЕНИЕ</div>
+  <div class="abs row r2">ВПЕРЁД ВПЕРЁД ВПЕРЁД ВПЕРЁД</div>
+  <div class="abs row r3">СЕЙЧАС СЕЙЧАС СЕЙЧАС СЕЙЧАС</div>
+</section>
+
+<section class="slide s08" data-s="S08">
+  <div class="abs k f">Опрос 1 200 студентов КФУ</div>
+  <div class="abs giant"><span class="odo" data-odo="54"></span><span class="pct">%</span></div>
+  <p class="abs a" style="--d:6">не обедают, потому что <b>не успевают</b> между парами</p>
+  <div class="abs vs a" style="--d:8">Для сравнения: в 2023 году таких было 31%. Рост за три года — в 1,7 раза.</div>
+</section>
+
+<section class="slide s09" data-s="S09">
+  <div class="abs frame"></div>
+  <h1 class="abs" data-words>ГРОМЧЕ <span class="acid">ЧЕМ</span> НАДО</h1>
+  <div class="box a" style="left:56px;top:390px;width:460px;--d:4">ФЕСТИВАЛЬ НЕЗАВИСИМОЙ МУЗЫКИ<br>12 СЦЕН · 48 ЧАСОВ · 0 ПРАВИЛ</div>
+  <div class="box a" style="left:540px;top:390px;width:300px;--d:5">ВХОД: 1 990 ₽<br>ДО 1 МАЯ: 990 ₽</div>
+  <div class="abs btn a" style="--d:6">КУПИТЬ →</div>
+  <div class="abs tick"><span>★ ЛЕТО 2027 ★ КАЗАНЬ ★ ЛЕТО 2027 ★ КАЗАНЬ ★ ЛЕТО 2027 ★ КАЗАНЬ ★ ЛЕТО 2027 ★ КАЗАНЬ ★ ЛЕТО 2027 ★ КАЗАНЬ ★ ЛЕТО 2027 ★ КАЗАНЬ ★</span></div>
+</section>
+
+<section class="slide s10" data-s="S10">
+  <div class="abs star"></div>
+  <h1 class="abs" data-words>Учим программировать за 15 минут в день</h1>
+  <div class="abs btn a" style="--d:4">Начать бесплатно</div>
+  <div class="nb a" style="left:64px;top:430px;width:300px;background:#A0E7E5;--d:5"><b>87%</b>доходят до конца курса</div>
+  <div class="nb a" style="left:400px;top:430px;width:300px;background:#FFAEBC;--d:6"><b>12</b>проектов в портфолио</div>
+  <div class="nb a" style="left:736px;top:300px;width:420px;background:#B4F8C8;--d:7"><b>4,9 ★</b>«Впервые не бросила через неделю» — Аня, 19</div>
+</section>
+
+<section class="slide s11" data-s="S11">
+  <h1 class="abs" data-words>Становление</h1>
+  <div class="abs sub f" style="--d:3">Данил Никитин: от первого велосипеда до собственной мастерской. Семейный архив, 1999–2026.</div>
+  <div class="pol" style="left:690px;top:70px;width:300px;height:360px;--r:-4deg;--d:0;transform:rotate(-4deg)"><div style="background-image:url(previews/iso.jpg)"></div><span>Казань, 2004</span></div>
+  <div class="tape" style="left:780px;top:52px;transform:rotate(-8deg)"></div>
+  <div class="pol" style="left:900px;top:250px;width:300px;height:340px;--r:5deg;--d:1;transform:rotate(5deg)"><div style="background-image:url(previews/clay.jpg)"></div><span>первая мастерская</span></div>
+  <div class="tape" style="left:1000px;top:236px;transform:rotate(6deg)"></div>
+  <div class="abs stamp">АРХИВ · 1999</div>
+  <div class="abs note">← тут всё началось</div>
+</section>
+
+<section class="slide s12" data-s="S12">
+  <div class="c c1"></div><div class="c c2"></div><div class="c c3"></div>
+  <h1><span class="pk">ЗИН<br>ФЕСТ</span>ЗИН<br>ФЕСТ</h1>
+  <div class="abs meta f" style="--d:4">Ярмарка самиздата · 14–15 марта<br>Казань, «Штаб» · вход свободный</div>
+</section>
+
+<section class="slide s13" data-s="S13">
+  <div class="abs sun f" style="--d:2"></div>
+  <h1 class="abs" data-words>Лес растёт медленно</h1>
+  <p class="abs f" style="--d:4">За 10 лет волонтёры высадили 48 000 деревьев. Посмотрите, как меняется склон год за годом.</p>
+  <svg viewBox="0 0 1280 460" preserveAspectRatio="none">
+    <path class="lay" style="--d:0" fill="#E9C9A8" d="M0 140 C 200 60, 380 160, 600 90 S 1000 40, 1280 120 V460 H0Z"/>
+    <path class="lay" style="--d:1" fill="#D9906A" d="M0 220 C 240 150, 420 250, 700 170 S 1080 160, 1280 210 V460 H0Z"/>
+    <path class="lay" style="--d:2" fill="#B85C44" d="M0 300 C 180 250, 460 330, 760 270 S 1100 260, 1280 300 V460 H0Z"/>
+    <path class="lay" style="--d:3" fill="#5B3A3A" d="M0 380 C 260 330, 520 400, 820 350 S 1140 360, 1280 380 V460 H0Z"/>
+  </svg>
+</section>
+
+<section class="slide s14" data-s="S14">
+  <h1 class="abs" data-words>Объясним за минуту</h1>
+  <p class="abs f" style="--d:4">Пластилин, свет и одна мысль на кадр.</p>
+</section>
+
+<section class="slide s15" data-s="S15">
+  <h1 class="abs">Как мы <span class="hl">принимаем решения</span></h1>
+  <svg viewBox="0 0 1280 720">
+    <path class="dr" style="--d:0" pathLength="1" d="M150 330 C 140 270, 300 262, 330 300 C 360 345, 300 400, 220 395 C 150 390, 140 360, 150 330"/>
+    <path class="dr" style="--d:1" pathLength="1" d="M350 330 C 430 300, 500 300, 560 330 M540 316 L562 331 L538 346"/>
+    <path class="dr" style="--d:2" pathLength="1" d="M600 270 L 840 270 L 840 400 L 600 400 Z"/>
+    <path class="dr" style="--d:3" pathLength="1" d="M860 330 C 930 300, 980 300, 1040 330 M1020 316 L1042 331 L1018 346"/>
+    <path class="dr" style="--d:4" pathLength="1" d="M1060 330 C 1050 268, 1210 262, 1230 300 C 1250 345, 1200 400, 1130 398 C 1065 396, 1055 360, 1060 330"/>
+    <path class="dr" style="--d:5" pathLength="1" d="M720 410 C 700 500, 620 540, 520 560 M538 546 L516 561 L540 575"/>
+  </svg>
+  <div class="bx f" style="left:130px;top:310px;--d:2">идея</div>
+  <div class="bx f" style="left:610px;top:300px;--d:4">проверка<br>на 5 людях</div>
+  <div class="bx f" style="left:1035px;top:310px;--d:6">запуск</div>
+  <div class="bx red f" style="left:300px;top:560px;width:260px;--d:8">не зашло → назад!</div>
+</section>
+
+<section class="slide s16" data-s="S16">
+  <div class="abs side f" style="--d:0"><b>Сколько стоит один студент</b>Расходы университета в месяц, по данным открытого бюджета. Печатаем как чек — чтобы было честно.</div>
+  <div class="abs rc">
+    <h3>КФУ · ЧЕК № 0047</h3>
+    <div class="r"><span>Преподаватели</span><span>18 400</span></div>
+    <div class="r"><span>Общежитие</span><span>6 200</span></div>
+    <div class="r"><span>Лаборатории</span><span>4 900</span></div>
+    <div class="r"><span>Библиотека</span><span>1 300</span></div>
+    <div class="r"><span>Отопление, свет</span><span>2 700</span></div>
+    <div class="r"><span>Столовая (дотация)</span><span>900</span></div>
+    <hr><div class="r t"><span>ИТОГО</span><span>34 400 ₽</span></div>
+    <div style="text-align:center;margin-top:16px">СПАСИБО ЗА УЧЁБУ</div>
+  </div>
+  <div class="abs st">ОПЛАЧЕНО<br>ГОСУДАРСТВОМ</div>
+</section>
+
+<section class="slide s17" data-s="S17">
+  <h1 class="abs f" style="--d:0">Три точки роста района</h1>
+  <div class="pin a" style="left:500px;top:420px;--d:2"></div><div class="lbl a" style="left:550px;top:400px;--d:3">Коворкинг · +300 мест</div>
+  <div class="pin a" style="left:820px;top:250px;--d:4;background:#3D7BE0"></div><div class="lbl a" style="left:870px;top:230px;--d:5">Набережная</div>
+  <div class="pin a" style="left:860px;top:520px;--d:6;background:#6FA460"></div><div class="lbl a" style="left:910px;top:500px;--d:7">Парк · 2 га</div>
+</section>
+
+<section class="slide s18" data-s="S18">
+  <h1 class="abs" data-words>Глина. Огонь. Время.</h1>
+  <div class="abs spec a" style="--d:4"><div><span>Материал</span><b>керамика</b></div><div><span>Обжиг</span><b>1 240 °C</b></div><div><span>Объём</span><b>0,75 л</b></div><div><span>Партия</span><b>120 шт.</b></div></div>
+</section>
+
+<section class="slide s19" data-s="S19">
+  <div class="blob" style="left:120px;top:80px;width:420px;height:420px;background:#6E8BFF"></div>
+  <div class="blob" style="left:620px;top:260px;width:460px;height:460px;background:#FF9E7A;animation-delay:-3s"></div>
+  <div class="blob" style="left:900px;top:-60px;width:360px;height:360px;background:#9FE3C9;animation-delay:-6s"></div>
+  <div class="gl a" style="left:64px;top:90px;width:560px;--d:0"><h1>Финансы,<br>которые не пугают</h1></div>
+  <div class="gl a" style="left:690px;top:110px;width:270px;--d:3"><small>Накоплено</small><b>184 300 ₽</b></div>
+  <div class="gl a" style="left:690px;top:300px;width:270px;--d:4"><small>Цель «Отпуск»</small><b>72%</b></div>
+  <div class="gl a" style="left:985px;top:205px;width:250px;--d:5"><small>Кэшбэк</small><b>+2 140 ₽</b></div>
+</section>
+
+<section class="slide s20" data-s="S20">
+  <div class="abs cap a" style="--d:4"><b>Раздел 2</b>Объёмное слово — настоящий 3D-рендер (Blender, хром на подставке), а не фильтр.</div>
+</section>
+
+<section class="slide s21" data-s="S21">
+  <h1 class="abs" data-words>Куда уходят деньги</h1>
+  <p class="abs f" style="--d:3">Расходы по месяцам, тыс. ₽ — каждая монета настоящая (3D-рендер).</p>
+</section>
+
+<section class="slide s22" data-s="S22">
+  <div class="abs im"></div><div class="abs bl"></div>
+  <h1 class="abs f" style="--d:0">Район как игрушка</h1>
+</section>
+
+<section class="slide s23" data-s="S23">
+  <div class="abs arch"></div>
+  <h1 class="abs" data-words>Тишина, <i>свет</i> и&nbsp;хлеб</h1>
+  <div class="abs ln f" style="--d:5"></div>
+  <p class="abs f" style="--d:6">Пекарня на 12 мест, где тесто растёт 36 часов. Открываемся в 7:30, закрываемся, когда заканчивается хлеб.</p>
+</section>
+
+<section class="slide s24" data-s="S24">
+  <div class="f1 abs"></div><div class="f2 abs"></div>
+  <h1 class="abs" data-words>Ярко. Смело.</h1>
+  <p class="abs f" style="--d:5">Новая коллекция кед: восемь цветов, ни одного серого.</p>
+</section>
+
+<section class="slide s25" data-s="S25">
+  <div class="abs floor"></div>
+  <h1 class="abs">НОЧЬ</h1><div class="abs refl">НОЧЬ</div>
+  <div class="abs sub f" style="--d:4">ГОРОДСКОЙ КВЕСТ · 23:00 — 05:00</div>
+</section>
+
+<section class="slide s26" data-s="S26">
+  <div class="abs rays"></div><div class="abs disc"></div>
+  <h1 class="abs">Вперёд,<br>к звёздам</h1>
+  <div class="abs band">ВЫСТАВКА · КОСМОС И КАЗАНЬ · 1961–2026</div>
+</section>
+
+<section class="slide s27" data-s="S27">
+  <div class="bub" style="left:820px;top:90px;width:260px;height:260px"></div>
+  <div class="bub" style="left:1010px;top:330px;width:150px;height:150px;animation-delay:-2s"></div>
+  <div class="bub" style="left:760px;top:420px;width:110px;height:110px;animation-delay:-4s"></div>
+  <div class="star4" style="left:700px;top:120px"></div><div class="star4" style="left:1140px;top:120px;animation-delay:-.8s"></div>
+  <h1 class="abs">CHROME<br>2000</h1>
+  <p class="abs f" style="--d:4">Вечеринка в стиле нулевых: блёстки, хром и плееры с проводами.</p>
+</section>
+
+<section class="slide s28" data-s="S28">
+  <h1 class="abs" data-words>Только <em class="hl28" style="font-style:normal">один месяц</em> выбивается из плана</h1>
+  <div class="abs ch">
+    <div style="--i:0;height:52%"><span>52</span></div><div style="--i:1;height:58%"><span>58</span></div><div style="--i:2;height:55%"><span>55</span></div><div style="--i:3;height:61%"><span>61</span></div><div style="--i:4;height:57%"><span>57</span></div><div style="--i:5;height:63%"><span>63</span></div><div class="acc" style="--i:6;height:94%"><span>94</span></div><div style="--i:7;height:60%"><span>60</span></div><div style="--i:8;height:64%"><span>64</span></div><div style="--i:9;height:59%"><span>59</span></div>
+  </div>
+</section>
+
+<section class="slide s29" data-s="S29">
+  <h1 class="abs" data-words>Объясним просто, без мелкого шрифта</h1>
+  <p class="abs f" style="--d:5">Плоская иллюстрация + шум + неровные края — тепло и без «корпоративного мемфиса».</p>
+  <svg viewBox="0 0 640 640">
+    <ellipse cx="330" cy="610" rx="230" ry="22" fill="#2A2433" opacity=".12"/>
+    <path d="M190 610 C 190 420, 230 340, 330 330 C 430 340, 470 420, 470 610 Z" fill="#3E7C6B"/>
+    <circle cx="330" cy="250" r="90" fill="#F28C6B"/>
+    <path d="M250 230 C 260 150, 400 140, 420 230 C 380 200, 300 200, 250 230Z" fill="#2A2433"/>
+    <circle cx="300" cy="255" r="9" fill="#2A2433"/><circle cx="360" cy="255" r="9" fill="#2A2433"/>
+    <path d="M305 290 Q 330 308, 355 290" stroke="#2A2433" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g class="wave"><path d="M215 400 C 160 380, 120 330, 110 280" stroke="#3E7C6B" stroke-width="46" fill="none" stroke-linecap="round"/><circle cx="108" cy="262" r="28" fill="#F28C6B"/></g>
+    <rect x="420" y="420" width="150" height="110" rx="14" fill="#FBE9D7" stroke="#2A2433" stroke-width="6"/>
+    <path d="M440 500 L470 470 L500 490 L545 445" stroke="#F28C6B" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</section>
+
+<section class="slide s30" data-s="S30">
+  <h1 class="abs">LEVEL 2</h1>
+  <div class="abs hp"><i></i><i></i><i></i><i style="opacity:.3"></i></div>
+  <div class="abs xp"><div></div></div>
+  <div class="abs txt f" style="--d:5">ОПЫТ: 780 / 1000<br>НОВЫЙ НАВЫК: ПИТЧ</div>
+  <div class="abs sprite"></div>
+</section>
+
+<section class="slide s31" data-s="S31">
+  <h1 class="abs" data-words>Привет! Я покажу, что нового</h1>
+  <div class="abs bub a" style="--d:6">Жми → и пойдём по разделам</div>
+  <div class="abs m"><div class="eye" style="left:120px"></div><div class="eye" style="left:206px"></div><div class="cheek" style="left:80px"></div><div class="cheek" style="left:232px"></div></div>
+</section>
+
+<section class="slide s32" data-s="S32">
+  <h1 class="abs f">УЗЕЛ А-12 · КРЕПЛЕНИЕ</h1>
+  <svg viewBox="0 0 1280 720">
+    <circle class="dr" style="--d:0" pathLength="1" cx="560" cy="380" r="170"/>
+    <circle class="dr" style="--d:1" pathLength="1" cx="560" cy="380" r="70"/>
+    <path class="dr" style="--d:2" pathLength="1" d="M390 380 H730 M560 210 V550"/>
+    <rect class="dr" style="--d:3" pathLength="1" x="820" y="250" width="160" height="260"/>
+    <path class="dr" style="--d:4" pathLength="1" d="M820 300 H980 M820 460 H980"/>
+    <path class="dr dim" style="--d:5" pathLength="1" d="M390 600 V620 M730 600 V620 M390 610 H730"/>
+    <path class="dr dim" style="--d:6" pathLength="1" d="M1010 250 H1030 M1010 510 H1030 M1020 250 V510"/>
+    <text x="530" y="640">Ø 340</text><text x="1040" y="385">260</text>
+  </svg>
+  <div class="abs tb f" style="--d:8"><span>Масштаб</span><span>1 : 5</span><span>Материал</span><span>Ст. 09Г2С</span><span>Лист</span><span>3 / 12</span></div>
+</section>
+
+</div>
+<div id="tag"><a href="index.html#styles">← Атлас</a><span id="name"></span><button id="pick">+ в бриф</button></div>
+<div id="nav"><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Вперёд">→</button></div>
+<script>
+{
+const vp = document.getElementById('vp'), slides = [...document.querySelectorAll('.slide')];
+const names = {};
+fetch('data.json').then(r => r.json()).then(d => { d.styles.forEach(s => names[s.id] = s.title); label(); }).catch(() => {});
+const fit = () => { const k = Math.min(innerWidth / 1280, innerHeight / 720); vp.style.transform = `scale(${k})`; };
+addEventListener('resize', fit); fit();
+document.querySelectorAll('[data-words]').forEach(el => {
+  let i = 0;
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const fr = document.createDocumentFragment();
+      n.textContent.split(/( +)/).forEach(t => { if (!t) return; if (/^ +$/.test(t)) { fr.append(' '); return; }
+        const w = document.createElement('span'); w.className = 'w'; const s = document.createElement('span'); s.textContent = t; s.style.setProperty('--wi', i++); w.append(s); fr.append(w); });
+      n.replaceWith(fr);
+    } else if (n.nodeType === 1 && !n.matches('br')) walk(n);
+  });
+  walk(el);
+});
+document.querySelectorAll('[data-odo]').forEach(el => { el.innerHTML = [...el.dataset.odo].map(() => `<span class="col">${[...'0123456789'].map(d => `<span>${d}</span>`).join('')}</span>`).join(''); });
+let cur = -1;
+const picked = () => { try { return JSON.parse(localStorage.getItem('atlas-picked')) || [] } catch(e) { return [] } };
+const label = () => { const s = slides[cur]; if (!s) return; const id = s.dataset.s; document.getElementById('name').innerHTML = `<b>${id}</b> ${names[id] ? names[id].replace(/[<>&]/g,'') : ''} · ${cur + 1}/${slides.length}`; document.getElementById('pick').textContent = picked().includes(id) ? '✓ в брифе' : '+ в бриф'; };
+const go = n => {
+  n = (n + slides.length) % slides.length; if (n === cur) return;
+  const prev = slides[cur], next = slides[n];
+  slides.forEach(s => s.classList.remove('on', 'off'));
+  if (prev) prev.classList.add('off');
+  void next.offsetWidth; next.classList.add('on');
+  next.querySelectorAll('[data-odo]').forEach(el => [...el.children].forEach((c, i) => { c.style.transition = 'none'; c.style.transform = ''; void c.offsetWidth; c.style.transition = ''; c.style.transitionDelay = `${700 + i * 140}ms`; c.style.transform = `translateY(-${Number(el.dataset.odo[i]) * .85}em)`; }));
+  cur = n; history.replaceState(null, '', '#' + next.dataset.s); label();
+  setTimeout(() => prev && prev.classList.remove('off'), 850);
+};
+addEventListener('keydown', e => { if (['ArrowRight',' ','PageDown'].includes(e.key)) { e.preventDefault(); go(cur + 1); } if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); } });
+document.getElementById('next').onclick = () => go(cur + 1);
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('pick').onclick = () => { const id = slides[cur].dataset.s; let p = picked(); p = p.includes(id) ? p.filter(x => x !== id) : [...p, id]; try { localStorage.setItem('atlas-picked', JSON.stringify(p)); } catch(e) {} label(); };
+let tx = null;
+addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
+const start = slides.findIndex(s => s.dataset.s === location.hash.slice(1));
+go(start < 0 ? 0 : start);
+}
+</script>
+</body>
+</html>
