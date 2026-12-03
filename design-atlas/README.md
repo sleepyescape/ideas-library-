@@ -19,6 +19,7 @@
 | [explorer/styles.html](explorer/styles.html) | 32 живых слайда — по одному на каждый стиль, с анимацией |
 | [starter/deck.html](starter/deck.html) | готовый движок презентации: 4 темы, 8 переходов, одометр, график, таймлайн |
 | [starter/record.js](starter/record.js) | HTML-презентация → MP4: `node record.js deck.html out.mp4 --hold 4` |
+| [starter/export.js](starter/export.js) + [to_pptx.py](starter/to_pptx.py) | HTML → PNG 1920×1080 → PPTX: `node export.js deck.html png/ && python3 to_pptx.py png/ deck.pptx` |
 | [blender/](blender/) | 3D-сцены и плёночная доводка, рендер в облаке |
 | `research/` | список источников, проверенные записи (`verified/*.jsonl`) и скриншоты |
 
