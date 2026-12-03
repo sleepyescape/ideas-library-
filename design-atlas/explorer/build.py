@@ -124,6 +124,7 @@ for n, line in enumerate((RES / 'sources.tsv').read_text(encoding='utf-8').split
     cat, name, url = (line.split('\t') + ['', '', ''])[:3]
     order[url.rstrip('/').lower()] = (n, cat, name, url)
 
+RU = json.loads((RES / 'ru.json').read_text(encoding='utf-8')) if (RES / 'ru.json').exists() else {}  # переводы what/steal_this
 records = {}
 for f in sorted((RES / 'verified').glob('*.jsonl')):
     for line in f.read_text(encoding='utf-8').splitlines():
@@ -132,6 +133,8 @@ for f in sorted((RES / 'verified').glob('*.jsonl')):
         except json.JSONDecodeError:
             continue
         r['_extra'] = f.stem == '_extra'
+        for k, v in RU.get((r.get('url') or '').rstrip('/').lower(), {}).items():
+            r.setdefault(k, v or None)
         records[(r.get('url') or '').rstrip('/').lower()] = r
 
 res, extra_n = [], 0
