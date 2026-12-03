@@ -49,6 +49,8 @@ h2:first-child{margin-top:0}
 .pick[aria-pressed=true]{background:var(--acc);color:var(--accink)}
 .inline .pick{position:static;box-shadow:none;border:1px solid var(--line);flex:none}
 .sel{outline:3px solid var(--acc);outline-offset:-3px}
+.art{aspect-ratio:16/9;border-bottom:1px solid var(--line);overflow:hidden;background:var(--paper)}
+#detail .art{border-radius:12px;border:1px solid var(--line);margin-bottom:14px}
 .shot{aspect-ratio:16/10;background:var(--paper) center top/cover no-repeat;border-bottom:1px solid var(--line)}
 .shot.none{display:grid;place-items:center;color:var(--ink2);font-size:13px}
 /* мини-слайд стиля */
@@ -127,6 +129,7 @@ h2:first-child{margin-top:0}
   </div>
 </div>
 
+<script src="art.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -267,6 +270,9 @@ const nav = () => $('#tabs').innerHTML = TABS.map(([k,n,c]) => `<a href="#${k}" 
 const match = (...xs) => !query || xs.join(' ').toLowerCase().includes(query);
 const card = (id, top, title, desc, extra='') => `<div class="card${picked.includes(id)?' sel':''}" data-open="${id}" role="button" tabindex="0">${pickBtn(id)}${top}<div class="body"><span class="code">${id}</span><span class="t">${esc(title)}</span>${desc?`<span class="d">${esc(desc)}</span>`:''}${extra}</div></div>`;
 
+const art = (svg, label='') => `<div class="art" style="position:relative">${svg||''}${label?`<span style="position:absolute;left:10px;bottom:8px;font-size:12px;background:var(--bg);padding:2px 8px;border-radius:99px;color:var(--ink2)">${label}</span>`:''}</div>`;
+const CAT_THEME = {'3d':'3D, свет, материалы',color:'Цвет и палитра',dataviz:'Данные и графики',type:'Типографика и текст','motion-principles':'Движение и тайминг','motion-app':'Движение и тайминг','web-animation':'Переходы и смена сцен','video-code':'Движение и тайминг',presentation:'Сторителлинг и структура',thinking:'Сторителлинг и структура',illustration:'Фото, иллюстрация, фактура',photo:'Фото, иллюстрация, фактура','creative-coding':'Композиция и сетка',studio:'Композиция и сетка',inspiration:'Разное'};
+const catArt = c => THEME_ART[CAT_THEME[c]] || THEME_ART['Разное'];
 const THEMES = [
  ['Переходы и смена сцен', /transition|morph|wipe|reveal|mask|clip-path|переход|маск|шторк|cut between|page turn|flip/i],
  ['Типографика и текст', /typograph|type |font|letter|word|headline|kinetic|text|шрифт|заголов|слов|букв/i],
@@ -288,8 +294,8 @@ const views = {
     const names = [...THEMES.map(t => t[0]), 'Разное'];
     const list = all.filter(x => (!th || x.th === th) && match(x.t, x.r.name, x.r.id));
     const bar = `<div class="bar"><button class="chip" data-th="" aria-pressed="${!th}">Все</button>${names.map(n => `<button class="chip" data-th="${esc(n)}" aria-pressed="${th===n}">${esc(n)} <span style="opacity:.6">${all.filter(x=>x.th===n).length}</span></button>`).join('')}<span class="count">${list.length}</span></div>`;
-    return bar + `<p style="color:var(--ink2);margin:0 0 14px;max-width:72ch">Конкретные приёмы, подсмотренные на изученных сайтах. Код справа — источник: добавьте его в бриф, и Claude поймёт, о чём речь.</p>` +
-      `<div style="columns:2 360px;column-gap:28px">${list.slice(0, filt.more || 200).map(x => `<div style="break-inside:avoid;border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:flex-start"><div style="flex:1"><div>${esc(x.t)}</div><button data-open="${x.r.id}" style="all:unset;cursor:pointer;color:var(--ink2);font-size:13px;margin-top:4px;display:inline-block"><b class="code">${x.r.id}</b> ${esc(x.r.name)}</button></div><span class="inline">${pickBtn(x.r.id)}</span></div>`).join('')}</div>` +
+    return bar + `<p style="color:var(--ink2);margin:0 0 14px;max-width:72ch">Конкретные приёмы, подсмотренные на изученных сайтах. Картинка — сайт-источник (или схема темы, если скриншота нет). Код на карточке — источник: нажмите «+», и Claude поймёт, о чём речь.</p>` +
+      `<div class="grid">${list.slice(0, filt.more || 200).map(x => `<div class="card${picked.includes(x.r.id)?' sel':''}" data-open="${x.r.id}" role="button" tabindex="0">${pickBtn(x.r.id)}${x.r.shot ? `<div class="shot" data-shotname="${esc(x.r.shot)}" data-sc="${esc(x.r.cat)}"></div>` : art(THEME_ART[x.th])}<div class="body"><span class="code">${x.r.id} · ${esc(x.th)}</span><span class="t" style="font-weight:500;font-size:15px;line-height:1.4">${esc(x.t)}</span><span class="d">${esc(x.r.name)}</span></div></div>`).join('')}</div>` +
       (list.length > (filt.more||200) ? `<p style="text-align:center;margin-top:20px"><button class="btn" data-more>Показать ещё</button></p>` : '');
   },
   presets(){
@@ -321,7 +327,7 @@ const views = {
     const bar = `<div class="bar">${[['','Все'],['однозначно','🟢 Однозначные'],['смело','🟡 Смелые'],['неоднозначно','🔴 Неоднозначные']].map(([v,n]) => `<button class="chip" data-level="${v}" aria-pressed="${(lv||'')===v}">${n}</button>`).join('')}<span class="count">${list.length}</span></div>`;
     const groups = [...new Set(list.map(i => i.group))];
     const cls = {однозначно:'l1',смело:'l2',неоднозначно:'l3'};
-    return bar + groups.map(g => `<h2>${esc(g)}</h2><div class="grid">${list.filter(i=>i.group===g).map(i => card(i.id, '', i.title, i.text, `<span class="lvl ${cls[i.level]}">${i.level}</span>`)).join('')}</div>`).join('');
+    return bar + groups.map(g => `<h2>${esc(g)}</h2><div class="grid">${list.filter(i=>i.group===g).map(i => card(i.id, art(IDEA_ART[i.id]), i.title, i.text, `<span class="lvl ${cls[i.level]}">${i.level}</span>`)).join('')}</div>`).join('');
   },
   fonts(){
     const sample = store.get('atlas-sample', 'Съешь ещё этих мягких булок — 2026');
@@ -337,7 +343,7 @@ const views = {
     const cats = [...new Set(D.resources.map(r => r.cat))];
     const read = D.resources.filter(r => r.read).length;
     const bar = `<div class="bar"><button class="chip" data-cat="" aria-pressed="${!c}">Все</button>${cats.map(k => `<button class="chip" data-cat="${esc(k)}" aria-pressed="${c===k}">${esc(CATS[k]||k)}</button>`).join('')}<button class="chip" data-shot aria-pressed="${!!shot}">📷 только со скриншотом</button><span class="count">${list.length} · прочитано ${read} из ${D.resources.length}</span></div>`;
-    return bar + `<div class="grid">${list.slice(0, filt.more || 120).map(r => card(r.id, r.shot ? `<div class="shot" data-shotname="${esc(r.shot)}" data-sc="${esc(r.cat)}"></div>` : `<div class="shot none">${r.read ? 'без скриншота' : 'ещё не прочитан'}</div>`, r.name, r.what_ru || r.what || CATS[r.cat])).join('')}</div>` + (list.length > (filt.more||120) ? `<p style="text-align:center;margin-top:20px"><button class="btn" data-more>Показать ещё ${Math.min(120, list.length-(filt.more||120))}</button></p>` : '');
+    return bar + `<div class="grid">${list.slice(0, filt.more || 120).map(r => card(r.id, r.shot ? `<div class="shot" data-shotname="${esc(r.shot)}" data-sc="${esc(r.cat)}"></div>` : art(catArt(r.cat), r.read ? '' : 'ещё не прочитан'), r.name, r.what_ru || r.what || CATS[r.cat])).join('')}</div>` + (list.length > (filt.more||120) ? `<p style="text-align:center;margin-top:20px"><button class="btn" data-more>Показать ещё ${Math.min(120, list.length-(filt.more||120))}</button></p>` : '');
   },
   '3d'(){
     return `<p style="color:var(--ink2);max-width:70ch;margin:0 0 18px">Сцены рендерятся Blender'ом в облаке, без видеокарты. Свет и материалы физические, потом плёночное зерно — поэтому картинки не выглядят сгенерированными. Цвета, текст и данные задаются в команде.</p><div class="grid">${SCENES.filter(s=>match(s.id,s.t,s.d)).map(s => card(s.id, `<div class="shot" style="aspect-ratio:16/9;background-image:url('${PREV}${s.img}')"></div>`, s.t, s.d, `<code style="font-size:12px;color:var(--ink2)">${esc(s.cmd)}</code>`)).join('')}</div>`;
@@ -410,11 +416,12 @@ const loadFonts = names => {
 
 /* панель деталей */
 const open = id => {
-  const s = D.styles.find(x => x.id===id), r = D.resources.find(x => x.id===id);
+  const s = D.styles.find(x => x.id===id), r = D.resources.find(x => x.id===id), I = D.ideas.find(x => x.id===id);
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   let html = '';
   if (s) html = preview(s) + `<span class="code">${s.id}</span><h3>${esc(s.title)}</h3><dl>${row('Когда', esc(s.when))}${row('Палитра', `<div class="sw">${s.colors.map(c=>`<span><i style="background:${esc(c)}"></i>${esc(c)}</span>`).join('')}</div><div style="font-size:14px;color:var(--ink2);margin-top:6px">${esc(s.palette)}</div>`)}${row('Шрифты', esc(s.fonts || (s.p ? s.p[4]+' + '+s.p[5] : '')))}${row('Композиция', esc(s.layout))}${row('Движение', esc(s.motion))}${row('3D, картинки', esc(s.image))}${row('Ловушка', esc(s.trap))}</dl>`;
-  else if (r) html = (r.shot ? `<div class="shot" data-shotname="${esc(r.shot)}" data-sc="${esc(r.cat)}" style="aspect-ratio:16/10"></div>` : '') + `<span class="code">${r.id}</span><h3>${esc(r.name)}</h3><dl>${row('Раздел', esc(CATS[r.cat]||r.cat))}${row('Адрес', `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(r.url)}</a>`)}${row('Что это', esc(r.what_ru || r.what))}${row('Как выглядит', esc(r.visual_style))}${row('Фирменный приём', esc(r.signature))}${row('Что взять', esc(r.steal_ru || r.steal_this))}${row('Лицензия', esc(r.license_or_price))}${row('Кириллица', r.cyrillic===true?'есть':r.cyrillic===false?'нет':'')}${row('Примеры', (r.featured||[]).map(esc).join(', '))}${row('Статус', r.read ? (String(r.status).startsWith('ok') ? 'прочитан' : esc(r.status)) : 'ещё не прочитан')}</dl>`;
+  else if (I) html = art(IDEA_ART[I.id]) + `<span class="code">${I.id}</span><h3>${esc(I.title)}</h3><dl>${row('Суть', esc(I.text))}${row('Смелость', esc(I.level))}${row('Раздел', esc(I.group))}</dl>`;
+  else if (r) html = (r.shot ? `<div class="shot" data-shotname="${esc(r.shot)}" data-sc="${esc(r.cat)}" style="aspect-ratio:16/10"></div>` : art(catArt(r.cat))) + `<span class="code">${r.id}</span><h3>${esc(r.name)}</h3><dl>${row('Раздел', esc(CATS[r.cat]||r.cat))}${row('Адрес', `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(r.url)}</a>`)}${row('Что это', esc(r.what_ru || r.what))}${row('Как выглядит', esc(r.visual_style))}${row('Фирменный приём', esc(r.signature))}${row('Что взять', esc(r.steal_ru || r.steal_this))}${row('Лицензия', esc(r.license_or_price))}${row('Кириллица', r.cyrillic===true?'есть':r.cyrillic===false?'нет':'')}${row('Примеры', (r.featured||[]).map(esc).join(', '))}${row('Статус', r.read ? (String(r.status).startsWith('ok') ? 'прочитан' : esc(r.status)) : 'ещё не прочитан')}</dl>`;
   else return;
   $('#detail').innerHTML = `<button class="close" id="closeD">Закрыть</button><div style="clear:both"></div>${html}<p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn acc" data-pick="${id}">${picked.includes(id)?'Убрать из брифа':'Добавить в бриф'}</button>${s ? `<a class="btn" href="styles.html#${id}" style="display:inline-flex;align-items:center;text-decoration:none">Открыть слайд →</a>` : ''}${r ? `<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Открыть сайт ↗</a>` : ''}</p>`;
   $('#detail').hidden = false; $('#detail').scrollTop = 0; hydrate($('#detail'));
