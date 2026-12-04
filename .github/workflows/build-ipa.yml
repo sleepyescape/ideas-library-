@@ -1,0 +1,78 @@
+# Собирает iOS-приложения из ios/apps/<имя>/ в .ipa (без подписи) на macOS
+# и выкладывает каждое в релиз ipa-<имя>:
+#   https://github.com/<owner>/<repo>/releases/download/ipa-<имя>/<имя>.ipa
+# Подпись делается уже на телефоне (SideStore, Feather, ESign…) — см. ios/README.md.
+name: Build IPA
+
+on:
+  push:
+    paths: ["ios/**", ".github/workflows/build-ipa.yml"]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "Папка в ios/apps (пусто — собрать все)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build apps
+        env:
+          ONLY_APP: ${{ github.event.inputs.app }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for dir in ios/apps/*/; do
+            app=$(basename "$dir")
+            if [ -n "${ONLY_APP:-}" ] && [ "$app" != "$ONLY_APP" ]; then continue; fi
+            echo "::group::Build $app"
+            (cd "$dir" && xcodegen generate)
+            xcodebuild \
+              -project "$dir/$app.xcodeproj" -target "$app" \
+              -configuration Release -sdk iphoneos \
+              SYMROOT="$PWD/build/$app" \
+              CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+              build | tail -n 40
+            rm -rf Payload && mkdir Payload
+            cp -R "build/$app/Release-iphoneos/$app.app" Payload/
+            zip -qry "dist/$app.ipa" Payload
+            rm -rf Payload
+            echo "::endgroup::"
+          done
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: dist/*.ipa
+
+      - name: Publish releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for ipa in dist/*.ipa; do
+            app=$(basename "$ipa" .ipa)
+            tag="ipa-$app"
+            gh release delete "$tag" --yes --cleanup-tag 2>/dev/null || true
+            gh release create "$tag" "$ipa" \
+              --target "$GITHUB_SHA" --latest=false \
+              --title "$app (сборка ${{ github.run_number }}, ${GITHUB_REF_NAME})" \
+              --notes "Неподписанный .ipa. Скачать: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$app.ipa — подписать и установить через SideStore / Feather / ESign (см. ios/README.md)."
+          done

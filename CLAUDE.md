@@ -43,6 +43,12 @@
   (S стиль, I идея, M переход, E кривая, D данные, W текст, F шрифт, B 3D-сцена, P набор, R/X ресурс) —
   расшифровка в `design-atlas/explorer/data.json` (и `explorer/index.html` для M/E/D/W/B).
   После правок атласа: `build.py`, затем `pack.py <папка>` и переопубликовать страницу по той же ссылке.
+- `ios/` — iOS-приложения. «Сделай приложение / ipa» → новая папка `ios/apps/<имя>/` по образцу
+  `hello` (XcodeGen `project.yml` + SwiftUI в `Sources/`), пуш → `build-ipa.yml` собирает на macOS
+  неподписанный `.ipa` в релиз `ipa-<имя>`. Дождись сборки (`gh api .../actions/runs?head_sha=`), скачай
+  `.ipa` через REST (`releases/tags/ipa-<имя>` → `releases/assets/<id>` с `Accept: application/octet-stream`;
+  `gh release` не работает) и пришли владельцу (SendUserFile) + ссылку на релиз. Подпись — на телефоне
+  (TrollStore/Feather/SideStore), подробности в `ios/README.md`. Swift тут не компилируется — ошибки смотри в логе Actions.
 - `plugins/` — свои плагины; `plugins/README.md` — инструкция и список всех подключённых.
 - `.claude-plugin/marketplace.json` — генерируется `tools/plugins.py sync`, руками не править.
 - `.claude/settings.json` — маркетплейсы, включённые плагины, хук SessionStart.
