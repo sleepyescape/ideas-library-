@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фондовый рынок и ловушки мышления</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@500;700;900&family=JetBrains+Mono:wght@500;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: доклад-расследование: рынок глазами психологии, спокойная уверенность, цифры с источником.
+   IDEA: каждая ловушка — своя «комната»: газета 1929, игровое сукно, весы, лупа, якорь, лента соцсети.
+   PICTURE: 3D-объекты Blender (толпа, кубики, весы, лупа, якорь, свечи), реальные фото, живые 2D-графики.
+   COLOUR+TYPE: у каждого слайда свой фон; у каждой ловушки свой цвет. Unbounded / Onest / JetBrains Mono / Playfair.
+   LAYOUT: сетка 1280×720, асимметрия, ни одного повторяющегося макета; три такта: рамка → заголовок → данные. */
+:root{
+  --ease:cubic-bezier(.2,.8,.2,1);--out:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.3,1.5,.5,1);--snap:cubic-bezier(.7,0,.2,1);
+  --f:"Onest",system-ui,sans-serif;--d:"Unbounded","Onest",sans-serif;--m:"JetBrains Mono",ui-monospace,monospace;--p:"Playfair Display",Georgia,serif;
+  --g:#1FA35B;--r:#E3342F;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#0b0b0c;overflow:hidden}
+body{font-family:var(--f);-webkit-font-smoothing:antialiased}
+#vp{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;overflow:hidden;background:#000;transform-origin:50% 50%}
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden;padding:56px 64px}
+.slide.on,.slide.leaving{visibility:visible}.slide.on{z-index:2}.slide.leaving{z-index:1}
+.notes{display:none}
+.grain{position:absolute;inset:-50%;z-index:40;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.pg{position:absolute;right:28px;bottom:22px;font:600 12px var(--m);opacity:.5;z-index:30}
+
+/* ── переходы: одна кривая, пять вариаций ── */
+.on.t-push{animation:pushIn .9s var(--snap) both}@keyframes pushIn{from{transform:translateX(100%)}}
+.leaving.t-push{animation:pushOut .9s var(--snap) both}@keyframes pushOut{to{transform:translateX(-30%) scale(.92);filter:brightness(.55)}}
+.on.t-back{animation:backIn .9s var(--snap) both}@keyframes backIn{from{transform:translateX(-100%)}}
+.leaving.t-back{animation:backOut .9s var(--snap) both}@keyframes backOut{to{transform:translateX(30%) scale(.92);filter:brightness(.55)}}
+.on.t-circle{animation:circIn 1s var(--snap) both}@keyframes circIn{from{clip-path:circle(0% at var(--cx,50%) var(--cy,50%))}to{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}}
+.leaving.t-circle{animation:sink 1s ease both}@keyframes sink{to{transform:scale(.93);filter:brightness(.6)}}
+.on.t-zoom{animation:zoomIn .95s var(--ease) both}@keyframes zoomIn{from{transform:scale(1.18);opacity:0;filter:blur(12px)}}
+.leaving.t-zoom{animation:zoomOut .95s var(--ease) both}@keyframes zoomOut{to{transform:scale(.86);opacity:0}}
+.on.t-up{animation:upIn .9s var(--snap) both}@keyframes upIn{from{transform:translateY(100%)}}
+.leaving.t-up{animation:upOut .9s var(--snap) both}@keyframes upOut{to{transform:translateY(-25%);filter:brightness(.5)}}
+.on.t-wipe{animation:wipe 1s var(--snap) both}@keyframes wipe{from{clip-path:polygon(0 0,0 0,-30% 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+
+/* ── появления: такт 1 рамка (0–400мс), такт 2 заголовок (450+), такт 3 данные (650+ шаг 110) ── */
+.a{opacity:0}
+.on .a{animation:pop .8s var(--spring) both;animation-delay:calc(var(--i,0)*110ms + 650ms)}
+@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+.on .fl-l{animation:fromL .9s var(--out) both;animation-delay:calc(var(--i,0)*110ms + 300ms)}@keyframes fromL{from{opacity:0;transform:translateX(-60px)}}
+.on .fl-r{animation:fromR .9s var(--out) both;animation-delay:calc(var(--i,0)*110ms + 300ms)}@keyframes fromR{from{opacity:0;transform:translateX(60px)}}
+.on .fade{animation:fadein 1s ease both;animation-delay:calc(var(--i,0)*110ms + 300ms)}@keyframes fadein{from{opacity:0}}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block}
+.on .w>span{animation:wordUp .75s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--wi)*65ms + 420ms)}
+@keyframes wordUp{from{transform:translateY(112%)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:0}
+.on .draw{animation:draw var(--dur,1.8s) var(--ease) both;animation-delay:var(--dl,1s)}
+@keyframes draw{from{stroke-dashoffset:1}}
+.gy{transform-box:fill-box;transform-origin:50% 100%}
+.on .gy{animation:gy 1s var(--spring) both;animation-delay:calc(var(--i,0)*90ms + var(--dl,900ms))}
+@keyframes gy{from{transform:scaleY(0)}}
+.gx{transform-origin:0 50%}
+.on .gx{animation:gx 1.2s var(--out) both;animation-delay:calc(var(--i,0)*140ms + var(--dl,900ms))}
+@keyframes gx{from{transform:scaleX(0)}}
+.on .pin{animation:pin .55s var(--spring) both;animation-delay:calc(var(--i,0)*90ms + var(--dl,1.4s));transform-box:fill-box;transform-origin:center}
+@keyframes pin{from{transform:scale(0);opacity:0}}
+.on .stamp{animation:stamp .5s cubic-bezier(.5,0,.6,1.6) both;animation-delay:var(--dl,1.6s)}
+@keyframes stamp{from{transform:scale(2.6) rotate(var(--rot,-8deg));opacity:0}to{transform:scale(1) rotate(var(--rot,-8deg));opacity:1}}
+.stamp{transform:rotate(var(--rot,-8deg))}
+.num{font-variant-numeric:tabular-nums}
+
+/* общая типографика */
+h1,h2,h3,p{margin:0}
+.kick{font:600 15px var(--f);opacity:.9}
+h2{font:800 44px/1.05 var(--f);letter-spacing:-.03em;text-wrap:balance}
+.lead{font-size:19px;line-height:1.5}
+.src{position:absolute;left:64px;bottom:20px;font-size:11.5px;opacity:.62;max-width:1000px;z-index:30}
+.vid{position:absolute;overflow:hidden}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ═════ 1. Обложка ═════ */
+.s1{background:#121417;color:#F3F1EC;padding:0}
+.s1 .txt{position:absolute;left:64px;top:84px;width:640px;z-index:3}
+.s1 .kick{color:#9AA3AD}
+.s1 h1{font:800 60px/1.02 var(--f);letter-spacing:-.035em;margin-top:22px;text-wrap:balance}
+.s1 h1 em{font-style:normal;color:#FF6B4A}
+.s1 .lead{color:#B9C0C8;margin-top:22px;max-width:480px}
+.s1 .who{margin-top:30px;font:600 18px/1.5 var(--f);color:#E6E9ED;display:grid;gap:2px}
+.s1 .who .grp{font-style:normal;font:500 15px var(--f);color:#AEB6BF;margin-top:8px}
+.tape{position:absolute;left:0;right:0;bottom:0;height:56px;background:#F3F1EC;color:#15171A;overflow:hidden;display:flex;align-items:center;z-index:5;border-top:3px solid #FF6B4A}
+.tape .run{display:flex;gap:46px;white-space:nowrap;font:700 17px var(--m);animation:tape 38s linear infinite;padding-left:46px}
+.tape b{font-weight:800}.tape .up{color:#12814A}.tape .dn{color:#C9221C}
+@keyframes tape{to{transform:translateX(-50%)}}
+.on .tape{animation:tapeIn .8s var(--snap) both .2s}@keyframes tapeIn{from{transform:translateY(100%)}}
+
+/* ═════ 2. Определение ═════ */
+.s2{background:#F3EFE6;color:#1B1A17}
+.s2 h2{max-width:900px}
+.s2 .kick{color:#8A7F6C}
+.s2 svg.flow{position:absolute;left:40px;top:205px;width:1200px;height:300px}
+.s2 .def{position:absolute;left:64px;right:64px;bottom:50px;display:grid;grid-template-columns:150px 1fr;gap:28px;border-top:2px solid #1B1A17;padding-top:18px}
+.s2 .def b{font:800 15px/1.3 var(--d)}
+.s2 .def p{font-size:17px;line-height:1.5}
+
+/* ═════ 3. Функции ═════ */
+.s3{background:#2346D8;color:#fff}
+.s3 .l{position:absolute;left:64px;top:64px;width:480px}
+.s3 .l h2{font-size:54px}
+.s3 .kick{color:#AFC0FF}
+.s3 blockquote{margin:60px 0 0;font:500 23px/1.45 var(--f);border-left:3px solid #fff;padding-left:18px;color:#E6EBFF}
+.s3 blockquote small{display:block;margin-top:14px;font:600 14px var(--f);color:#C9D3FF}
+.s3 .orb{position:absolute;left:560px;top:30px;width:660px;height:660px}
+.s3 .ring{position:absolute;inset:90px;border:2px dashed rgba(255,255,255,.35);border-radius:50%}
+.on .s3x{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s3 .core{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px;border-radius:50%;background:#F4F1EA;color:#1B2B7A;display:grid;place-items:center;text-align:center;font:800 24px/1.1 var(--f);box-shadow:0 0 0 18px rgba(255,255,255,.14),0 0 0 38px rgba(255,255,255,.06)}
+.on .s3 .core{animation:pulse 3.2s ease-in-out infinite 1.6s}
+@keyframes pulse{50%{box-shadow:0 0 0 26px rgba(255,255,255,.11),0 0 0 52px rgba(255,255,255,.04)}}
+.sat{position:absolute;width:236px;padding:16px 18px;border-radius:6px;background:#fff;color:#14204F;box-shadow:0 18px 40px rgba(6,16,70,.35)}
+.sat i{font:800 13px var(--m);color:#2346D8;font-style:normal}
+.sat b{display:block;font:700 18px/1.25 var(--f);margin-top:6px}
+
+/* ═════ 4. Масштаб ═════ */
+.s4{background:#0A0A0B;color:#F4F4F2}
+.s4 .kick{color:#7DE2A7}
+.s4 .giant{font:900 150px/.86 var(--d);letter-spacing:-.06em;margin-top:28px;color:#7DE2A7;white-space:nowrap}
+.s4 .unit{font:700 34px var(--d);color:#F4F4F2;margin:18px 0 0 6px}
+.s4 .cap{font-size:18px;color:#A9ADB3;margin-top:10px;max-width:520px}
+.s4 .rows{position:absolute;right:64px;top:84px;width:380px;display:grid;gap:26px}
+.s4 .row b{font:800 40px var(--d);letter-spacing:-.03em}
+.s4 .row>span{display:block;font-size:16px;color:#A9ADB3;margin:4px 0 10px}
+.s4 .bar{height:10px;border-radius:6px;background:#26282C;overflow:hidden}
+.s4 .bar i{display:block;height:100%;background:#7DE2A7;border-radius:6px}
+.s4 .cmp{position:absolute;left:64px;right:64px;bottom:58px;display:grid;gap:10px}
+.s4 .cmp div{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:14px;font:700 15px var(--m)}
+.s4 .cmp .b{height:30px;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;color:#0A0A0B;font:800 15px var(--m)}
+
+/* ═════ 5. Особенности ═════ */
+.s5{background:#CFE9DC;color:#0E3B2C}
+.s5 .kick{color:#2D7A5A}
+.s5 .map{position:absolute;right:30px;top:40px;width:720px;height:440px}
+.s5 .list{position:absolute;left:64px;top:190px;width:440px;display:grid;gap:18px}
+.s5 .it{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.s5 .it svg{width:44px;height:44px}
+.s5 .it b{font:700 19px var(--f);display:block}
+.s5 .it span{font-size:15px;line-height:1.4;color:#2F5E4C}
+.s5 .key{position:absolute;right:64px;bottom:60px;width:600px;font:700 24px/1.3 var(--f);letter-spacing:-.01em;border-top:3px solid #0E3B2C;padding-top:14px}
+.s5 .key b{background:linear-gradient(transparent 60%,#FFD54A 0)}
+
+/* ═════ 6. Табло ═════ */
+.s6{background:#1B1D21;color:#EDEBE6}
+.s6 .kick{color:#F4B740}
+.board{position:absolute;left:64px;right:64px;top:178px;background:#0E0F11;border-radius:14px;padding:16px 22px;box-shadow:inset 0 0 0 1px #2A2D33}
+.brow{display:grid;grid-template-columns:150px 1fr 330px 90px;gap:18px;align-items:center;padding:11px 0;border-bottom:1px solid #22252A}
+.brow:last-child{border-bottom:0}
+.brow.h{font:600 11px var(--m);color:#6F747C;letter-spacing:.12em;padding:4px 0 10px}
+.flap{display:flex;gap:3px}
+.flap span{display:inline-grid;place-items:center;width:28px;height:38px;background:#1C1E22;border-radius:4px;font:800 21px var(--m);color:#F4B740;position:relative;box-shadow:inset 0 -1px 0 rgba(0,0,0,.5)}
+.flap span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0A0B0C}
+.brow .nm{font:700 20px var(--f)}
+.brow .cs{font:500 16px var(--f);color:#A9AEB6}
+.brow .yr{font:700 18px var(--m);color:#EDEBE6;text-align:right}
+.brow .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:1px}
+
+/* ═════ 7. Стадо ═════ */
+.s7{background:#E9DCC4;color:#2A1E14}
+.s7 .r{position:absolute;left:690px;top:72px;width:530px}
+.s7 .kick{color:#B4271F}
+.s7 h2{font-size:48px;margin-top:12px}
+.s7 .lead{margin-top:18px;color:#4A3A2A;font-size:21px}
+.s7 .casc{margin-top:26px;border-top:2px solid #2A1E14;padding-top:14px}
+.s7 .casc b{font:800 19px var(--f)}
+.s7 .arrows{display:flex;gap:9px;margin-top:12px}
+.s7 .arrows i{width:48px;height:48px;border-radius:50%;background:#2A1E14;display:grid;place-items:center}
+.s7 .arrows i:first-child{background:#D7261E}
+.s7 .arrows svg{width:20px;height:20px;transform:rotate(var(--r0))}
+.on .s7 .arrows svg{animation:turn .5s var(--spring) both;animation-delay:calc(var(--i)*170ms + 1.6s)}
+@keyframes turn{from{transform:rotate(var(--r0))}to{transform:rotate(0)}}
+.s7 .arrows svg{transform:rotate(0)}
+.s7 .next{margin-top:26px;font:700 17px var(--f);color:#B4271F;white-space:nowrap}
+.s7 .casc p{font-size:17px;line-height:1.45;margin-top:14px;color:#5A4733}
+
+/* ═════ 8. 1929 ═════ */
+.s8{background:#EFE8D8;color:#191612;padding:40px 56px}
+.s8 .mast{display:flex;justify-content:space-between;align-items:end;border-bottom:4px double #191612;padding-bottom:8px}
+.s8 .mast h2{font:900 46px/1 var(--p);letter-spacing:-.01em}
+.s8 .mast span{font:700 13px var(--m);letter-spacing:.1em}
+.s8 .ph{position:absolute;left:56px;top:122px;width:330px;height:470px;object-fit:cover;filter:grayscale(1) contrast(1.08) sepia(.2);box-shadow:0 1px 0 #191612}
+.s8 .phc{position:absolute;left:56px;top:600px;width:330px;font:italic 700 13px/1.35 var(--p)}
+.s8 svg{position:absolute;left:410px;top:120px;width:820px;height:450px}
+.s8 .facts{position:absolute;left:420px;right:56px;bottom:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;border-top:1px solid #191612;padding-top:12px}
+.s8 .facts b{font:900 32px var(--p);display:block}
+.s8 .facts span{font-size:14px;line-height:1.35}
+.s8 .src{left:420px;bottom:14px}
+
+/* ═════ 9. Раппопорт–Уайт ═════ */
+.s9{background:#7E1416;color:#FBEDEA}
+.s9 .kick{color:#FFB3A8}
+.s9 h2{max-width:720px}
+.s9 svg{position:absolute;left:40px;top:220px;width:700px;height:420px}
+.s9 .doc{position:absolute;right:56px;top:96px;width:420px;background:#fff;padding:14px;transform:rotate(2.5deg);box-shadow:0 30px 50px rgba(0,0,0,.4)}
+.s9 .doc img{width:100%;display:block}
+.s9 .doc::before{content:"";position:absolute;left:50%;top:-14px;width:110px;height:28px;margin-left:-55px;background:rgba(255,230,160,.75);transform:rotate(-3deg)}
+.on .s9 .doc{animation:docIn 1s var(--out) both .5s}@keyframes docIn{from{transform:translateY(-60px) rotate(9deg);opacity:0}}
+.s9 .note{position:absolute;right:56px;top:430px;width:420px;font-size:16px;line-height:1.45;color:#FFD9D2}
+.s9 .note b{color:#fff}
+
+/* ═════ 10. Иллюзия контроля ═════ */
+.s10{background:#0F4D36;color:#F1EBDA}
+.s10 .l{position:absolute;left:64px;top:76px;width:560px;z-index:2}
+.s10 .kick{color:#9FD8B9}
+.s10 h2{font-size:50px;margin-top:12px}
+.s10 .lead{margin-top:18px;color:#D2E3D6}
+.s10 .vs{margin-top:34px;display:grid;gap:12px}
+.s10 .vs div{display:flex;align-items:center;gap:14px;font:600 18px var(--f);border-bottom:1px solid rgba(241,235,218,.25);padding:12px 0}
+.s10 .vs svg{width:30px;height:30px;flex:none}
+
+/* ═════ 11. Yahoo ═════ */
+.s11{background:#F2D94E;color:#1C1A12}
+.s11 .kick{color:#6E5E0E}
+.s11 h2{max-width:600px}
+.s11 .stampbox{position:absolute;left:64px;top:290px;border:5px solid #C3261F;color:#C3261F;padding:12px 20px;font:800 30px/1.05 var(--m);--rot:-6deg;border-radius:6px;mix-blend-mode:multiply}
+.s11 .stampbox small{display:block;font:700 14px var(--m);letter-spacing:.08em;margin-top:4px}
+.s11 .cnt{position:absolute;left:64px;top:450px;width:420px}
+.s11 .cnt b{font:900 64px var(--d);letter-spacing:-.04em}
+.s11 .cnt span{display:block;font-size:16px;line-height:1.4;margin-top:4px}
+.s11 svg{position:absolute;right:40px;top:70px;width:700px;height:560px}
+
+/* ═════ 12. Эксперимент ═════ */
+.s12{background:#FAFAF7;color:#17181A}
+.s12 .kick{color:#6B6F76}
+.s12 h2{max-width:600px;font-size:34px}
+.s12 .dots{position:absolute;left:64px;top:262px;width:520px;display:grid;grid-template-columns:repeat(24,1fr);gap:5px}
+.s12 .dots i{aspect-ratio:1;border-radius:50%;background:#C9CCD2}
+.s12 .dots i.e{background:#3D5AFE}
+.on .s12 .dots i{animation:dotIn .4s var(--spring) both;animation-delay:calc(var(--k)*6ms + 800ms)}
+@keyframes dotIn{from{transform:scale(0)}}
+.s12 .leg{position:absolute;left:64px;top:556px;display:flex;gap:22px;font:600 14px var(--f)}
+.s12 .leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.s12 .tiles{position:absolute;right:64px;top:64px;width:560px;display:grid;gap:14px}
+.s12 .tile{border-radius:0;padding:18px 0;border-top:2px solid currentColor;background:none!important;display:grid;grid-template-columns:230px 1fr;align-items:center;gap:18px}
+.s12 .tile b{font:900 48px var(--d);letter-spacing:-.04em;white-space:nowrap}
+.s12 .tile>span{font-size:16px;line-height:1.35}
+.s12 .t1{background:#E4E9FF;color:#16247A}.s12 .t2{background:#FFE2DF;color:#8A1610}.s12 .t3{background:#FFF0C9;color:#6A4A00}
+.s12 .cav{position:absolute;right:64px;bottom:44px;width:560px;font-size:14px;line-height:1.45;color:#5B5F66}
+
+/* ═════ 13. Диспозиция ═════ */
+.s13{background:#0D4F5C;color:#EAF6F7}
+.s13 .r{position:absolute;left:660px;top:86px;width:560px}
+.s13 .kick{color:#8FD6DF}
+.s13 h2{font-size:50px;margin-top:12px}
+.s13 .lead{margin-top:18px;color:#CDE8EB}
+.s13 .chips{display:grid;gap:6px;margin-top:24px;font:600 17px var(--f)}
+.s13 .chips span{border-left:3px solid #8FD6DF;padding-left:12px}
+.s13 .ex{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s13 .ex div{padding:12px 0 0;border-top:2px solid rgba(234,246,247,.35);font-size:15px;line-height:1.35;background:none!important}
+.s13 .ex b{display:block;font:800 22px var(--d);margin-bottom:4px}
+
+/* ═════ 14. Barclays ═════ */
+.s14{background:#F6F1E7;color:#1D1B17}
+.s14 .kick{color:#7A6E58}
+.s14 h2{max-width:640px}
+.s14 .fig{position:absolute;left:64px;top:220px;width:640px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(40,30,10,.12)}
+.s14 .fig img{width:100%;display:block}
+.s14 .hl{position:absolute;left:52.5%;top:9%;width:9%;height:76%;border:3px solid #E3342F;border-radius:10px}
+.on .s14 .hl{animation:hl 1.8s ease-in-out infinite 2s}
+@keyframes hl{50%{box-shadow:0 0 0 8px rgba(227,52,47,.18)}}
+.s14 .hlt{position:absolute;left:38%;top:-30px;font:700 14px var(--f);color:#E3342F;white-space:nowrap}
+.s14 .bars{position:absolute;right:80px;top:150px;width:400px;height:320px;display:flex;align-items:flex-end;gap:36px;border-bottom:2px solid #1D1B17}
+.s14 .bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.s14 .bars .v{font:900 40px var(--d);letter-spacing:-.04em;margin-bottom:8px}
+.s14 .bars .b{width:100%;border-radius:12px 12px 0 0}
+.s14 .bars .lb{position:absolute;bottom:-34px;font-size:15px;font-weight:600;text-align:center;width:180px}
+.s14 .x{position:absolute;right:64px;top:84px;font:900 30px var(--d);color:#E3342F;--rot:6deg}
+.s14 .meta{position:absolute;right:64px;bottom:44px;width:440px;font-size:14.5px;line-height:1.45;color:#5D564A}
+
+/* ═════ 15. Австралия ═════ */
+.s15{background:#2E2A26;color:#F2ECE2}
+.s15 .kick{color:#9BD3F5}
+.s15 h2{max-width:680px}
+.s15 .story{position:absolute;left:64px;top:220px;width:430px;font-size:17px;line-height:1.5;color:#D5E9F6}
+.s15 .story b{color:#fff}
+.s15 .coin{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#F4C542;color:#5C4300;font:900 26px var(--d);margin-bottom:16px;box-shadow:inset 0 -6px 0 #C99A1E,0 10px 20px rgba(0,0,0,.25)}
+.on .s15 .coin{animation:flip 1.2s var(--out) both .6s}
+@keyframes flip{from{transform:rotateY(540deg) scale(.4);opacity:0}}
+.s15 .cmp{position:absolute;right:64px;top:200px;width:620px;display:grid;gap:30px}
+.s15 .cmp h3{font:700 17px var(--f);margin-bottom:12px;color:#BFE0F5}
+.s15 .line{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;margin-bottom:8px;font:600 14px var(--f)}
+.s15 .line .b{height:34px;border-radius:6px;display:flex;align-items:center;padding-left:12px;font:800 16px var(--m)}
+.s15 .mult{font:900 56px var(--d);letter-spacing:-.04em;color:#F4C542}
+.s15 .june{position:absolute;right:64px;bottom:50px;width:620px;font-size:14px;color:#BFE0F5;line-height:1.45}
+
+/* ═════ 16. Подтверждение ═════ */
+.s16{background:#111111;color:#F2EFEA}
+.s16 .b{position:absolute;left:64px;top:360px;width:700px;z-index:2}
+.s16 .kick{color:#FF8A3D}
+.s16 h2{font-size:50px;margin-top:10px}
+.s16 .lead{margin-top:16px;color:#C9C4BC}
+.s16 .pol{position:absolute;right:70px;top:330px;width:330px;background:#F4F1EA;padding:12px 12px 46px;transform:rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.55);z-index:3}
+.s16 .pol img{width:100%;height:220px;object-fit:cover;display:block}
+.s16 .pol span{position:absolute;left:14px;bottom:14px;font:700 15px var(--p);color:#222}
+.on .s16 .pol{animation:polIn 1s var(--out) both 1.1s}@keyframes polIn{from{transform:translateY(80px) rotate(12deg);opacity:0}}
+.s16 .tags{display:grid;gap:6px;margin-top:20px}
+.s16 .tags span{font:600 15px var(--f);background:none!important}
+
+/* ═════ 17. Enron ═════ */
+.s17{background:#F4F2EE;color:#181818}
+.s17 .kick{color:#9A3A12}
+.s17 svg{position:absolute;left:40px;top:176px;width:700px;height:428px}
+.s17 .an{position:absolute;right:56px;top:96px;width:400px}
+.s17 .an h3{font:700 17px var(--f);margin-bottom:14px}
+.s17 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.s17 .card{height:74px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;font:800 13px/1.15 var(--m);text-align:center;color:#fff;backface-visibility:hidden}
+.on .s17 .card{animation:cardIn .6s var(--spring) both;animation-delay:calc(var(--i)*90ms + 1.2s)}
+@keyframes cardIn{from{transform:perspective(500px) rotateY(90deg);opacity:0}}
+.s17 .sb{background:#1FA35B}.s17 .hd{background:#8D939B}.s17 .sl{background:#E3342F;outline:3px solid #181818;outline-offset:2px}
+.s17 .an p{font-size:15px;line-height:1.45;margin-top:16px;color:#4B4B4B}
+.s17 .bk{position:absolute;right:70px;bottom:62px;border:5px solid #E3342F;color:#E3342F;font:800 26px/1.1 var(--m);padding:10px 16px;--rot:-7deg;border-radius:6px;--dl:3.2s}
+.s17 .bk small{display:block;font-size:13px;letter-spacing:.06em}
+
+/* ═════ 18. Якорь ═════ */
+.s18{background:#12264A;color:#EAF0FA}
+.s18 .t{position:absolute;left:64px;top:70px;width:420px;z-index:2}
+.s18 .kick{color:#8FB4F2}
+.s18 h2{font-size:50px;margin-top:12px}
+.s18 .lead{margin-top:18px;color:#C3D2EC;font-size:17.5px}
+.s18 .tags{position:absolute;right:56px;top:40px;width:300px;height:640px}
+.s18 .tg{position:absolute;right:0;width:280px;transform-origin:50% -60px}
+.s18 .tg::before{content:"";position:absolute;left:50%;top:-60px;width:2px;height:60px;background:rgba(234,240,250,.45)}
+.s18 .tg div{background:#EAF0FA;color:#12264A;border-radius:12px;padding:12px 16px;font:700 17px/1.3 var(--f)}
+.s18 .tg small{display:block;font:500 13px var(--f);color:#4A5D80;margin-top:2px}
+.on .s18 .tg{animation:drop .9s var(--spring) both,sw 4s ease-in-out infinite;animation-delay:calc(var(--i)*160ms + 900ms),calc(var(--i)*400ms + 2.2s)}
+@keyframes drop{from{transform:translateY(-140px);opacity:0}}
+@keyframes sw{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+
+/* ═════ 19. NZX пример ═════ */
+.s19{background:#DDEBF4;color:#0E2233}
+.s19 .ph{position:absolute;left:0;top:0;width:400px;height:720px;object-fit:cover}
+.on .s19 .ph{animation:kb 16s ease-in-out both}@keyframes kb{from{transform:scale(1.12)}}
+.s19 .phc{position:absolute;left:16px;bottom:14px;font:600 11px var(--m);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.s19 .r{position:absolute;left:450px;top:56px;right:64px}
+.s19 .kick{color:#3E6B8C}
+.s19 h2{font-size:38px}
+.s19 .facts{display:flex;gap:28px;margin-top:18px}
+.s19 .facts div b{font:900 34px var(--d);letter-spacing:-.03em;display:block}
+.s19 .facts span{font-size:14px;color:#3E5A70}
+.s19 svg{position:absolute;left:440px;top:300px;width:790px;height:360px}
+
+/* ═════ 20. NZX итоги ═════ */
+.s20{background:#FFF8EC;color:#1A1712}
+.s20 .kick{color:#8C6A2E}
+.s20 h2{max-width:780px}
+.s20 .race{position:absolute;left:64px;right:64px;top:210px;display:grid;gap:18px}
+.s20 .race .ln{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center}
+.s20 .race .ln>span{font:600 16px/1.3 var(--f)}
+.s20 .race .b{height:62px;border-radius:10px;display:flex;align-items:center;justify-content:flex-end;padding-right:18px;font:900 30px var(--d);letter-spacing:-.03em;color:#fff}
+.s20 .cards{position:absolute;left:64px;right:64px;bottom:56px;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:18px}
+.s20 .c{padding:16px 0;border-top:2px solid #1A1712}
+.s20 .c b{font:900 38px var(--d);letter-spacing:-.04em;display:block;color:#12264A}
+.s20 .c span{font-size:15px;line-height:1.4;color:#5B5246}
+.s20 .c img{width:100%;height:120px;object-fit:contain;display:block}
+
+/* ═════ 21. FOMO ═════ */
+.s21{background:#FF5A1F;color:#1C0C05}
+.s21 .feed{position:absolute;left:64px;top:56px;width:340px;height:608px;border-radius:36px;background:#1C0C05;padding:22px 18px;overflow:hidden;box-shadow:0 30px 60px rgba(90,25,0,.4)}
+.s21 .feed .top{font:700 13px var(--m);color:#FFB089;letter-spacing:.08em;margin-bottom:14px}
+.s21 .msg{background:#2D1A10;color:#FDEDE4;border-radius:12px;padding:11px 14px;margin-bottom:10px;font:500 15px/1.35 var(--f)}
+.s21 .msg small{display:block;font:600 11px var(--m);color:#FF9A6B;margin-bottom:3px}
+.s21 .msg.me{background:#FF5A1F;color:#1C0C05;margin-left:40px}
+.s21 .msg.me small{color:#5E1E05}
+.on .s21 .msg{animation:msg .6s var(--spring) both;animation-delay:calc(var(--i)*420ms + 700ms)}
+@keyframes msg{from{opacity:0;transform:translateY(30px) scale(.9)}}
+.s21 .c{position:absolute;left:450px;top:76px;width:420px}
+.s21 .kick{color:#5E1E05}
+.s21 h2{font-size:52px;margin-top:10px}
+.s21 .lead{margin-top:18px;color:#3A1708}
+.s21 .ph{position:absolute;right:50px;top:110px;width:330px;height:420px;object-fit:cover;border:10px solid #FFF3EC;transform:rotate(4deg);box-shadow:0 30px 60px rgba(90,25,0,.4)}
+.on .s21 .ph{animation:phIn 1s var(--out) both 1s}@keyframes phIn{from{transform:translateY(60px) rotate(12deg);opacity:0}}
+.s21 .phc{position:absolute;right:56px;top:560px;width:320px;font:600 13px var(--f);text-align:center}
+
+/* ═════ 22. GME данные ═════ */
+.s22{background:#0F1115;color:#ECEDEF}
+.s22 .kick{color:#FF8A5B}
+.s22 svg{position:absolute;left:40px;top:120px;width:1200px;height:560px}
+
+/* ═════ 23. Графики SEC ═════ */
+.s23{background:#ECEEF2;color:#16181C}
+.s23 .kick{color:#5B6170}
+.s23 .row3{position:absolute;left:56px;right:56px;top:160px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.s23 .cd{background:#fff;border-radius:4px;padding:12px 12px 16px;box-shadow:0 10px 28px rgba(20,25,40,.1)}
+.s23 .cd img{width:100%;height:220px;object-fit:contain;display:block;background:#fff}
+.s23 .cd b{display:flex;gap:10px;align-items:center;font:700 16px var(--f);margin:12px 4px 6px}
+.s23 .cd b i{font:800 13px var(--m);font-style:normal;width:26px;height:26px;border-radius:50%;background:#16181C;color:#fff;display:grid;place-items:center;flex:none}
+.s23 .cd p{font-size:14.5px;line-height:1.45;color:#454A55;margin:0 4px}
+.s23 .not{position:absolute;left:56px;right:56px;bottom:46px;font:600 17px/1.4 var(--f);border-top:2px solid #16181C;padding-top:12px}
+
+/* ═════ 24. Выводы ═════ */
+.s24{background:#16181C;color:#fff;padding:0}
+.s24 .hd{position:absolute;left:64px;top:44px;right:64px;display:flex;justify-content:space-between;align-items:end}
+.s24 .hd h2{font-size:38px;max-width:820px}
+.s24 .hd>span{font:600 14px var(--f);color:#A0A5AE;width:280px;text-align:right}
+.s24 .six{position:absolute;left:64px;right:64px;top:170px;bottom:56px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px}
+.s24 .six div{border-radius:6px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.s24 .six i{font:700 12px var(--m);font-style:normal;letter-spacing:.12em;opacity:.75}
+.s24 .six b{font:900 42px var(--d);letter-spacing:-.04em;display:block}
+.s24 .six span{font-size:15px;line-height:1.35}
+.s24 .six h3{font:700 20px var(--f);margin-top:6px}
+
+/* ═════ 25. Источники ═════ */
+.s25{background:#F1EEE8;color:#1A1A1A}
+.s25 h2{font:900 120px/.9 var(--d);letter-spacing:-.05em;position:absolute;right:64px;bottom:60px;color:#1A1A1A;text-align:right}
+.s25 h2 .sub{display:block;font:600 22px var(--f);letter-spacing:0;margin-top:14px;color:#5A5650}
+.s25 ol{position:absolute;left:64px;top:110px;width:640px;margin:0;padding-left:20px;font-size:13.5px;line-height:1.45;color:#3A3732}
+.s25 ol li{margin-bottom:5px}
+.s25 .cr{position:absolute;left:64px;bottom:30px;width:640px;font-size:11.5px;color:#6E6A63;line-height:1.4}
+
+/* интерфейс */
+#bar{position:absolute;left:0;bottom:0;height:3px;background:#FF6B4A;transition:width .6s var(--ease);z-index:70}
+#ui{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;z-index:80;opacity:0;transition:opacity .3s}
+body:hover #ui{opacity:1}
+#ui button{height:40px;min-width:44px;padding:0 14px;border-radius:12px;border:0;background:#fff;color:#16181C;font:600 14px var(--f);cursor:pointer}
+#ui .cnt{color:#fff;font:600 13px var(--m);min-width:64px;display:grid;place-items:center;background:rgba(0,0,0,.5);border-radius:12px}
+body.lite .grain,body.lite video{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+/* ── перекомпоновка: больше содержания, меньше пустоты ── */
+.s1 .bgph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;filter:grayscale(1) contrast(1.15) brightness(.42)}
+.on.s1 .bgph{animation:kbz 20s ease-out both}@keyframes kbz{from{transform:scale(1.12)}}
+.s1::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,20,23,.92) 0,rgba(18,20,23,.6) 45%,rgba(18,20,23,.05) 75%);z-index:1}
+.s1 .txt,.s1 .tape{z-index:3}
+.s1 .phc{position:absolute;right:24px;top:18px;font:500 12px var(--f);color:#B9C0C8;z-index:3}
+.s2 svg.flow{top:182px}
+.s2 .two{position:absolute;left:64px;right:64px;top:478px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.s2 .two b{font:800 20px var(--f);display:block;border-top:3px solid #1B1A17;padding-top:10px}
+.s2 .two div:last-child b{border-color:#C9531E}
+.s2 .two p{font-size:16.5px;line-height:1.45;margin-top:6px;color:#3B372F}
+.s2 .def{bottom:40px;padding-top:14px}
+.s5 .map{left:330px;right:auto;top:20px;width:920px;height:566px}
+.s5 .list{top:214px;width:380px;gap:14px;background:rgba(207,233,220,.92);padding:6px 0}
+.s5 .it{display:block;border-left:3px solid #0E3B2C;padding-left:14px}
+.s5 .it b{font:800 19px var(--f)}
+.s5 .it span{display:block;font-size:15px;margin-top:3px}
+.s5 .key{right:64px;bottom:50px;width:520px}
+.s12{padding:0}
+.s12 .side{position:absolute;left:0;top:0;bottom:0;width:430px;background:#3D5AFE;color:#fff;padding:56px 44px}
+.s12 .side .kick{color:#C9D3FF}
+.s12 .side h2{font-size:40px;margin-top:12px;max-width:none}
+.s12 .big{font:900 150px/.9 var(--d);letter-spacing:-.05em;margin-top:40px}
+.s12 .cap{font-size:17px;line-height:1.45;color:#DDE3FF;margin-top:14px}
+.s12 .dots{left:480px;top:56px;width:736px;gap:7px}
+.s12 .leg{left:480px;top:436px}
+.s12 .tiles{left:480px;right:64px;top:478px;width:auto;grid-template-columns:repeat(3,1fr);gap:24px}
+.s12 .tile{grid-template-columns:1fr;gap:6px;align-items:start;padding-top:12px}
+.s12 .tile b{font-size:40px}
+.s12 .cav{left:480px;right:64px;width:auto;bottom:34px}
+.s15{padding:0}
+.s15 .side{position:absolute;left:0;top:0;bottom:0;width:560px;background:#EFE6D3;color:#2B241B;padding:56px 56px}
+.s15 .side .kick{color:#8A6A36}
+.s15 .side h2{color:#221C14;max-width:none}
+.s15 .coin{position:absolute;right:48px;top:270px;width:150px;height:150px;font-size:44px;margin:0;background:radial-gradient(circle at 35% 30%,#F6DE9A,#D9AA45 60%,#A9792A);color:#4A3304;box-shadow:inset 0 0 0 7px rgba(120,80,10,.35),0 16px 30px rgba(60,40,10,.35)}
+.s15 .story{position:absolute;left:56px;top:270px;width:290px;font-size:18px;line-height:1.5;color:#3A3226}
+.s15 .story b{color:#221C14}
+.s15 .cmp{left:620px;right:64px;width:auto;top:76px;gap:56px}
+.s15 .cmp h3{font:600 18px/1.35 var(--f);color:#D9CFC0}
+.s15 .mult{font-size:96px;line-height:1;margin:8px 0 16px;color:#E3B653}
+.s15 .pile{display:flex;gap:8px;flex-wrap:wrap}
+.s15 .pile i{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6DE9A,#D9AA45 60%,#A9792A);box-shadow:inset 0 0 0 3px rgba(120,80,10,.35)}
+.s15 .pile i.p{clip-path:inset(0 75% 0 0)}
+.on .s15 .pile i{animation:pin .45s var(--spring) both;animation-delay:calc(var(--k)*120ms + 1.4s)}
+.s15 .june{left:620px;right:64px;width:auto;bottom:46px;color:#B9AE9E;border-top:1px solid #4A443D;padding-top:12px}
+.s20 .race{top:190px;gap:8px;display:block}
+.s20 .race p{font-size:16px;margin:14px 0 8px;color:#4A4236}
+.s20 .race .b{height:96px;font-size:60px;justify-content:flex-end;padding-right:22px}
+.s20 .race .wrap{position:relative;height:96px}
+.s20 .race .wrap .b{height:96px}
+.s20 .race .out{position:absolute;left:calc(11.1% + 18px);top:14px;font:900 60px var(--d);letter-spacing:-.04em;color:#1A1712}
+.s20 .cards{bottom:40px;grid-template-columns:1fr 1fr 1.3fr;gap:28px;align-items:end}
+.s20 .fig img{width:100%;height:150px;object-fit:contain;background:#fff;display:block}
+.s20 .fig span{font-size:12.5px;color:#5B5246;display:block;margin-top:6px}
+.s25{padding:56px 64px}
+.s25 ol{width:560px}
+.s25 .cr{width:560px}
+.s25 .thx{position:absolute;right:0;top:0;bottom:0;width:560px;overflow:hidden}
+.s25 .thx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.45) contrast(1.1)}
+.on.s25 .thx img{animation:kbz 18s ease-out both}
+.s25 .thx h2{position:absolute;left:44px;right:44px;bottom:70px;color:#fff;text-align:left;font-size:72px}
+.s25 .thx h2 .sub{color:#E3E6EA}
+
+/* ── 3D-объекты с прозрачным фоном прямо на слайде ── */
+.obj{position:absolute;display:block;pointer-events:none;z-index:1}
+.s1 .obj{right:-60px;top:40px;width:920px;z-index:2}
+.s7 .obj{left:-130px;top:70px;width:1000px}
+.s7 .r{z-index:2}
+.s10 .obj{right:-60px;top:70px;width:800px}
+.s13 .obj{left:-40px;top:40px;width:800px}
+.s13 .r{position:absolute;left:690px;top:64px;width:530px}
+.s13 .why{margin-top:26px;border-top:2px solid rgba(234,246,247,.3);padding-top:14px;display:grid;gap:4px;font:600 18px var(--f)}
+.s13 .why b{font:700 14px var(--f);color:#8FD6DF;margin-bottom:4px}
+.s13 .ex{position:absolute;left:690px;right:64px;bottom:64px;display:grid;gap:16px}
+.s13 .ex>div{display:grid;grid-template-columns:56px 1fr;align-items:center;font-size:17px;line-height:1.35;color:#CFE7EA}
+.s13 .ex{grid-template-columns:1fr!important}
+.s13 .ex>div>i{font:900 64px/1 var(--d)!important;font-style:normal}
+.s13 .ex b{display:block;font:800 21px var(--f);color:#fff}
+.s16 .obj{left:60px;top:-150px;width:1160px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent)}
+.s16 .b{position:absolute;left:64px;top:400px;width:620px;z-index:2}
+.s16 .sees{position:absolute;left:720px;top:430px;width:260px;display:grid;gap:18px;font-size:15.5px;line-height:1.4;color:#CBC5BB;z-index:2}
+.s16 .sees b{display:block;font:800 19px var(--f)}
+.s16 .sees s{color:#8A857D}
+.s16 .pol{right:56px;left:auto;top:420px;width:230px;z-index:2}
+.s16 .pol img{height:150px}
+.s18 .sea{position:absolute;inset:0;width:1280px;height:720px;opacity:.18}
+.s18 .obj{left:310px;top:20px;width:880px}
+.s18 .t{z-index:2}
+.s18 .note{margin-top:26px;font:600 18px/1.4 var(--f);color:#E6EDF8;border-left:3px solid #8FB4F2;padding-left:14px}
+.s19 .how{position:absolute;left:450px;right:64px;top:232px;font-size:17px;line-height:1.45;color:#2B4A60}
+.s19 svg{top:300px;height:380px}
+.s3 .l{width:500px}
+.s3 .fx{position:absolute;left:600px;right:56px;top:56px;bottom:56px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.s3 .fx>div{background:rgba(255,255,255,.1);border-top:3px solid #fff;padding:22px 24px;display:flex;flex-direction:column}
+.s3 .fx svg{width:58px;height:58px;margin-bottom:auto}
+.s3 .fx b{font:800 23px/1.15 var(--f);margin-top:18px}
+.s3 .fx span{font-size:16px;line-height:1.45;color:#D9E0FF;margin-top:8px}
+.s21 .tick{position:absolute;right:56px;top:84px;width:360px;background:#1C0C05;color:#FDEDE4;padding:26px 26px 22px;transform:rotate(2deg);box-shadow:0 30px 60px rgba(90,25,0,.45)}
+.s21 .tt{display:flex;justify-content:space-between;align-items:baseline}
+.s21 .tt b{font:900 34px var(--d)}
+.s21 .tt span{font:500 13px var(--f);color:#C8A898}
+.s21 .px{font:900 64px/1 var(--d);letter-spacing:-.04em;margin-top:16px;white-space:nowrap}
+.s21 .chg{font:700 20px var(--f);color:#6FE3A5;margin-top:8px}
+.s21 #s21spark{width:100%;height:130px;margin-top:14px;overflow:visible}
+.s21 .ft{display:flex;justify-content:space-between;font:600 13px var(--f);color:#C8A898;margin-top:6px}
+.s21 .tick p{font-size:12.5px;color:#9C8174;margin-top:12px}
+.s21 .gs{position:absolute;left:450px;top:446px;width:340px;background:#FFF3EC;padding:10px 10px 8px;box-shadow:0 20px 40px rgba(90,25,0,.35);z-index:2}
+.s21 .gs img{width:100%;height:175px;object-fit:cover;object-position:50% 12%;display:block}
+.s21 .gs span{display:block;font:600 12px var(--f);color:#5E1E05;margin-top:6px}
+
+/* s15 v3: плотная компоновка */
+.s15 .side{width:560px;padding:52px 52px}
+.s15 .side h2{font-size:42px}
+.s15 .coin{right:44px;top:200px;width:130px;height:130px;font-size:38px}
+.s15 .side .story{position:static;width:330px;margin-top:40px;font-size:17px}
+.s15 .steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.s15 .steps li{border-top:2px solid #2B241B;padding-top:9px;font-size:15px;line-height:1.4;color:#3A3226}
+.s15 .steps b{display:block;font:800 16px var(--f);color:#221C14;margin-bottom:2px}
+.s15 .right{position:absolute;left:600px;right:56px;top:52px;bottom:40px}
+.s15 .pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.s15 .pair h3{font:700 17px var(--f);color:#D9CFC0;margin:0}
+.s15 .pair .mult{font:900 78px/1 var(--d);letter-spacing:-.04em;color:#E3B653;margin:8px 0 12px}
+.s15 .pair .mult.lo{color:#B9AE9E}
+.s15 .pair p{font-size:14.5px;color:#B9AE9E;margin-top:10px;line-height:1.4}
+.s15 .pile i{width:40px;height:40px}
+.s15 .scan{position:relative;margin-top:26px;background:#fff;padding:12px 14px 10px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.s15 .scan img{width:100%;display:block}
+.s15 .scan svg{position:absolute;left:14px;top:12px;width:calc(100% - 28px);height:calc(100% - 42px);overflow:visible}
+.s15 .scan span{display:block;font:600 12.5px var(--f);color:#5B5246;margin-top:6px}
+.s15 .june{position:static;margin-top:16px;border-top:1px solid #4A443D;padding-top:10px;font-size:14px;color:#B9AE9E;line-height:1.45}
+
+/* s21: три колонки на всю высоту */
+.s21 .tick{top:56px;bottom:56px;right:64px;width:360px;transform:none;display:flex;flex-direction:column}
+.s21 #s21spark{flex:1;height:auto;min-height:0;margin-top:22px}
+.s21 .tick .px{font-size:60px}
+.s21 .gs{left:440px;top:auto;bottom:56px;width:396px;padding:12px 12px 10px}
+.s21 .gs img{height:168px}
+.s21 .c{width:396px}
+</style>
+</head>
+<body>
+<div id="vp">
+
+<!-- 1 ─ Обложка -->
+<section class="slide s1" data-tr="zoom">
+  <img class="bgph" src="img/floor1963.jpg" alt="Зал Нью-Йоркской фондовой биржи, 1963">
+  <img class="obj" data-obj="media/candles.webp" alt="3D-сцена: candles">
+  <div class="txt">
+    <div class="kick fl-l">Доклад по поведенческим финансам</div>
+    <h1 data-words>Мировой фондовый рынок и <em>ловушки мышления</em> инвестора</h1>
+    <p class="lead a" style="--i:4">Рынок на 151,94 трлн $ и шесть искажений, которые повторяются почти сто лет — от краха Уолл-стрит до GameStop.</p>
+    <div class="who a" style="--i:6"><span>Емельянова Злата</span><span>Диникаева Альбина</span><span>Костицын Егор</span><em class="grp">группа 04.1-408ВВ</em></div>
+  </div>
+  <div class="phc fade" style="--i:8">Фото: зал Нью-Йоркской фондовой биржи, 1963. Библиотека Конгресса США</div>
+  <div class="tape"><div class="run" id="tape"></div></div>
+</section>
+
+<!-- 2 ─ Определение -->
+<section class="slide s2" data-tr="push">
+  <div class="kick fl-l">Понятие</div>
+  <h2 data-words style="margin-top:12px">Фондовый рынок — место, где доли компаний меняют владельцев</h2>
+  <svg class="flow" viewBox="0 0 1200 300" aria-label="Схема: первичный и вторичный рынок">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1B1A17"/></marker></defs>
+    <g class="pin" style="--dl:.8s"><rect x="20" y="95" width="210" height="120" rx="18" fill="#1B1A17"/><text x="125" y="148" fill="#F3EFE6" font-family="Unbounded" font-weight="800" font-size="20" text-anchor="middle">Компания</text><text x="125" y="178" fill="#BDB3A0" font-family="Onest" font-size="14" text-anchor="middle">выпускает акции</text></g>
+    <path class="draw" pathLength="1" style="--dl:1.2s;--dur:1s" d="M235 155 H455" stroke="#1B1A17" stroke-width="3" fill="none" marker-end="url(#ar2)"/>
+    <path class="draw" pathLength="1" style="--dl:1.4s;--dur:1s" d="M455 190 H240" stroke="#C9531E" stroke-width="3" fill="none" stroke-dasharray="1" marker-end="url(#ar2)"/>
+    <g class="pin" style="--dl:1.3s"><rect x="250" y="40" width="190" height="44" rx="22" fill="#E7DFCF"/><text x="345" y="68" font-family="Onest" font-weight="700" font-size="15" text-anchor="middle" fill="#1B1A17">Первичный рынок</text></g>
+    <text x="345" y="228" font-family="Onest" font-size="14" text-anchor="middle" fill="#C9531E" font-weight="700" class="fade" style="--i:12">← деньги = капитал</text>
+    <g class="pin" style="--dl:1.6s"><circle cx="560" cy="155" r="62" fill="#C9531E"/><text x="560" y="150" fill="#fff" font-family="Unbounded" font-weight="800" font-size="16" text-anchor="middle">Инвестор</text><text x="560" y="172" fill="#FFE2D3" font-family="Onest" font-size="13" text-anchor="middle">купил на IPO</text></g>
+    <g id="s2net"></g>
+    <g class="pin" style="--dl:2.2s"><rect x="760" y="10" width="300" height="44" rx="22" fill="#E7DFCF"/><text x="910" y="38" font-family="Onest" font-weight="700" font-size="15" text-anchor="middle" fill="#1B1A17">Вторичный рынок: перепродажа</text></g>
+    <circle r="7" fill="#1FA35B"><animateMotion dur="2.4s" repeatCount="indefinite" path="M235 155 H455"/></circle>
+    <circle r="7" fill="#F2B33D"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M455 190 H240"/></circle>
+  </svg>
+  <div class="two">
+    <div class="a" style="--i:10"><b>Первичный рынок</b><p>Компания впервые продаёт акции — например, на IPO — и получает деньги на развитие. Это происходит один раз.</p></div>
+    <div class="a" style="--i:11"><b>Вторичный рынок</b><p>Те же акции переходят от инвестора к инвестору. Компания денег не получает, но здесь каждую секунду рождается её цена.</p></div>
+  </div>
+  <div class="def a" style="--i:14"><b>ЮНКТАД и WFE</b><p>Мировой фондовый рынок — совокупность связанных национальных рынков и международных площадок, через которые выпускаются и обращаются ценные бумаги, а капитал движется между компаниями, инвесторами и странами.</p></div>
+</section>
+
+<!-- 3 ─ Функции -->
+<section class="slide s3" data-tr="circle">
+  <div class="l">
+    <div class="kick fl-l">Значение</div>
+    <h2 data-words>Рынок делает больше, чем торгует бумагами</h2>
+    <blockquote class="a" style="--i:4">Рынки ценных бумаг финансируют компании, позволяют привлекать средства для новых идей и помогают управлять финансовыми рисками.<small>IOSCO — Международная организация комиссий по ценным бумагам</small></blockquote>
+  </div>
+  <div class="fx">
+    <div class="a" style="--i:3"><svg viewBox="0 0 64 64"><path class="draw" pathLength="1" style="--dl:1.2s" d="M10 54V30l14-8v32M24 54V18l16-8v44M40 54V26l14 6v22M6 54h52" stroke="#fff" stroke-width="3" fill="none"/><path class="draw" pathLength="1" style="--dl:1.6s;--dur:.8s" d="M46 22V6M40 12l6-6 6 6" stroke="#FFB4A2" stroke-width="3" fill="none"/></svg><b>Капитал для компаний</b><span>Компания выпускает акции и получает деньги на развитие, новые проекты и идеи.</span></div>
+    <div class="a" style="--i:5"><svg viewBox="0 0 64 64"><ellipse class="draw" pathLength="1" style="--dl:1.3s" cx="32" cy="46" rx="20" ry="7" stroke="#fff" stroke-width="3" fill="none"/><ellipse class="draw" pathLength="1" style="--dl:1.5s" cx="32" cy="34" rx="20" ry="7" stroke="#fff" stroke-width="3" fill="none"/><ellipse class="draw" pathLength="1" style="--dl:1.7s" cx="32" cy="22" rx="20" ry="7" stroke="#FFB4A2" stroke-width="3" fill="none"/></svg><b>Вложения для инвесторов</b><span>Банки, фонды и частные лица размещают сбережения и получают доход.</span></div>
+    <div class="a" style="--i:7"><svg viewBox="0 0 64 64"><circle class="draw" pathLength="1" style="--dl:1.4s" cx="16" cy="32" r="11" stroke="#fff" stroke-width="3" fill="none"/><circle class="draw" pathLength="1" style="--dl:1.6s" cx="48" cy="32" r="11" stroke="#fff" stroke-width="3" fill="none"/><path class="draw" pathLength="1" style="--dl:1.9s;--dur:.8s" d="M24 22c6-6 10-6 16 0M40 22l0-6M40 22h-6M40 42c-6 6-10 6-16 0M24 42v6M24 42h6" stroke="#FFB4A2" stroke-width="3" fill="none"/></svg><b>Перераспределение денег</b><span>Капитал перетекает между отраслями и странами — туда, где ждут большей отдачи.</span></div>
+    <div class="a" style="--i:9"><svg viewBox="0 0 64 64"><path class="draw" pathLength="1" style="--dl:1.5s" d="M32 8v48M14 16h36M14 16l-8 18h16zM50 16l-8 18h16zM22 56h20" stroke="#fff" stroke-width="3" fill="none"/><path class="draw" pathLength="1" style="--dl:2s;--dur:.6s" d="M6 34a8 4 0 0 0 16 0M42 34a8 4 0 0 0 16 0" stroke="#FFB4A2" stroke-width="3" fill="none"/></svg><b>Справедливая цена</b><span>Спрос и предложение каждую секунду формируют рыночную стоимость компании.</span></div>
+  </div>
+</section>
+
+<!-- 4 ─ Масштаб -->
+<section class="slide s4" data-tr="up">
+  <div class="kick fl-l">Масштаб · 2025</div>
+  <div class="giant num"><span data-count="151.94" data-dec="2" data-delay="500">0</span></div>
+  <div class="unit fade" style="--i:3">трлн долларов</div>
+  <p class="cap fade" style="--i:5">совокупная капитализация мирового рынка акций — оценка Всемирной федерации бирж (WFE)</p>
+  <div class="rows">
+    <div class="row a" style="--i:2"><b>+<span data-count="18.5" data-dec="1" data-delay="900">0</span>%</b><span>рост капитализации к концу 2024 года</span><div class="bar"><i class="gx" style="width:18.5%;--dl:1.1s"></i></div></div>
+    <div class="row a" style="--i:4"><b>+<span data-count="23" data-dec="0" data-delay="1100">0</span> трлн $</b><span>прибавили рынки мира за один год</span><div class="bar"><i class="gx" style="width:15.2%;--dl:1.3s"></i></div></div>
+    <div class="row a" style="--i:6"><b>+<span data-count="36.8" data-dec="1" data-delay="1300">0</span>%</b><span>выросла стоимость торгов акциями</span><div class="bar"><i class="gx" style="width:36.8%;--dl:1.5s"></i></div></div>
+  </div>
+  <div class="cmp">
+    <div class="a" style="--i:8"><span>2024</span><div class="b gx" style="width:84.4%;background:#3A3D42;color:#D7D9DC;--dl:1.9s">≈128,2 трлн $</div></div>
+    <div class="a" style="--i:9"><span>2025</span><div class="b gx" style="width:100%;background:#7DE2A7;--dl:2.1s">151,94 трлн $</div></div>
+  </div>
+  <div class="src">Источник: WFE, итоги 2025 г. Значение 2024 г. рассчитано из прироста 18,5%.</div>
+</section>
+
+<!-- 5 ─ Особенности -->
+<section class="slide s5" data-tr="wipe">
+  <svg class="map" viewBox="0 0 720 440" id="s5map" aria-label="Связи между крупнейшими биржами"></svg>
+  <div class="kick fl-l">Особенности</div>
+  <h2 data-words style="margin-top:12px;max-width:520px">Один рынок из множества бирж</h2>
+  <div class="list">
+    <div class="it a" style="--i:2"><b>Взаимосвязанность</b><span>Движение капитала и международные инвесторы связывают биржи: ставки, кризисы и политика бьют сразу по нескольким рынкам.</span></div>
+    <div class="it a" style="--i:3"><b>Скорость информации</b><span>Цифровые платформы: новости о компаниях и политике доходят до всех почти одновременно.</span></div>
+    <div class="it a" style="--i:4"><b>Разные участники</b><span>Банки, фонды, институциональные и частные инвесторы — с разными ресурсами и стратегиями.</span></div>
+    <div class="it a" style="--i:5"><b>Цена зависит от ожиданий</b><span>Акция стоит столько, сколько инвесторы думают о будущем компании.</span></div>
+  </div>
+  <div class="key a" style="--i:8">Если цену задают <b>ожидания</b>, то её задаёт и <b>психология</b>.</div>
+</section>
+
+<!-- 6 ─ Табло -->
+<section class="slide s6" data-tr="up">
+  <div class="kick fl-l">Шесть ловушек</div>
+  <h2 data-words style="margin-top:12px">Искажения, которые двигают цены</h2>
+  <div class="board fade" style="--i:1">
+    <div class="brow h"><span>КОД</span><span>ИСКАЖЕНИЕ</span><span>РЕАЛЬНЫЙ СЛУЧАЙ</span><span style="text-align:right">ГОД</span></div>
+    <div class="brow"><div class="flap" data-flap="HERD"></div><div class="nm"><i class="dot" style="background:#D7261E"></i>Стадное поведение</div><div class="cs">Крах Уолл-стрит</div><div class="yr">1929</div></div>
+    <div class="brow"><div class="flap" data-flap="CTRL"></div><div class="nm"><i class="dot" style="background:#2E9E6A"></i>Иллюзия контроля</div><div class="cs">Отключение API Yahoo! Finance</div><div class="yr">2017</div></div>
+    <div class="brow"><div class="flap" data-flap="DISP"></div><div class="nm"><i class="dot" style="background:#25A3B5"></i>Эффект диспозиции</div><div class="cs">Barclays · IPO Австралии</div><div class="yr">2012</div></div>
+    <div class="brow"><div class="flap" data-flap="CONF"></div><div class="nm"><i class="dot" style="background:#FF8A3D"></i>Эффект подтверждения</div><div class="cs">Банкротство Enron</div><div class="yr">2001</div></div>
+    <div class="brow"><div class="flap" data-flap="ANCR"></div><div class="nm"><i class="dot" style="background:#5B8DEF"></i>Эффект якоря</div><div class="cs">52-недельный максимум, NZX</div><div class="yr">2024</div></div>
+    <div class="brow"><div class="flap" data-flap="FOMO"></div><div class="nm"><i class="dot" style="background:#FF5A1F"></i>FOMO — страх упустить</div><div class="cs">Взлёт GameStop</div><div class="yr">2021</div></div>
+  </div>
+</section>
+
+<!-- 7 ─ Стадо -->
+<section class="slide s7" data-tr="circle">
+  <img class="obj" data-obj="media/herd.webp" alt="3D-сцена: herd">
+  <div class="r">
+    <div class="kick fl-r">Ловушка 1 из 6</div>
+    <h2 data-words>Стадное поведение</h2>
+    <p class="lead a" style="--i:3">Склонность повторять действия других вместо собственного решения. Свой анализ стоит денег, а массовые покупки и продажи кажутся сигналом — и ошибочный тренд усиливается.</p>
+    <div class="casc a" style="--i:5">
+      <b>Информационный каскад</b>
+      <div class="arrows" id="casc"></div>
+      <p>Каждый следующий считает решения предшественников информативнее своих сведений — и разворачивается за ними. Ошибка первого становится ошибкой всех.</p></div><div class="next a" style="--i:8">Дальше — проверка на крахе Уолл-стрит, 1929 →
+    </div>
+  </div>
+</section>
+
+<!-- 8 ─ 1929 -->
+<section class="slide s8" data-tr="zoom">
+  <div class="mast fade"><h2>Уолл-стрит, 1929</h2><span>ИНДЕКС ДОУ ДЖОНСА · 1921–1932</span></div>
+  <img class="ph fl-l" style="--i:2" src="img/crowd1929.jpg" alt="Толпа у Нью-Йоркской фондовой биржи после краха, 1929">
+  <div class="phc fade" style="--i:5">Толпа у Нью-Йоркской фондовой биржи после краха, октябрь 1929. Фото: общественное достояние.</div>
+  <svg id="s8c" viewBox="0 0 820 450" aria-label="Индекс Доу Джонса 1921–1932"></svg>
+  <div class="facts">
+    <div class="a" style="--i:10"><b>×6</b><span>рост индекса с августа 1921 до сентября 1929 — на покупках в кредит</span></div>
+    <div class="a" style="--i:11"><b>−13% и −12%</b><span>28 и 29 октября 1929 — покупки банкиров не остановили панику</span></div>
+    <div class="a" style="--i:12"><b>−89,2%</b><span>к 8 июля 1932 от максимума. Само падение ещё не доказывает стадность</span></div>
+  </div>
+  <div class="src">Линия по рис. 2 (Federal Reserve History) — схематично; отмеченные значения точные. ФРБ Нью-Йорка, обзор 1929, с. 83.</div>
+</section>
+
+<!-- 9 ─ Раппопорт–Уайт -->
+<section class="slide s9" data-tr="push">
+  <div class="kick fl-l">Проверка гипотезы · NBER, 1994</div>
+  <h2 data-words style="margin-top:12px">Акции начали двигаться синхронно</h2>
+  <svg id="s9c" viewBox="0 0 700 420" aria-label="Число групп с избыточной синхронностью"></svg>
+  <div class="doc"><img src="img/rw-table.png" alt="Таблица 2, Rappoport, White (1994)"></div>
+  <p class="note a" style="--i:8">Раппопорт и Уайт взяли <b>100 групп по 6 компаний</b> и искали синхронность доходностей сверх общих экономических факторов и рынка. Все значения выше порога в <b>8 групп</b> (значимость 1%) — это согласуется со стадностью, но не делает её единственной причиной краха.</p>
+  <div class="src">Rappoport P., White E. (1994). NBER Working Paper 4627, табл. 2, модель (b).</div>
+</section>
+
+<!-- 10 ─ Иллюзия контроля -->
+<section class="slide s10" data-tr="wipe">
+  <img class="obj" data-obj="media/dice.webp" alt="3D-сцена: dice">
+  <div class="l">
+    <div class="kick fl-l">Ловушка 2 из 6</div>
+    <h2 data-words>Иллюзия контроля</h2>
+    <p class="lead a" style="--i:3">Человек переоценивает свою способность влиять на результат. Как с кубиком: кажется, что «правильный» бросок даст шестёрку.</p>
+    <div class="vs">
+      <div class="a" style="--i:5"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#2FBF71"/><path d="M8 15.5l4.5 4.5L22 10" stroke="#fff" stroke-width="3.2" fill="none"/></svg>Контроль над анализом и портфелем</div>
+      <div class="a" style="--i:7"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#E3342F"/><path d="M10 10l10 10M20 10L10 20" stroke="#fff" stroke-width="3.2"/></svg>Контроль над доходностью акций</div>
+    </div>
+    <p class="lead a" style="--i:9;margin-top:22px;font-size:16px;color:#BFD6C6">Путаница одного с другим ведёт к лишним сделкам и неоправданному риску.</p>
+  </div>
+</section>
+
+<!-- 11 ─ Yahoo -->
+<section class="slide s11" data-tr="push">
+  <div class="kick fl-l">Естественный эксперимент · США</div>
+  <h2 data-words style="margin-top:12px">Меньше данных — меньше лишней торговли</h2>
+  <div class="stampbox stamp" style="--dl:1.2s">16.05.2017<small>API Yahoo! Finance отключён</small></div>
+  <div class="cnt a" style="--i:8"><b class="num" data-count="3945" data-dec="0" data-delay="1500">0</b><span>компаний: торговая активность за месяц до и после отключения бесплатной выгрузки котировок</span></div>
+  <svg id="s11c" viewBox="0 0 700 560" aria-label="Объём торгов частных инвесторов до и после"></svg>
+  <div class="src">Havakhor et al. (2025), Management Science, табл. 2. Объём — % от акций в обращении, среднедневной.</div>
+</section>
+
+<!-- 12 ─ Эксперимент -->
+<section class="slide s12" data-tr="up">
+  <div class="side">
+    <div class="kick fl-l">Рандомизированный эксперимент</div>
+    <h2 data-words>Одна разница — доступ к котировкам</h2>
+    <div class="big num"><span data-count="282" data-dec="0" data-delay="700">0</span></div>
+    <p class="cap fade" style="--i:6">инвестора собирали портфель из реальных акций в торговой симуляции. Массив исторических котировок был только у экспериментальной группы.</p>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="leg fade" style="--i:12"><span><i style="background:#3D5AFE"></i>экспериментальная группа</span><span><i style="background:#C9CCD2"></i>контрольная группа</span></div>
+  <div class="tiles">
+    <div class="tile t1 a" style="--i:3"><b>+<span data-count="5.8" data-dec="1" data-delay="1000">0</span> п.п.</b><span>доля бюджета, вложенная в акции</span></div>
+    <div class="tile t2 a" style="--i:5"><b>−<span data-count="3.7" data-dec="1" data-delay="1250">0</span> п.п.</b><span>результат через 4 недели к исходному бюджету</span></div>
+    <div class="tile t3 a" style="--i:7"><b>+<span data-count="1.181" data-dec="3" data-delay="1500">0</span></b><span>балла — показатель иллюзии контроля</span></div>
+  </div>
+  <p class="cav fade" style="--i:12">Иллюзию измеряли косвенно — через нежелание переходить к пассивным стратегиям. Все разницы значимы на уровне 1%. Авторы нашли и другие искажения, поэтому всё падение доходности на иллюзию контроля не списать (табл. 10–11).</p>
+</section>
+
+<!-- 13 ─ Диспозиция -->
+<section class="slide s13" data-tr="circle">
+  <img class="obj" data-obj="media/scales.webp" alt="3D-сцена: весы">
+  <div class="r">
+    <div class="kick fl-r">Ловушка 3 из 6</div>
+    <h2 data-words>Эффект диспозиции</h2>
+    <p class="lead a" style="--i:3">Прибыльные акции продают быстро, убыточные держат долго. Ориентир — не перспективы компании, а цена покупки.</p>
+    <div class="why a" style="--i:5"><b>Почему так происходит</b><span>неприятие потерь</span><span>избегание сожаления</span><span>ментальный учёт</span></div>
+  </div>
+  <div class="ex">
+    <div class="a" style="--i:8"><i style="color:#6FE3A5">+</i><div><b>Акция в прибыли</b>«Зафиксирую, пока не ушла» — продаёт</div></div>
+    <div class="a" style="--i:10"><i style="color:#FF8A82">−</i><div><b>Акция в убытке</b>«Ещё отыграется» — держит</div></div>
+  </div>
+</section>
+
+<!-- 14 ─ Barclays -->
+<section class="slide s14" data-tr="push">
+  <div class="kick fl-l">Barclays Stockbroking · Великобритания, 2012–2016</div>
+  <h2 data-words style="margin-top:12px">Скачок ровно в нуле: от убытка к прибыли</h2>
+  <div class="fig fl-l" style="--i:3"><img src="img/barclays-fig2.png" alt="Figure 2: вероятность продажи и доходность с момента покупки"><div class="hl fade" style="--i:10"><span class="hlt">скачок при переходе через 0%</span></div></div>
+  <div class="x stamp" style="--dl:2.6s">в 1,82 раза</div>
+  <div class="bars">
+    <div><div class="v" style="color:#1FA35B"><span data-count="25.87" data-dec="2" data-delay="1300">0</span>%</div><div class="b gy" style="height:86%;background:#1FA35B;--dl:1.1s"></div><div class="lb">прибыльная позиция</div></div>
+    <div><div class="v" style="color:#E3342F"><span data-count="14.25" data-dec="2" data-delay="1450">0</span>%</div><div class="b gy" style="height:47.4%;background:#E3342F;--dl:1.25s"></div><div class="lb">убыточная позиция</div></div>
+  </div>
+  <p class="meta fade" style="--i:12">Вероятность продажи в день, когда клиент продал хотя бы одну акцию; ≈8,2 тыс. счетов; разница 11,62 п.п. (табл. 3, модель 1). Второй ориентир — цена при последнем входе в приложение: её снижение сдерживало продажу даже с прибылью.</p>
+  <div class="src">Quispe-Torreblanca et al. (2024), Investor Logins and the Disposition Effect, Figure 2.</div>
+</section>
+
+<!-- 15 ─ Австралия -->
+<section class="slide s15" data-tr="wipe">
+  <div class="side">
+    <div class="kick fl-l">Telstra, NRMA, TAB · Австралия, 1995–2000</div>
+    <h2 data-words>Бонус за удержание ослабляет эффект</h2>
+    <div class="coin">5¢</div>
+    <p class="story a" style="--i:4">При частичной приватизации <b>Telstra</b> инвесторам давали скидку 5 австралийских центов на акцию — если они не продавали бумаги до второго платежа.</p>
+    <ol class="steps">
+      <li class="a" style="--i:6"><b>1997</b>IPO Telstra с программой лояльности; такие же программы — у NRMA и TAB</li>
+      <li class="a" style="--i:7"><b>Сравнение</b>сделки с этими тремя акциями и с другими IPO на Австралийской бирже за 1995–2000 гг.</li>
+      <li class="a" style="--i:8"><b>Мера</b>во сколько раз чаще частные инвесторы реализуют позиции по акциям <i>без</i> программы</li>
+    </ol>
+  </div>
+  <div class="right">
+    <div class="pair">
+      <div class="a" style="--i:5"><h3>Прибыльные позиции</h3><div class="mult"><span data-count="5.25" data-dec="2" data-delay="1500">0</span>×</div><div class="pile" id="pileA"></div><p>продают чаще, когда бонуса за удержание нет</p></div>
+      <div class="a" style="--i:7"><h3>Убыточные позиции</h3><div class="mult lo"><span data-count="1.25" data-dec="2" data-delay="1800">0</span>×</div><div class="pile" id="pileB"></div><p>почти без разницы: бонус влияет на прибыльные</p></div>
+    </div>
+    <div class="scan a" style="--i:10"><img src="img/brown-t16.png" alt="Таблица 16 из исследования Brown et al. (2006)"><svg viewBox="0 0 577 242" preserveAspectRatio="none"><rect class="pin" style="--dl:2.6s" x="333" y="202" width="80" height="36" rx="4" fill="rgba(227,182,83,.35)" stroke="#C9372C" stroke-width="2.5"/></svg><span>Таблица 16 исследования: столбец Individuals, строки July–May</span></div>
+    <p class="june fade" style="--i:14">Июнь авторы рассматривают отдельно: это конец налогового года в Австралии. Стимул ослабляет видимую склонность фиксировать прибыль, но не доказывает, что само искажение исчезло.</p>
+  </div>
+  <div class="src" style="left:600px">Brown P. et al. (2006), The Disposition Effect…, табл. 16 (PGR/PLR).</div>
+</section>
+
+<!-- 16 ─ Подтверждение -->
+<section class="slide s16" data-tr="zoom">
+  <img class="obj" data-obj="media/lens.webp" alt="3D-сцена: лупа над карточками">
+  <div class="b">
+    <div class="kick fl-l">Ловушка 4 из 6</div>
+    <h2 data-words>Эффект подтверждения</h2>
+    <p class="lead a" style="--i:3">Купив акцию, инвестор замечает хорошие новости и прогнозы, а плохое игнорирует или списывает на «временные трудности». Решение не пересматривается, даже когда пора.</p>
+  </div>
+  <div class="sees">
+    <div class="a" style="--i:6"><b style="color:#5FD08F">Замечает</b>рост цены, хорошие прогнозы аналитиков, сильные отчёты</div>
+    <div class="a" style="--i:7"><b style="color:#FF7A6E">Пропускает</b><s>долги, риски, тревожные сигналы</s></div>
+  </div>
+  <div class="pol"><img src="img/enron-logo.jpg" alt="Логотип Enron у штаб-квартиры в Хьюстоне"><span>Enron, Хьюстон · 2001</span></div>
+</section>
+
+<!-- 17 ─ Enron -->
+<section class="slide s17" data-tr="push">
+  <div class="kick fl-l">Enron · США, 2000–2001</div>
+  <h2 data-words style="margin-top:12px;font-size:36px;white-space:nowrap">Цена падала — рекомендации нет</h2>
+  <svg id="s17c" viewBox="0 0 720 440" aria-label="Цена акций Enron, авг 2000 — янв 2002"></svg>
+  <div class="an">
+    <h3 class="fade" style="--i:2">Ноябрь 2001: 13 аналитиков после раскрытия проблем</h3>
+    <div class="grid" id="anl"></div>
+    <p class="fade" style="--i:14">6 — Strong Buy, 6 — Hold и только 1 — «продавать». За отчётностью — сложные схемы, скрытые долги и завышенные показатели.</p>
+  </div>
+  <div class="bk stamp">БАНКРОТСТВО<small>ДЕКАБРЬ 2001</small></div>
+  <div class="src">Отчёт Объединённого комитета Конгресса США по налогообложению (JCS-3-03), 2003.</div>
+</section>
+
+<!-- 18 ─ Якорь -->
+<section class="slide s18" data-tr="up">
+  <svg class="sea" id="s18bg" viewBox="0 0 1280 720" aria-hidden="true"></svg>
+  <img class="obj" data-obj="media/anchor.webp" alt="3D-сцена: якорь на цепи">
+  <div class="t">
+    <div class="kick fl-l">Ловушка 5 из 6</div>
+    <h2 data-words>Эффект якоря</h2>
+    <p class="lead a" style="--i:3">Решение цепляется за первое известное число. Акцию оценивают не по показателям компании, а сравнивая со «старой» ценой — как корабль, который держит цепь.</p>
+    <p class="note a" style="--i:5">Цена может уйти далеко, а мысленно инвестор всё ещё «стоит» у прежней отметки.</p>
+  </div>
+  <div class="tags">
+    <div class="tg" style="--i:0;top:70px"><div>Цена покупки<small>«верну хотя бы своё»</small></div></div>
+    <div class="tg" style="--i:1;top:220px"><div>Исторический максимум<small>«стоила же 100 $»</small></div></div>
+    <div class="tg" style="--i:2;top:370px"><div>Цена размещения на IPO<small>точка отсчёта с первого дня</small></div></div>
+    <div class="tg" style="--i:3;top:520px"><div>Прошлая стоимость компании<small>«раньше она была дороже»</small></div></div>
+  </div>
+</section>
+
+<!-- 19 ─ NZX пример -->
+<section class="slide s19" data-tr="wipe">
+  <img class="ph" src="img/nzx.jpg" alt="Здание Новозеландской биржи NZX в Окленде">
+  <div class="phc">NZX · Окленд, Новая Зеландия</div>
+  <div class="r">
+    <div class="kick fl-l">Новозеландская биржа · исследование 2024 г.</div>
+    <h2 data-words style="margin-top:10px">52-недельный максимум как якорь</h2>
+    <div class="facts">
+      <div class="a" style="--i:3"><b data-count="210" data-dec="0" data-delay="900">0</b><span>акций NZX</span></div>
+      <div class="a" style="--i:4"><b>2005–2018</b><span>реальные сделки</span></div>
+      <div class="a" style="--i:5"><b>2 типа</b><span>частные и институциональные</span></div>
+    </div>
+  </div>
+  <p class="how a" style="--i:6">Частные инвесторы ориентируются на <b>52-недельный максимум</b> — самую высокую цену закрытия за год. Когда цена снова к нему подходит, они продают, ожидая снижения.</p>
+  <svg id="s19c" viewBox="0 0 790 400" aria-label="Пример: цена возвращается к прошлому максимуму"></svg>
+  <div class="src" style="left:450px">Onishchenko, Zhao, Konagahawatte, Kuruppuarachchi (2024), J. of Behavioral and Experimental Finance.</div>
+</section>
+
+<!-- 20 ─ NZX итоги -->
+<section class="slide s20" data-tr="push">
+  <div class="kick fl-l">Чем оборачивается якорь</div>
+  <h2 data-words style="margin-top:12px">Стратегия против якоря обогнала рынок в 9 раз</h2>
+  <div class="race">
+    <p class="a" style="--i:2">Стратегия «у максимума — купить, далеко от него — продать», акции с высокой долей частных инвесторов</p>
+    <div class="b gx" style="width:100%;background:#12264A;--dl:1.1s"><span data-count="558" data-dec="0" data-delay="1100">0</span>%</div>
+    <p class="a" style="--i:3">Рыночный портфель NZX за тот же период</p>
+    <div class="wrap"><div class="b gx" style="width:11.1%;background:#B7AFA2;--dl:1.3s"></div><b class="out"><span data-count="62" data-dec="0" data-delay="1300">0</span>%</b></div>
+  </div>
+  <div class="cards">
+    <div class="c a" style="--i:6"><b>2,73–2,84%</b><span>средняя доходность стратегии в месяц при удержании 3–9 месяцев</span></div>
+    <div class="c a" style="--i:7"><b>3,57%</b><span>в месяц с поправкой на риск — 6 месяцев, акции частных инвесторов</span></div>
+    <div class="fig a" style="--i:8"><img src="img/nzx-fig.jpg" alt="Fig. 1: накопленная доходность стратегии"><span>Рис. 1 из статьи: накопленная доходность, 2005–2018</span></div>
+  </div>
+</section>
+
+<!-- 21 ─ FOMO -->
+<section class="slide s21" data-tr="zoom">
+  <div class="feed fl-l">
+    <div class="top">Обсуждение GME · январь 2021</div>
+    <div class="msg" style="--i:0"><small>Алекс · 13 янв.</small>GME уже +57% за день, вы видели?</div>
+    <div class="msg" style="--i:1"><small>Марина · 22 янв.</small>За пару часов с 43 до 72 $</div>
+    <div class="msg me" style="--i:2"><small>Вы</small>Может, ещё не поздно зайти?..</div>
+    <div class="msg" style="--i:3"><small>Денис · 26 янв.</small>Все покупают. Не продавайте!</div>
+    <div class="msg" style="--i:4"><small>Алекс · 27 янв.</small>Закрылись на 347,51 $</div>
+    <div class="msg me" style="--i:5"><small>Вы</small>Покупаю. Опоздать страшнее.</div>
+  </div>
+  <div class="c">
+    <div class="kick fl-r">Ловушка 6 из 6</div>
+    <h2 data-words>Страх упустить выгоду</h2>
+    <p class="lead a" style="--i:3">Покупают не после анализа, а потому что цена растёт и другие уже заработали. Соцсети и новости разгоняют это чувство.</p>
+    <p class="lead a" style="--i:5;margin-top:14px"><b>GameStop, январь 2021:</b> акции массово обсуждают на Reddit в сообществе WallStreetBets — и массово покупают.</p>
+  </div>
+  <div class="gs a" style="--i:7"><img src="img/gamestop.jpg" alt="Магазин GameStop в Глен-Эллине, штат Иллинойс"><span>Магазин GameStop, Иллинойс. Фото: Wikimedia Commons</span></div>
+  <div class="tick a" style="--i:5">
+    <div class="tt"><b>GME</b><span>GameStop Corp. · NYSE</span></div>
+    <div class="px num"><span data-count="347.51" data-dec="2" data-delay="1300">0</span> $</div>
+    <div class="chg">▲ <span data-count="1642" data-dec="0" data-delay="1300">0</span>% с 12 января</div>
+    <svg id="s21spark" viewBox="0 0 300 120" preserveAspectRatio="none" aria-label="Цены закрытия GME, январь 2021"></svg>
+    <div class="ft"><span>12 янв.: 19,95 $</span><span>27 янв.: 347,51 $</span></div>
+    <p>Цена закрытия 27 января 2021 г. — данные SEC</p>
+  </div>
+</section>
+
+<!-- 22 ─ GME данные -->
+<section class="slide s22" data-tr="up">
+  <div class="kick fl-l">GameStop · данные SEC</div>
+  <h2 data-words style="margin-top:12px">За две недели — с 19,95 до 347,51 $</h2>
+  <svg id="s22c" viewBox="0 0 1200 560" aria-label="GME: цена закрытия и объём торгов, январь 2021"></svg>
+  <div class="src">SEC Staff Report (2021), с. 19; дневные объёмы — биржевые данные. Цены закрытия, $; объём, млн акций.</div>
+</section>
+
+<!-- 23 ─ SEC графики -->
+<section class="slide s23" data-tr="push">
+  <div class="kick fl-l">Как читать графики SEC</div>
+  <h2 data-words style="margin-top:12px;font-size:34px">Взлетели цена, сделки и число частных счетов</h2>
+  <div class="row3">
+    <div class="cd a" style="--i:3"><img src="img/sec-price.png" alt="GME Closing Prices, January 2021"><b><i>1</i>Цена закрытия</b><p>Почти месяц линия лежит у 20 $, с 22 января — вертикальный взлёт и пик 27-го. Затем откат 28-го и новый рост.</p></div>
+    <div class="cd a" style="--i:5"><img src="img/sec-vol.png" alt="GME Daily Dollar Volume and Trade Count"><b><i>2</i>Объём в $ и число сделок</b><p>Вырос не только курс: в дни пика долларовый объём и число сделок в разы выше начала месяца — в игру вошли новые деньги.</p></div>
+    <div class="cd a" style="--i:7"><img src="img/sec-acc.png" alt="Daily Count of Unique CAT Accounts Trading GME"><b><i>3</i>Уникальные счета</b><p>Столбики почти целиком красные — частные инвесторы. Институциональных счетов — тонкая зелёная полоска.</p></div>
+  </div>
+  <div class="not a" style="--i:10">Но дело не только в FOMO: свою роль сыграли короткие позиции и short squeeze, торговля опционами и особенности рыночной инфраструктуры.</div>
+  <div class="src">SEC (2021). Staff Report on Equity and Options Market Structure Conditions in Early 2021.</div>
+</section>
+
+<!-- 24 ─ Выводы -->
+<section class="slide s24" data-tr="zoom">
+  <div class="hd"><h2 data-words>Цены делают ожидания, а ожидания — люди</h2><span class="fade" style="--i:2">Мировой рынок: 151,94 трлн $ и шесть ловушек, у каждой — доказательство</span></div>
+  <div class="six">
+    <div class="a" style="--i:2;background:#E9DCC4;color:#2A1E14"><i>HERD · 1929</i><div><b>13 → 52</b><h3>Стадность</h3><span>групп из 100 с избыточной синхронностью</span></div></div>
+    <div class="a" style="--i:3;background:#0F4D36;color:#F1EBDA"><i>CTRL · 2017</i><div><b>−3,7 п.п.</b><h3>Иллюзия контроля</h3><span>результат у группы с данными</span></div></div>
+    <div class="a" style="--i:4;background:#0D4F5C;color:#EAF6F7"><i>DISP · 2012–2016</i><div><b>×1,82</b><h3>Диспозиция</h3><span>прибыльное продают охотнее убыточного</span></div></div>
+    <div class="a" style="--i:5;background:#F4F2EE;color:#181818"><i>CONF · 2001</i><div><b>12 из 13</b><h3>Подтверждение</h3><span>аналитиков Enron не советовали продавать</span></div></div>
+    <div class="a" style="--i:6;background:#12264A;color:#EAF0FA"><i>ANCR · 2005–2018</i><div><b>558% vs 62%</b><h3>Якорь</h3><span>52-недельный максимум влияет на доходность</span></div></div>
+    <div class="a" style="--i:7;background:#FF5A1F;color:#1C0C05"><i>FOMO · 2021</i><div><b>19,95 → 347,51</b><h3>FOMO</h3><span>долларов за акцию GME за две недели</span></div></div>
+  </div>
+</section>
+
+<!-- 25 ─ Источники -->
+<section class="slide s25" data-tr="up">
+  <div class="kick fl-l" style="color:#8A847A">Источники</div>
+  <ol class="fade" style="--i:1">
+    <li>UNCTAD, WFE. The Role of Stock Exchanges… (совместный доклад).</li>
+    <li>IOSCO. Objectives and Principles of Securities Regulation.</li>
+    <li>World Federation of Exchanges. Итоги рынка акций, 2025.</li>
+    <li>Federal Reserve Bank of New York, обзор 1929 (FRASER); Federal Reserve History: Stock Market Crash of 1929.</li>
+    <li>Rappoport P., White E. (1994). NBER WP 4627.</li>
+    <li>Havakhor T. et al. (2025). Management Science, doi 10.1287/mnsc.2021.01379.</li>
+    <li>Quispe-Torreblanca E. et al. (2024). Investor Logins and the Disposition Effect.</li>
+    <li>Brown P. et al. (2006). The Disposition Effect… (SIRCA).</li>
+    <li>Joint Committee on Taxation (2003). Report on Enron, JCS-3-03.</li>
+    <li>Onishchenko O. et al. (2024). Investor Heterogeneity and Anchoring-Induced Momentum.</li>
+    <li>SEC (2021). Staff Report on Equity and Options Market Structure Conditions in Early 2021.</li>
+  </ol>
+  <p class="cr fade" style="--i:3">Фото: Wikimedia Commons (общественное достояние / CC), материалы исследований. 3D-сцены — Blender. Графики построены по данным источников.</p>
+  <div class="thx"><img src="img/floor_modern.jpg" alt="Зал Нью-Йоркской фондовой биржи"><h2><span data-words>Спасибо!</span><span class="sub">Готовы ответить на вопросы</span></h2></div>
+</section>
+
+<div id="bar"></div>
+</div>
+<div id="ui"><button id="prev" aria-label="Назад">←</button><div class="cnt" id="count">1 / 25</div><button id="next" aria-label="Вперёд">→</button><button id="fs">⛶</button></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const fmt=(v,d)=>v.toFixed(d).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+
+/* ── лента на обложке ── */
+const tape=[['DJIA 1929','381,17','up'],['DJIA 1932','41,22 −89,2%','dn'],['WFE 2025','151,94 трлн $ +18,5%','up'],['ENRON','90,75 → 0,40 $','dn'],['GME','19,95 → 347,51 $','up'],['NZX','558% vs 62%','up'],['BARCLAYS','25,87% vs 14,25%','dn'],['YAHOO API','−9,7% торгов','dn']];
+const ti=tape.map(([a,b,c])=>`<span><b>${a}</b> <span class="${c}">${c=='up'?'▲':'▼'} ${b}</span></span>`).join('');
+$('#tape').innerHTML=ti+ti;
+
+/* ── слайд 2: сеть инвесторов вторичного рынка ── */
+{const pts=[[760,110],[880,200],[1010,120],[1130,210],[960,270],[1100,75]];let h='';
+ const lines=[[0,1],[1,2],[2,3],[1,4],[4,3],[2,5],[0,2]];
+ lines.forEach(([a,b],i)=>{h+=`<path class="draw" pathLength="1" style="--dl:${2.3+i*.08}s;--dur:.7s" d="M${pts[a]} L${pts[b]}" stroke="#1B1A17" stroke-width="2" stroke-dasharray="1" fill="none" opacity=".45"/>`});
+ h+=`<path class="draw" pathLength="1" style="--dl:2.1s;--dur:.6s" d="M622 155 L${pts[0]}" stroke="#1B1A17" stroke-width="2.5" fill="none"/>`;
+ pts.forEach((p,i)=>{h+=`<circle class="pin" style="--dl:${2.0+i*.1}s" cx="${p[0]}" cy="${p[1]}" r="24" fill="${i%2?'#1B1A17':'#E7DFCF'}" stroke="#1B1A17" stroke-width="2"/>`});
+ lines.forEach(([a,b],i)=>{h+=`<circle r="5" fill="#C9531E"><animateMotion dur="${1.8+i*.25}s" begin="${2.6+i*.2}s" repeatCount="indefinite" path="M${pts[a]} L${pts[b]} L${pts[a]}"/></circle>`});
+ document.getElementById('s2net').innerHTML=h;}
+
+/* ── слайд 5: карта бирж ── */
+{const s=$('#s5map');let h='';
+ for(let y=20;y<420;y+=22)for(let x=20;x<700;x+=22){const nx=x/720,ny=y/440;
+   // грубая маска материков
+   const land=(nx>.06&&nx<.33&&ny>.12&&ny<.52)||(nx>.2&&nx<.33&&ny>.52&&ny<.92)||(nx>.43&&nx<.57&&ny>.1&&ny<.42)||(nx>.45&&nx<.6&&ny>.42&&ny<.85)||(nx>.57&&nx<.93&&ny>.08&&ny<.5)||(nx>.78&&nx<.93&&ny>.66&&ny<.86)||(nx>.66&&nx<.75&&ny>.48&&ny<.62);
+   if(land)h+=`<circle cx="${x}" cy="${y}" r="3.2" fill="#0E3B2C" opacity=".22"/>`;}
+ const c={'Нью-Йорк':[190,150],'Лондон':[352,110],'Франкфурт':[385,122],'Мумбаи':[505,215],'Шанхай':[600,175],'Токио':[650,150],'Сидней':[640,345],'Окленд':[690,370]};
+ const k=Object.keys(c),L=[[0,1],[1,2],[0,4],[1,3],[3,4],[4,5],[5,6],[6,7],[2,5],[0,5]];
+ L.forEach(([a,b],i)=>{const[p,q]=[c[k[a]],c[k[b]]];const mx=(p[0]+q[0])/2,my=Math.min(p[1],q[1])-60-Math.abs(p[0]-q[0])*.12;
+   const d=`M${p} Q${mx},${my} ${q}`;
+   h+=`<path class="draw" pathLength="1" style="--dl:${1+i*.12}s;--dur:1s" d="${d}" stroke="#0E3B2C" stroke-width="1.6" fill="none" opacity=".55"/>`;
+   h+=`<circle r="4" fill="#E3342F"><animateMotion dur="${2.4+(i%4)*.5}s" begin="${2+i*.25}s" repeatCount="indefinite" path="${d}"/></circle>`;});
+ k.forEach((n,i)=>{const[x,y]=c[n];h+=`<g class="pin" style="--dl:${.8+i*.08}s"><circle cx="${x}" cy="${y}" r="7" fill="#0E3B2C"/><circle cx="${x}" cy="${y}" r="14" fill="none" stroke="#0E3B2C" stroke-width="1.5" opacity=".4"><animate attributeName="r" values="7;20;7" dur="2.6s" begin="${i*.3}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0;.5" dur="2.6s" begin="${i*.3}s" repeatCount="indefinite"/></circle><text x="${x+(n=='Франкфурт'?22:n=='Лондон'?-12:0)}" y="${y+(n=='Окленд'||n=='Сидней'||n=='Франкфурт'?26:-14)}" text-anchor="middle" font-family="Onest" font-weight="700" font-size="13" fill="#0E3B2C">${n}</text></g>`;});
+ s.innerHTML=h;}
+
+/* ── слайд 6: перекидное табло ── */
+const flaps=[...document.querySelectorAll('[data-flap]')];
+flaps.forEach(f=>f.innerHTML=[...f.dataset.flap].map(c=>`<span>${c}</span>`).join(''));
+const runFlaps=()=>{const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+ flaps.forEach((f,ri)=>[...f.children].forEach((sp,ci)=>{const fin=f.dataset.flap[ci];let n=0;const max=8+ri*3+ci*2;
+   sp.textContent=' ';clearInterval(sp._t);
+   setTimeout(()=>{sp._t=setInterval(()=>{n++;sp.textContent=n>=max?fin:A[Math.random()*A.length|0];if(n>=max)clearInterval(sp._t)},55)},700);}));};
+
+/* ── слайд 7: каскад стрелок ── */
+$('#casc').innerHTML=[0,140,-120,60,-160,100,-60,170,-100].map((r,i)=>`<i><svg viewBox="0 0 20 20" style="--r0:${i?r:0}deg;--i:${i}"><path d="M3 10h12M10 4l6 6-6 6" stroke="#fff" stroke-width="2.6" fill="none"/></svg></i>`).join('');
+
+/* ── универсальный линейный график ── */
+function chart(svg,o){
+ const{W,H,pad,xs,ys,pts,col}=o;const X=v=>pad[3]+(v-xs[0])/(xs[1]-xs[0])*(W-pad[1]-pad[3]),Y=v=>H-pad[2]-(v-ys[0])/(ys[1]-ys[0])*(H-pad[0]-pad[2]);
+ return{X,Y,path:pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ')};}
+
+/* ── слайд 8: Доу Джонс ── */
+{const pts=[[1921.6,64],[1922.5,95],[1923.3,102],[1923.8,88],[1924.5,100],[1925.0,121],[1925.9,157],[1926.3,136],[1926.9,157],[1927.5,170],[1927.99,200],[1928.5,212],[1928.99,300],[1929.4,297],[1929.67,381.17],[1929.82,299],[1929.83,260],[1929.87,199],[1930.3,294],[1930.5,226],[1930.99,165],[1931.2,190],[1931.5,150],[1931.99,78],[1932.3,72],[1932.52,41.22],[1932.7,76]];
+ const g=chart(null,{W:820,H:450,pad:[30,30,40,56],xs:[1921,1933],ys:[0,420],pts});let h='';
+ [0,100,200,300,400].forEach(v=>h+=`<line x1="56" x2="790" y1="${g.Y(v)}" y2="${g.Y(v)}" stroke="#191612" stroke-opacity=".12"/><text x="48" y="${g.Y(v)+4}" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#191612" opacity=".6">${v}</text>`);
+ for(let y=1922;y<=1932;y+=2)h+=`<text x="${g.X(y)}" y="432" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#191612" opacity=".6">${y}</text>`;
+ h+=`<path d="${g.path} L${g.X(1932.7)} ${g.Y(0)} L${g.X(1921.6)} ${g.Y(0)}Z" fill="#191612" opacity=".06" class="fade" style="--i:14"/>`;
+ h+=`<path class="draw" pathLength="1" style="--dl:1s;--dur:2.6s" d="${g.path}" stroke="#B3221B" stroke-width="3.2" fill="none" stroke-linejoin="round"/>`;
+ const ann=[[1921.6,64,'63 · авг 1921',14,-14,1.2],[1929.67,381.17,'381,17 · 3 сен 1929',-150,-6,2.6],[1929.85,250,'28–29 окт: −13% и −12%',18,10,3.0],[1932.52,41.22,'41,22 · 8 июл 1932',-170,8,3.5]];
+ ann.forEach(([x,y,t,dx,dy,dl])=>{h+=`<g class="pin" style="--dl:${dl}s"><circle cx="${g.X(x)}" cy="${g.Y(y)}" r="6" fill="#191612"/><text x="${g.X(x)+dx}" y="${g.Y(y)+dy}" font-family="Playfair Display" font-weight="700" font-size="17" fill="#191612">${t}</text></g>`});
+ $('#s8c').innerHTML=h;}
+
+/* ── слайд 9: столбики Раппопорт–Уайт ── */
+{const v=[['1920–1926',13],['1927–1930',21],['1931–1934',52]];const Y=x=>360-x/60*320;let h='';
+ v.forEach(([l,n],i)=>{const x=40+i*185;h+=`<rect class="gy" style="--i:${i};--dl:1.1s" x="${x}" y="${Y(n)}" width="140" height="${360-Y(n)}" rx="10" fill="${i==2?'#FFFFFF':'#F2A49B'}"/><text class="pin" style="--dl:${1.6+i*.15}s" x="${x+70}" y="${Y(n)-14}" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="${i==2?46:34}" fill="#fff">${n}</text><text x="${x+70}" y="392" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFD9D2">${l}</text>`});
+ h+=`<line x1="30" x2="690" y1="360" y2="360" stroke="#fff" stroke-width="2"/>`;
+ h+=`<path class="draw" pathLength="1" style="--dl:2.2s;--dur:1s" d="M30 ${Y(8)} H690" stroke="#FFD54A" stroke-width="3" stroke-dasharray="1" fill="none"/>`;
+ h+=`<path d="M30 ${Y(8)} H690" stroke="#7E1416" stroke-width="3.4" stroke-dasharray="10 8" fill="none" class="fade" style="--i:24"/>`;
+ h+=`<text class="fade" style="--i:24" x="592" y="${Y(8)-22}" font-family="Onest" font-weight="700" font-size="14" fill="#FFD54A">порог:</text><text class="fade" style="--i:24" x="592" y="${Y(8)-5}" font-family="Onest" font-weight="700" font-size="14" fill="#FFD54A">8 групп (1%)</text>`;
+ $('#s9c').innerHTML=h;}
+
+/* ── слайд 11: slope chart Yahoo ── */
+{const Y=v=>470-(v-.04)/.09*400;let h='';
+ h+=`<text x="150" y="40" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#1C1A12">МЕСЯЦ ДО</text><text x="560" y="40" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#1C1A12">МЕСЯЦ ПОСЛЕ</text>`;
+ h+=`<line x1="150" x2="150" y1="60" y2="500" stroke="#1C1A12" stroke-opacity=".25" stroke-width="2"/><line x1="560" x2="560" y1="60" y2="500" stroke="#1C1A12" stroke-opacity=".25" stroke-width="2"/>`;
+ h+=`<path class="draw" pathLength="1" style="--dl:1.4s;--dur:1.4s" d="M150 ${Y(.113)} L560 ${Y(.102)}" stroke="#C3261F" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+ h+=`<path class="draw" pathLength="1" style="--dl:1.7s;--dur:1.4s" d="M150 ${Y(.059)} L560 ${Y(.059)}" stroke="#1C1A12" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+ [[150,.113,'0,113%','#C3261F',1.3],[560,.102,'0,102%','#C3261F',2.7],[150,.059,'0,059%','#1C1A12',1.5],[560,.059,'0,059%','#1C1A12',3]].forEach(([x,v,t,c,dl],i)=>{
+  h+=`<g class="pin" style="--dl:${dl}s"><circle cx="${x}" cy="${Y(v)}" r="11" fill="${c}"/><text x="${x+(x<300?-22:22)}" y="${Y(v)+8}" text-anchor="${x<300?'end':'start'}" font-family="Unbounded" font-weight="800" font-size="24" fill="${c}">${t}</text></g>`});
+ h+=`<g class="pin" style="--dl:3.1s"><rect x="290" y="${Y(.108)-80}" width="140" height="54" rx="27" fill="#C3261F"/><text x="360" y="${Y(.108)-45}" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="24" fill="#fff">−9,7%</text></g>`;
+ h+=`<text class="fade" style="--i:12" x="355" y="${Y(.108)+44}" text-anchor="middle" font-family="Onest" font-weight="700" font-size="16" fill="#C3261F">акции, популярные у частных инвесторов</text>`;
+ h+=`<text class="fade" style="--i:14" x="355" y="${Y(.059)+38}" text-anchor="middle" font-family="Onest" font-weight="700" font-size="16" fill="#1C1A12">остальные акции — без изменений</text>`;
+ h+=`<text class="fade" style="--i:16" x="355" y="535" text-anchor="middle" font-family="Onest" font-size="14" fill="#1C1A12" opacity=".8">разница значима на уровне 1%</text>`;
+ $('#s11c').innerHTML=h;}
+
+/* ── слайд 15: монеты-сравнение ── */
+{const pile=(id,n)=>{const full=Math.floor(n),part=n-full;let h='';for(let k=0;k<full;k++)h+=`<i style="--k:${k}"></i>`;if(part>0)h+=`<i class="p" style="--k:${full}"></i>`;document.getElementById(id).innerHTML=h};
+ pile('pileA',5.25);pile('pileB',1.25);}
+/* ── слайд 12: 282 точки ── */
+$('#dots').innerHTML=Array.from({length:282},(_,k)=>`<i class="${k%2?'':'e'}" style="--k:${k}"></i>`).join('');
+
+/* ── слайд 17: Enron ── */
+{const pts=[[0,88],[.3,90.75],[1,84],[2,78],[3,72],[4,83],[4.6,80],[5,76],[6,68],[7,60],[8,56],[9,48],[10,50],[11,44],[12,37],[13,33],[14,26],[14.6,15],[15,9],[15.5,1.0],[16,0.5],[17,0.6]];
+ const g=chart(null,{W:720,H:440,pad:[20,20,40,50],xs:[0,17],ys:[0,100],pts});let h='';
+ [0,25,50,75,100].forEach(v=>h+=`<line x1="50" x2="700" y1="${g.Y(v)}" y2="${g.Y(v)}" stroke="#181818" stroke-opacity=".1"/><text x="42" y="${g.Y(v)+4}" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#181818" opacity=".55">${v}$</text>`);
+ [['авг 2000',0],['янв 2001',5],['июн 2001',10],['ноя 2001',15]].forEach(([t,x])=>h+=`<text x="${g.X(x)}" y="424" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#181818" opacity=".6">${t}</text>`);
+ h+=`<path d="${g.path} L${g.X(17)} ${g.Y(0)} L${g.X(0)} ${g.Y(0)}Z" fill="#E3342F" opacity=".08" class="fade" style="--i:16"/>`;
+ h+=`<path class="draw" pathLength="1" style="--dl:1s;--dur:2.4s" d="${g.path}" stroke="#E3342F" stroke-width="3.4" fill="none" stroke-linejoin="round"/>`;
+ h+=`<g class="pin" style="--dl:1.3s"><circle cx="${g.X(.3)}" cy="${g.Y(90.75)}" r="7" fill="#181818"/><text x="${g.X(.3)+16}" y="${g.Y(90.75)-6}" font-family="Unbounded" font-weight="800" font-size="20" fill="#181818">90,75 $ · максимум 2000</text></g>`;
+ h+=`<g class="pin" style="--dl:3.4s"><circle cx="${g.X(16)}" cy="${g.Y(.5)}" r="7" fill="#181818"/><text x="${g.X(14.4)-8}" y="${g.Y(4)}" text-anchor="end" font-family="Unbounded" font-weight="800" font-size="18" fill="#E3342F">0,40–0,60 $ · конец ноября</text></g>`;
+ $('#s17c').innerHTML=h;
+ const cards=[...Array(6).fill(['sb','STRONG<br>BUY']),...Array(6).fill(['hd','HOLD']),['sl','SELL']];
+ $('#anl').innerHTML=cards.map(([c,t],i)=>`<div class="card ${c}" style="--i:${i}">${t}</div>`).join('');}
+
+/* ── слайд 19: пример якоря ── */
+{const pts=[[0,62],[1,74],[2,88],[3,100],[4,92],[5,80],[6,70],[7,76],[8,85],[9,93],[10,99]];
+ const g=chart(null,{W:790,H:400,pad:[96,60,40,200],xs:[0,10],ys:[50,105],pts});let h='';
+ h+=`<line x1="${g.X(0)}" x2="${g.X(10)}" y1="${g.Y(50)}" y2="${g.Y(50)}" stroke="#0E2233" stroke-opacity=".3"/>`;
+ h+=`<path class="draw" pathLength="1" style="--dl:1.2s;--dur:1s" d="M${g.X(3)} ${g.Y(100)} H${g.X(10)+30}" stroke="#12264A" stroke-width="2.5" stroke-dasharray="1" fill="none"/>`;
+ h+=`<path d="M${g.X(3)} ${g.Y(100)} H${g.X(10)+30}" stroke="#DDEBF4" stroke-width="3" stroke-dasharray="4 7" fill="none" class="fade" style="--i:14"/>`;
+ h+=`<text class="fade" style="--i:12" x="${g.X(3)-16}" y="${g.Y(100)+5}" text-anchor="end" font-family="Onest" font-weight="700" font-size="15" fill="#12264A">52-нед. максимум</text>`;
+ h+=`<path class="draw" pathLength="1" style="--dl:1s;--dur:2.6s" d="${g.path}" stroke="#0E2233" stroke-width="4" fill="none" stroke-linejoin="round"/>`;
+ h+=`<g class="pin" style="--dl:1.9s"><circle cx="${g.X(3)}" cy="${g.Y(100)}" r="8" fill="#12264A"/><text x="${g.X(3)}" y="${g.Y(100)-18}" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="17" fill="#12264A">100 $</text></g>`;
+ h+=`<g class="pin" style="--dl:2.6s"><circle cx="${g.X(6)}" cy="${g.Y(70)}" r="8" fill="#E3342F"/><text x="${g.X(6)}" y="${g.Y(70)+32}" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="17" fill="#E3342F">70 $</text></g>`;
+ h+=`<g class="pin" style="--dl:3.6s"><circle cx="${g.X(10)}" cy="${g.Y(99)}" r="9" fill="#FF8A3D"/><path d="M${g.X(10)-40} 62 L${g.X(10)-6} ${g.Y(99)-10}" stroke="#0E2233" stroke-width="2"/><rect x="${g.X(10)-260}" y="4" width="300" height="62" rx="14" fill="#0E2233"/><text x="${g.X(10)-110}" y="30" text-anchor="middle" font-family="Onest" font-weight="700" font-size="16" fill="#fff">«Почти 100 — пора продавать»</text><text x="${g.X(10)-110}" y="52" text-anchor="middle" font-family="Onest" font-size="13" fill="#A9C3D8">хотя максимум ≠ переоценённость</text></g>`;
+ $('#s19c').innerHTML=h;}
+
+/* ── слайд 22: GME ── */
+{const d=['4','5','6','7','8','11','12','13','14','15','19','20','21','22','25','26','27','28','29'];
+ const px=[17.25,17.37,18.36,18.08,17.69,19.94,19.95,31.40,39.91,35.50,39.36,39.12,43.03,65.01,76.79,147.98,347.51,193.60,325.00];
+ const vol=[10.0,4.96,6.95,6.16,6.10,14.9,7.06,144.5,93.7,46.9,74.7,33.5,56.2,197.2,177.9,178.6,93.4,58.8,50.6];
+ const W=1200,L=70,R=1130,step=(R-L)/(d.length-1),X=i=>L+i*step,Yp=v=>330-v/500*300,Yv=v=>530-v/200*140;let h='';
+ [0,100,200,300,400,500].forEach(v=>h+=`<line x1="${L-20}" x2="${R+20}" y1="${Yp(v)}" y2="${Yp(v)}" stroke="#fff" stroke-opacity=".07"/><text x="${L-28}" y="${Yp(v)+4}" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#8C9099">${v}$</text>`);
+ h+=`<text x="${L-28}" y="${Yv(200)+4}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#8C9099">200 млн</text><line x1="${L-20}" x2="${R+20}" y1="${Yv(0)}" y2="${Yv(0)}" stroke="#fff" stroke-opacity=".2"/>`;
+ vol.forEach((v,i)=>{const hl=i==6||i==7;h+=`<rect class="gy" style="--i:${i};--dl:2.2s" x="${X(i)-17}" y="${Yv(v)}" width="34" height="${Yv(0)-Yv(v)}" rx="4" fill="${i==7?'#FF8A5B':(i==6?'#ECEDEF':'#3A3E47')}"/>`;
+   h+=`<text x="${X(i)}" y="552" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="${hl?'#ECEDEF':'#6E737D'}">${d[i]}</text>`;});
+ h+=`<g class="pin" style="--dl:3.4s"><text x="${X(7)+26}" y="${Yv(144.5)+4}" font-family="Onest" font-weight="700" font-size="15" fill="#FF8A5B">13 янв: ≈144 млн акций</text><text x="${X(6)-24}" y="${Yv(7.06)-10}" text-anchor="end" font-family="Onest" font-weight="700" font-size="14" fill="#ECEDEF">12 янв: ≈7 млн</text></g>`;
+ h+=`<path class="fade" style="--i:30" d="M${X(7)} ${Yv(100)} H${X(18)}" stroke="#FF8A5B" stroke-width="2" stroke-dasharray="6 6"/><text class="fade" style="--i:30" x="${X(18)}" y="${Yv(100)-8}" text-anchor="end" font-family="Onest" font-weight="600" font-size="13" fill="#FF8A5B">среднее 13–29 янв ≈100 млн</text>`;
+ const path=px.map((v,i)=>(i?'L':'M')+X(i)+' '+Yp(v)).join(' ');
+ h+=`<path d="${path} L${X(18)} ${Yp(0)} L${X(0)} ${Yp(0)}Z" fill="#2FBF71" opacity=".1" class="fade" style="--i:20"/>`;
+ h+=`<path class="draw" pathLength="1" style="--dl:1s;--dur:2.2s" d="${path}" stroke="#2FBF71" stroke-width="4" fill="none" stroke-linejoin="round"/>`;
+ h+=`<line class="pin" style="--dl:3.2s" x1="${X(17)}" x2="${X(17)}" y1="${Yp(483)}" y2="${Yp(193.6)}" stroke="#FFD54A" stroke-width="3" stroke-dasharray="4 4"/>`;
+ const ann=[[6,19.95,'12 янв · 19,95 $',-10,-20,'end'],[7,31.40,'13 янв · 31,40 $',-6,-34,'end'],[13,65.01,'22 янв · 43 → 72 $ за часы',0,-58,'end'],[16,347.51,'27 янв · 347,51 $',-16,-6,'end'],[17,483,'28 янв · до 483 $ внутри дня',-14,0,'end']];
+ ann.forEach(([i,v,t,dx,dy,an],k)=>{h+=`<g class="pin" style="--dl:${1.6+k*.35}s"><circle cx="${X(i)}" cy="${Yp(v)}" r="6.5" fill="${i==17?'#FFD54A':'#2FBF71'}" stroke="#0F1115" stroke-width="2"/><text x="${X(i)+dx}" y="${Yp(v)+dy}" text-anchor="${an}" font-family="Onest" font-weight="700" font-size="16" fill="#ECEDEF">${t}</text></g>`});
+ $('#s22c').innerHTML=h;}
+
+/* ── слайд 18: изолинии морской карты ── */
+{let h='';for(let k=0;k<9;k++){let d='';for(let x=-20;x<=1300;x+=20){const y=80+k*75+Math.sin(x/170+k)*26+Math.sin(x/61+k*2)*8;d+=(x<-10?'M':'L')+x+' '+y.toFixed(1)+' '}
+ h+=`<path d="${d}" stroke="#9DB8E6" stroke-width="1.2" fill="none"/>`;if(k%2)h+=`<text x="${120+k*110}" y="${74+k*75}" font-family="Onest" font-style="italic" font-size="13" fill="#9DB8E6">${(k+1)*5}</text>`}
+ document.getElementById('s18bg').innerHTML=h;}
+/* ── слайд 21: спарклайн GME ── */
+{const px=[17.25,17.37,18.36,18.08,17.69,19.94,19.95,31.40,39.91,35.50,39.36,39.12,43.03,65.01,76.79,147.98,347.51];
+ const X=i=>i*300/(px.length-1),Y=v=>115-v/350*110;const d=px.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+ document.getElementById('s21spark').innerHTML=`<path d="${d} L300 120 L0 120Z" fill="#6FE3A5" opacity=".12" class="fade" style="--i:14"/><path class="draw" pathLength="1" style="--dl:1.3s;--dur:1.6s" d="${d}" stroke="#6FE3A5" stroke-width="3" fill="none" stroke-linejoin="round"/>`;}
+/* ── движок ── */
+const vp=$('#vp'),slides=[...document.querySelectorAll('.slide')];
+slides.forEach((s,i)=>{s.insertAdjacentHTML('beforeend',`<div class="grain"></div><div class="pg">${String(i+1).padStart(2,'0')} / ${slides.length}</div>`)});
+const fit=()=>{const k=Math.min(innerWidth/1280,innerHeight/720);vp.style.transform=`scale(${k})`};addEventListener('resize',fit);fit();
+document.querySelectorAll('[data-words]').forEach(el=>{let i=0;const walk=n=>[...n.childNodes].forEach(c=>{
+ if(c.nodeType===3){const fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){fr.append(' ');return}
+  const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;s.style.setProperty('--wi',i++);w.append(s);fr.append(w)});c.replaceWith(fr)}
+ else if(c.nodeType===1)walk(c)});walk(el)});
+const counters=[...document.querySelectorAll('[data-count]')];
+const runCount=s=>s.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),dl=+(el.dataset.delay||600),dur=1500;
+ el.textContent=fmt(0,dec);clearTimeout(el._t);cancelAnimationFrame(el._r);
+ el._t=setTimeout(()=>{const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);el.textContent=fmt(to*e,dec);if(k<1)el._r=requestAnimationFrame(tick)};el._r=requestAnimationFrame(tick)},dl)});
+let cur=-1,busy=false,objRun=0;
+const go=(n,x,y)=>{if(busy||n<0||n>=slides.length||n===cur)return;busy=true;
+ const prev=slides[cur],next=slides[n];let tr=next.dataset.tr||'push';if(tr==='push'&&n<cur)tr='back';
+ next.style.setProperty('--cx',(x??640)/12.8+'%');next.style.setProperty('--cy',(y??360)/7.2+'%');
+ slides.forEach(s=>s.className=s.className.replace(/\b(on|leaving|t-\w+)\b/g,'').trim());
+ if(prev)prev.classList.add('leaving','t-'+tr);void next.offsetWidth;next.classList.add('on','t-'+tr);
+ slides.forEach(s=>{if(s!==next)s.querySelectorAll('video').forEach(v=>v.pause())});
+ objRun=(objRun||0)+1;slides.forEach(s=>{if(s!==next)s.querySelectorAll('img.obj').forEach(i=>i.removeAttribute('src'))});
+ next.querySelectorAll('img.obj').forEach(i=>{const u=i.dataset.obj+'?r='+objRun;setTimeout(()=>{i.src=u},450)});
+ next.querySelectorAll('svg').forEach(s=>s.setCurrentTime&&s.setCurrentTime(0));
+ runCount(next);if(next.querySelector('[data-flap]'))runFlaps();
+ cur=n;$('#count').textContent=`${n+1} / ${slides.length}`;$('#bar').style.width=`${(n+1)/slides.length*100}%`;
+ history.replaceState(null,'','#'+(n+1));
+ setTimeout(()=>{if(prev)prev.classList.remove('leaving','t-'+tr);busy=false},980)};
+const rel=(d,e)=>{const r=vp.getBoundingClientRect();go(cur+d,e?(e.clientX-r.left)/r.width*1280:undefined,e?(e.clientY-r.top)/r.height*720:undefined)};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();rel(1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();rel(-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+ else if(e.key.toLowerCase()==='f')fs();else if(e.key.toLowerCase()==='l')document.body.classList.toggle('lite')});
+vp.addEventListener('click',e=>rel(e.clientX<innerWidth*.25?-1:1,e));
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)rel(dx<0?1:-1);tx=null});
+const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('#prev').onclick=()=>rel(-1);$('#next').onclick=()=>rel(1);$('#fs').onclick=fs;
+go(Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1)));
+}
+</script>
+</body>
+</html>
