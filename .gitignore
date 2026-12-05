@@ -1,2 +1,3 @@
 transcripts/
 web-agent-out/
+__pycache__/
