@@ -415,10 +415,13 @@ class Canvas:
 
 def composite(layer, mask, color, mode="normal"):
     """Кладёт цвет с маской покрытия на слой (премультиплицированный RGBA)."""
-    rgb, A = layer
     a = np.clip(mask, 0, 1)
-    if not a.any():
+    rows, cols = np.flatnonzero(a.any(1)), np.flatnonzero(a.any(0))
+    if not len(rows):
         return
+    ys = slice(rows[0], rows[-1] + 1)
+    xs = slice(cols[0], cols[-1] + 1)
+    rgb, A, a = layer[0][ys, xs], layer[1][ys, xs], a[ys, xs]
     col = np.asarray(color)
     if mode == "multiply":
         rgb[:] = col * a[..., None] * (1 - A[..., None]) + rgb * (1 - a[..., None]) + a[..., None] * col * rgb
@@ -665,8 +668,46 @@ def load_scene(path):
     return scene
 
 
+def replace_ids(ops, repl, used):
+    """Заменяет операции с теми же id (в том числе внутри групп)."""
+    out = []
+    for op in ops:
+        if op.get("id") in repl:
+            used.add(op["id"])
+            new = repl[op["id"]]
+            if new is not None:
+                out.append(new)
+        elif "ops" in op:
+            out.append(dict(op, ops=replace_ids(op["ops"], repl, used)))
+        else:
+            out.append(op)
+    return out
+
+
+def raw_key(scene, name, stack=()):
+    """Ключ — список операций или {"from": другой ключ, "set": [...], "add": [...], "remove": [id]}."""
+    if name in stack:
+        fail(f"ключи ссылаются друг на друга по кругу: {' → '.join(stack + (name,))}")
+    v = scene["keys"].get(name)
+    if v is None:
+        fail(f"ключа {name!r} нет в keys")
+    if isinstance(v, list):
+        return v
+    ops = copy.deepcopy(raw_key(scene, v["from"], stack + (name,)))
+    repl = {op["id"]: op for op in v.get("set", [])}
+    if any("id" not in op for op in v.get("set", [])):
+        fail(f"ключ {name!r}: у каждой операции в set нужен id")
+    repl.update({i: None for i in v.get("remove", [])})
+    used = set()
+    ops = replace_ids(ops, repl, used)
+    missing = set(repl) - used
+    if missing:
+        fail(f"ключ {name!r}: в {v['from']!r} нет id {', '.join(sorted(missing))}")
+    return ops + v.get("add", [])
+
+
 def compiled_keys(scene):
-    return {k: compile_ops(v, scene) for k, v in scene["keys"].items()}
+    return {k: compile_ops(raw_key(scene, k), scene) for k in scene["keys"]}
 
 
 def timeline(scene, keys):
