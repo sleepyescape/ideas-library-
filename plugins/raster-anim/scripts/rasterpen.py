@@ -344,7 +344,7 @@ def lerp_ops(A, B, t):
     return out
 
 
-def flatten(ops, M=None, sc=1.0, opacity=1.0, out=None):
+def flatten(ops, M=None, sc=1.0, opacity=1.0, out=None, clip=None):
     """Раскрывает группы: применяет сдвиг/поворот/масштаб, получает плоский список мазков."""
     if out is None:
         out = []
@@ -362,7 +362,8 @@ def flatten(ops, M=None, sc=1.0, opacity=1.0, out=None):
                  @ np.array([[math.cos(r), -math.sin(r), 0], [math.sin(r), math.cos(r), 0], [0, 0, 1]])
                  @ np.diag([sx * fx, sy, 1])
                  @ np.array([[1, 0, -pv[0]], [0, 1, -pv[1]], [0, 0, 1]]))
-            flatten(op["ops"], M @ L, sc * math.sqrt(abs(sx * sy)), opacity * op.get("opacity", 1.0), out)
+            flatten(op["ops"], M @ L, sc * math.sqrt(abs(sx * sy)), opacity * op.get("opacity", 1.0), out,
+                    op.get("clip", clip))
             continue
         o = dict(op)
         if "P" in o:
@@ -374,6 +375,8 @@ def flatten(ops, M=None, sc=1.0, opacity=1.0, out=None):
                 o[k] = o[k] * sc
         o["_scale"] = sc
         o["opacity"] = o.get("opacity", 1.0) * opacity
+        if clip is not None and "clip" not in o:
+            o["clip"] = clip
         out.append(o)
     return out
 
@@ -423,6 +426,8 @@ def composite(layer, mask, color, mode="normal"):
     xs = slice(cols[0], cols[-1] + 1)
     rgb, A, a = layer[0][ys, xs], layer[1][ys, xs], a[ys, xs]
     col = np.asarray(color)
+    if col.ndim == 3:  # цвет по пикселям (градиент)
+        col = col[ys, xs]
     if mode == "multiply":
         rgb[:] = col * a[..., None] * (1 - A[..., None]) + rgb * (1 - a[..., None]) + a[..., None] * col * rgb
     else:
@@ -516,12 +521,22 @@ def stroke_mask(cv, P, op, rng, closed):
 
 
 def poly_mask(cv, subs, aa=2):
-    img = Image.new("L", (cv.W * aa, cv.H * aa), 0)
+    """Заливка многоугольников со сглаживанием; рисуется только в их рамке — мелкие формы быстрые."""
+    m = np.zeros((cv.H, cv.W))
+    subs = [P for P, _ in subs if len(P) >= 3]
+    if not subs:
+        return m
+    allp = np.vstack(subs)
+    x0, y0 = max(0, int(math.floor(allp[:, 0].min())) - 2), max(0, int(math.floor(allp[:, 1].min())) - 2)
+    x1, y1 = min(cv.W, int(math.ceil(allp[:, 0].max())) + 2), min(cv.H, int(math.ceil(allp[:, 1].max())) + 2)
+    if x1 <= x0 or y1 <= y0:
+        return m
+    img = Image.new("L", ((x1 - x0) * aa, (y1 - y0) * aa), 0)
     d = ImageDraw.Draw(img)
-    for P, _ in subs:
-        if len(P) >= 3:
-            d.polygon([tuple(p) for p in P * aa], fill=255)
-    return np.asarray(img.resize((cv.W, cv.H), Image.BOX), float) / 255
+    for P in subs:
+        d.polygon([tuple(p) for p in (P - (x0, y0)) * aa], fill=255)
+    m[y0:y1, x0:x1] = np.asarray(img.resize((x1 - x0, y1 - y0), Image.BOX), float) / 255
+    return m
 
 
 # ------------------------------------------------------------------ заливка ведром
@@ -614,12 +629,17 @@ def draw_ops(cv, ops, seed, base_rgb):
             fail(f"слой {op.get('layer')!r} не существует; есть: {', '.join(LAYERS)}")
         color = op.get("color", parse_color(cv.palette.get("ink", "#1d1b1a"), cv.palette))
         opacity = op.get("opacity", 1.0)
+        clipm = clip_mask(cv, op)
+        if clipm is not None:
+            opacity = clipm * opacity
         if kind in ("stroke", "erase"):
             for P, closed in op.get("P", []):
                 m, box = stroke_mask(cv, P, op, rng, closed)
                 if m is None:
                     continue
                 x0, y0, x1, y1 = box
+                if clipm is not None:
+                    m = m * clipm[y0:y1, x0:x1]
                 if kind == "erase":
                     rgb, A = lay
                     k = 1 - np.clip(m, 0, 1)
@@ -627,26 +647,93 @@ def draw_ops(cv, ops, seed, base_rgb):
                     A[y0:y1, x0:x1] *= k
                     continue
                 sub = [lay[0][y0:y1, x0:x1], lay[1][y0:y1, x0:x1]]
-                composite(sub, m * opacity, color, op.get("blend", "normal"))
+                composite(sub, m * op.get("opacity", 1.0), color, op.get("blend", "normal"))
         elif kind == "shape":
             subs = op.get("P", [])
             if op.get("wobble", 0):
                 subs = [(wobble_pts(resample(P, step=2)[0], op["wobble"], rng, True), True) for P, _ in subs]
             sc_subs = [(P * cv.scale, c) for P, c in subs]
             composite(lay, poly_mask(cv, sc_subs) * opacity, color, op.get("blend", "normal"))
+        elif kind == "gradient":
+            subs = op.get("P") or [(np.array([[0, 0], [cv.W, 0], [cv.W, cv.H], [0, cv.H]], float) / cv.scale, True)]
+            m = poly_mask(cv, [(P * cv.scale, c) for P, c in subs])
+            composite(lay, m * opacity, gradient_colors(cv, op, subs), op.get("blend", "normal"))
+        elif kind == "text":
+            composite(lay, text_mask(cv, op) * opacity, color, op.get("blend", "normal"))
         elif kind == "fill":
             m = bucket_mask(cv, layers["ink"][1], op)
             if m is not None:
                 composite(lay, m * opacity, color, op.get("blend", "normal"))
         elif kind == "wash":
             m = wash_mask(cv, op.get("P", []), op, rng)
-            composite(lay, m * op.get("opacity", 0.6), color, op.get("blend", "multiply"))
+            composite(lay, m * op.get("opacity", 0.6) * (1 if clipm is None else clipm), color,
+                      op.get("blend", "multiply"))
         else:
-            fail(f"неизвестная операция {kind!r}; есть stroke, fill, shape, wash, erase, group, use")
+            fail(f"неизвестная операция {kind!r}; есть stroke, fill, shape, wash, gradient, text, erase, group, use")
     rgb = base_rgb.copy()
     for k in LAYERS:
         rgb = over(rgb, layers[k])
     return rgb
+
+
+def clip_mask(cv, op):
+    """clip: [x, y, w, h] в координатах кадра — рисовать только внутри рамки (у группы — для всех внутри)."""
+    c = op.get("clip")
+    if c is None:
+        return None
+    x, y, w, h = (v * cv.scale for v in c)
+    m = np.zeros((cv.H, cv.W))
+    m[max(0, int(y)):max(0, int(y + h)), max(0, int(x)):max(0, int(x + w))] = 1
+    return m
+
+
+def gradient_colors(cv, op, subs):
+    """Цвета градиента по пикселям: colors — список цветов, angle — 0 сверху вниз, 90 слева направо."""
+    cols = op.get("colors")
+    if not cols or len(cols) < 2:
+        fail("у gradient нужен список colors минимум из двух цветов")
+    cols = np.array([parse_color(c, cv.palette) for c in cols])
+    allp = np.vstack([P for P, _ in subs]) * cv.scale
+    a = math.radians(op.get("angle", 0))
+    d = np.array([math.sin(a), math.cos(a)])
+    proj = allp @ d
+    lo, hi = proj.min(), proj.max()
+    if "span" in op:  # общий отрезок градиента для нескольких форм (полосы на фоне неба)
+        lo, hi = op["span"][0] * cv.scale, op["span"][1] * cv.scale
+    yy, xx = np.mgrid[0:cv.H, 0:cv.W]
+    t = np.clip(((xx + 0.5) * d[0] + (yy + 0.5) * d[1] - lo) / max(hi - lo, 1e-6), 0, 1)
+    stops = np.asarray(op.get("stops", np.linspace(0, 1, len(cols))), float)
+    if op.get("bands"):  # ретро-полосы вместо плавного перехода
+        t = np.floor(t * op["bands"]) / max(op["bands"] - 1, 1)
+    out = np.stack([np.interp(t, stops, cols[:, k]) for k in range(3)], -1)
+    return out
+
+
+FONT_FILES = {
+    "regular": ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "C:/Windows/Fonts/arial.ttf",
+                "/System/Library/Fonts/Supplemental/Arial.ttf"],
+    "bold": ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf",
+             "/System/Library/Fonts/Supplemental/Arial Bold.ttf"],
+    "condensed": ["/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf",
+                  "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf"],
+    "serif": ["/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "C:/Windows/Fonts/georgiab.ttf"],
+}
+
+
+def text_mask(cv, op):
+    """Надпись: text, at [x,y] (левый верх; anchor "mm" — центр), size, font, rot, spacing."""
+    sc = cv.scale
+    name = op.get("font", "bold")
+    path = next((p for p in FONT_FILES.get(name, [name]) if Path(p).exists()), None)
+    f = ImageFont.truetype(path, max(4, int(op.get("size", 32) * sc))) if path else ImageFont.load_default()
+    img = Image.new("L", (cv.W, cv.H), 0)
+    d = ImageDraw.Draw(img)
+    x, y = op.get("at", [0, 0])
+    d.multiline_text((x * sc, y * sc), str(op.get("text", "")), font=f, fill=255, anchor=op.get("anchor", "la"),
+                     spacing=int(op.get("spacing", 6) * sc), align=op.get("align", "left"))
+    if op.get("rot"):
+        img = img.rotate(-op["rot"], resample=Image.BICUBIC, center=(x * sc, y * sc))
+    return np.asarray(img, float) / 255
 
 
 def default_layer(op):
