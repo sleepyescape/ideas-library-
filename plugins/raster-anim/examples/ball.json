@@ -1,0 +1,39 @@
+{
+  "canvas": {"w": 800, "h": 800, "fps": 12, "hold": 2, "paper": "#f5efe2", "boil": true},
+  "palette": {"ink": "#22201d", "red": "#e2513b", "shade": "#8a6f9e", "light": "#fff8ea", "ground": "#c9b48f"},
+
+  "background": [
+    {"op": "wash", "rect": [-20, 640, 840, 200], "color": "ground", "opacity": 0.55, "wobble": 4},
+    {"brush": "pencil", "size": 3, "color": "ink", "pts": [[40, 648], [300, 644], [520, 650], [760, 646]]},
+    {"brush": "pencil", "size": 2, "color": "ink", "opacity": 0.5, "pts": [[90, 700], [200, 698]]},
+    {"brush": "pencil", "size": 2, "color": "ink", "opacity": 0.5, "pts": [[560, 730], [700, 727]]}
+  ],
+
+  "symbols": {
+    "ball": [
+      {"id": "rim", "brush": "ink", "size": 7, "circle": [0, 0, 80]},
+      {"id": "fill", "op": "fill", "at": [0, 0], "color": "red"},
+      {"id": "core", "op": "wash", "ellipse": [18, 22, 62, 58], "color": "shade", "opacity": 0.45},
+      {"id": "shine", "brush": "brush", "size": 9, "color": "light", "layer": "over",
+       "pts": [[-48, -22], [-40, -44], [-22, -56]]}
+    ]
+  },
+
+  "keys": {
+    "top":    [{"id": "shadow", "op": "wash", "ellipse": [400, 652, 45, 9], "color": "shade", "opacity": 0.35},
+               {"id": "ball", "use": "ball", "at": [400, 170], "scale": [0.97, 1.03]}],
+    "fall":   [{"id": "shadow", "op": "wash", "ellipse": [400, 652, 80, 13], "color": "shade", "opacity": 0.5},
+               {"id": "ball", "use": "ball", "at": [400, 470], "scale": [0.82, 1.25]}],
+    "squash": [{"id": "shadow", "op": "wash", "ellipse": [400, 652, 120, 16], "color": "shade", "opacity": 0.6},
+               {"id": "ball", "use": "ball", "at": [400, 604], "scale": [1.35, 0.6]}]
+  },
+
+  "timeline": [
+    {"key": "top", "hold": 4},
+    {"tween": ["top", "fall"], "n": 3, "ease": "in"},
+    {"key": "fall", "hold": 1},
+    {"key": "squash", "hold": 3},
+    {"key": "fall", "hold": 1},
+    {"tween": ["fall", "top"], "n": 3, "ease": "out"}
+  ]
+}
