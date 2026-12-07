@@ -42,6 +42,7 @@ python3 -c "import cv2, rembg" 2>/dev/null || pip install -q --user opencv-contr
 | `--crop 9:16` `--width 1080` | кадр под Reels/TikTok |
 | `--seg` | `best` — чистое отделение (~6 с/кадр), `fast` — черновик (~0,3 с/кадр) |
 | `--audio` | взять звук из этого же куска |
+| `--alpha` | ещё и персонаж с прозрачностью → `out/alpha/*.png`, чтобы вставить его в аниме-сцену (навык `anime-scene`) |
 
 ## Что улучшает результат
 

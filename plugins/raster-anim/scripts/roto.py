@@ -8,6 +8,7 @@
 
   roto.py video.mp4 -o out --start 0:40 --dur 4 --style poster --palette vice
   roto.py video.mp4 -o out --start 0:40 --dur 4 --preview      # 4 пробных кадра, быстро
+  roto.py video.mp4 -o out --style anime --alpha                # + out/alpha/*.png для scene.py
   roto.py styles                                                # стили и палитры
 
 Стили:  poster  — плоские тона без линии (как постерная анимация)
@@ -314,7 +315,10 @@ class Roto:
             self.paper = self.make_paper(h, w)
         p = st["paper"]
         comp = comp * ((1 - p) + p * (0.6 + 0.4 * self.paper[..., None]))
-        out = self.boil(np.clip(comp, 0, 1).astype(np.float32), 0.5)
+        # прозрачность персонажа (с контуром) — для вставки в сцену (scene.py); «дрожит» вместе с рисунком
+        a = cv2.dilate(m.astype(np.float32), np.ones((3, 3), np.uint8), iterations=max(1, int(round(st["lw"]))))
+        both = self.boil(np.dstack([np.clip(comp, 0, 1), cv2.GaussianBlur(a, (0, 0), 0.7)]).astype(np.float32), 0.5)
+        out, self.alpha = both[..., :3], both[..., 3]
         return (out * 255 + 0.5).astype(np.uint8)
 
 
@@ -358,6 +362,7 @@ def main():
     ap.add_argument("--line", type=float, default=1.0, help="толщина линии (множитель)")
     ap.add_argument("--preview", action="store_true", help="только 4 кадра и лист")
     ap.add_argument("--audio", action="store_true", help="взять звук из этого же куска видео")
+    ap.add_argument("--alpha", action="store_true", help="ещё и персонаж с прозрачностью → out/alpha/*.png (для scene.py)")
     a = ap.parse_args()
 
     def colors(txt):
@@ -386,10 +391,18 @@ def main():
         r.st["inertia"] = 0.0
     from PIL import Image
     paths = []
+    adir = out / "alpha"
+    if a.alpha:
+        if adir.exists():
+            shutil.rmtree(adir)
+        adir.mkdir(parents=True)
     for k, fr in enumerate(frames):
         img = r.frame(fr)
         p = fdir / f"{k + 1:04d}.png"
         Image.fromarray(img).save(p)
+        if a.alpha:
+            al = (np.clip(r.alpha, 0, 1) * 255 + 0.5).astype(np.uint8)
+            Image.fromarray(np.dstack([img, al]), "RGBA").save(adir / p.name)
         paths.append(p)
         print(f"\rкадр {k + 1}/{len(frames)}", end="", file=sys.stderr)
     print(file=sys.stderr)

@@ -22,4 +22,11 @@ if ! python3 -c "import faster_whisper" >/dev/null 2>&1; then
         || echo "session-setup: не удалось установить faster-whisper" >&2
 fi
 
+# raster-anim: ротоскоп (roto.py) и аниме-сцены (scene.py) — OpenCV, отделение персонажа от фона
+# (rembg тянет onnxruntime — он же нужен для карты глубины). Модели скачиваются при первом запуске.
+if ! python3 -c "import cv2, rembg" >/dev/null 2>&1; then
+    python3 -m pip install --user -q opencv-contrib-python-headless "rembg[cpu]" >/dev/null 2>&1 \
+        || echo "session-setup: не удалось установить opencv/rembg для raster-anim" >&2
+fi
+
 exit 0
