@@ -1,0 +1,67 @@
+{
+  "canvas": {"w": 800, "h": 800, "fps": 12, "hold": 2, "paper": "#f4efe3", "boil": true},
+  "palette": {"ink": "#2a2421", "body": "#5fb8a6", "shade": "#3d6f8c", "cheek": "#f08c7a",
+              "white": "#fffdf6", "ground": "#d8c7a4", "sky": "#9ccbe0"},
+
+  "background": [
+    {"op": "wash", "rect": [-20, -20, 840, 730], "color": "sky", "opacity": 0.35, "wobble": 6, "granulation": 0.5},
+    {"op": "wash", "rect": [-20, 690, 840, 140], "color": "ground", "opacity": 0.6, "wobble": 4},
+    {"brush": "pencil", "size": 3, "pts": [[30, 700], [260, 694], [520, 702], [780, 696]]},
+    {"op": "wash", "ellipse": [400, 712, 150, 16], "color": "shade", "opacity": 0.35}
+  ],
+
+  "keys": {
+    "a": [
+      {"id": "body", "brush": "ink", "size": 7, "closed": true,
+       "pts": [[400, 250], [515, 285], [568, 410], [562, 575], [480, 655], [320, 655], [238, 575], [232, 410], [285, 285]]},
+      {"id": "legL", "brush": "ink", "size": 7, "pts": [[345, 652], [340, 700], [312, 704]]},
+      {"id": "legR", "brush": "ink", "size": 7, "pts": [[455, 652], [460, 700], [488, 704]]},
+      {"id": "armL", "brush": "ink", "size": 7, "pts": [[240, 470], [205, 535], [200, 600]]},
+      {"id": "armR", "brush": "ink", "size": 7, "pts": [[560, 460], [622, 410], [650, 330]]},
+      {"id": "handR", "brush": "ink", "size": 6, "circle": [654, 314, 18]},
+      {"id": "fillBody", "op": "fill", "at": [400, 470], "color": "body"},
+      {"id": "fillHand", "op": "fill", "at": [654, 314], "color": "body"},
+      {"id": "shading", "op": "wash", "color": "shade", "opacity": 0.22,
+       "pts": [[515, 300], [556, 420], [548, 570], [470, 640], [500, 520], [505, 400]], "closed": true},
+      {"id": "eyeL", "op": "shape", "ellipse": [355, 395, 30, 38], "color": "white"},
+      {"id": "eyeR", "op": "shape", "ellipse": [450, 395, 30, 38], "color": "white"},
+      {"id": "rimL", "brush": "ink", "size": 4, "ellipse": [355, 395, 30, 38], "layer": "over"},
+      {"id": "rimR", "brush": "ink", "size": 4, "ellipse": [450, 395, 30, 38], "layer": "over"},
+      {"id": "pupL", "op": "shape", "circle": [362, 402, 12], "color": "ink", "layer": "over"},
+      {"id": "pupR", "op": "shape", "circle": [457, 402, 12], "color": "ink", "layer": "over"},
+      {"id": "cheekL", "brush": "airbrush", "size": 56, "color": "cheek", "layer": "over", "opacity": 1.0,
+       "pts": [[305, 470], [325, 470]]},
+      {"id": "cheekR", "brush": "airbrush", "size": 56, "color": "cheek", "layer": "over", "opacity": 1.0,
+       "pts": [[480, 470], [500, 470]]},
+      {"id": "mouth", "brush": "ink", "size": 6, "layer": "over", "pts": [[372, 482], [404, 508], [438, 480]]}
+    ],
+    "b": {"from": "a", "set": [
+      {"id": "armR", "brush": "ink", "size": 7, "pts": [[560, 460], [640, 445], [710, 395]]},
+      {"id": "handR", "brush": "ink", "size": 6, "circle": [724, 382, 18]},
+      {"id": "fillHand", "op": "fill", "at": [724, 382], "color": "body"},
+      {"id": "mouth", "brush": "ink", "size": 6, "layer": "over", "pts": [[370, 478], [404, 516], [440, 476]]}
+    ]},
+    "blink": {"from": "a", "set": [
+      {"id": "eyeL", "op": "shape", "ellipse": [355, 405, 30, 3], "color": "white"},
+      {"id": "eyeR", "op": "shape", "ellipse": [450, 405, 30, 3], "color": "white"},
+      {"id": "rimL", "brush": "ink", "size": 4, "ellipse": [355, 405, 30, 3], "layer": "over"},
+      {"id": "rimR", "brush": "ink", "size": 4, "ellipse": [450, 405, 30, 3], "layer": "over"},
+      {"id": "pupL", "op": "shape", "circle": [362, 405, 1], "color": "ink", "layer": "over", "opacity": 0},
+      {"id": "pupR", "op": "shape", "circle": [457, 405, 1], "color": "ink", "layer": "over", "opacity": 0}
+    ]}
+  },
+
+  "timeline": [
+    {"key": "a", "hold": 3},
+    {"tween": ["a", "b"], "n": 1},
+    {"key": "b", "hold": 3},
+    {"tween": ["b", "a"], "n": 1},
+    {"key": "a", "hold": 2},
+    {"tween": ["a", "b"], "n": 1},
+    {"key": "b", "hold": 3},
+    {"tween": ["b", "a"], "n": 1},
+    {"key": "a", "hold": 4},
+    {"key": "blink", "hold": 1},
+    {"key": "a", "hold": 4}
+  ]
+}
