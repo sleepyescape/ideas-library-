@@ -36,6 +36,7 @@ from roto import read_frames, parse_time, sheet  # noqa: E402
 
 CACHE = Path.home() / ".cache" / "roto"
 FACE_URL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+POSE_URL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
 
 # ------------------------------------------------------------------ наборы цветов
 
@@ -136,6 +137,62 @@ class FaceTracker:
         return out
 
 
+def _model(name, url):
+    path = CACHE / name
+    if not path.exists():
+        CACHE.mkdir(parents=True, exist_ok=True)
+        print(f"toon: скачиваю {name}…", file=sys.stderr)
+        urllib.request.urlretrieve(url, path)
+    return path
+
+
+class PoseTracker:
+    """Позы людей (33 точки) и их маски: отделяют людей от мебели, дают головы на общих планах."""
+
+    def __init__(self, fps):
+        import mediapipe as mp
+        from mediapipe.tasks.python.core import base_options as bo
+        from mediapipe.tasks.python.vision import pose_landmarker as pl
+        from mediapipe.tasks.python.vision.core import vision_task_running_mode as rm
+        opt = pl.PoseLandmarkerOptions(base_options=bo.BaseOptions(model_asset_path=str(_model("pose_landmarker_full.task", POSE_URL))),
+                                       running_mode=rm.VisionTaskRunningMode.VIDEO, num_poses=4,
+                                       output_segmentation_masks=True, min_pose_detection_confidence=0.35,
+                                       min_tracking_confidence=0.35)
+        self.mp, self.det, self.dt, self.t = mp, pl.PoseLandmarker.create_from_options(opt), 1000.0 / fps, 0.0
+
+    def __call__(self, rgb):
+        h, w = rgb.shape[:2]
+        r = self.det.detect_for_video(self.mp.Image(image_format=self.mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb)),
+                                      int(self.t))
+        self.t += self.dt
+        out = []
+        for k, lm in enumerate(r.pose_landmarks):
+            pts = np.array([[q.x * w, q.y * h] for q in lm], np.float32)
+            vis = np.array([q.visibility for q in lm], np.float32)
+            seg = None
+            if r.segmentation_masks and k < len(r.segmentation_masks):
+                seg = cv2.resize(np.asarray(r.segmentation_masks[k].numpy_view(), np.float32).squeeze(), (w, h))
+            out.append(dict(p=pts, vis=vis, seg=seg))
+        return out
+
+
+def draw_small_face(ink, k, vis, look, hs):
+    """Голова на общем плане: аниме-глаза (тёмные, высокие, с бликом) и рот, по точкам позы."""
+    lc = hexc(look["line"])
+    for i in (2, 5):
+        if vis[i] < 0.5:
+            continue
+        e = k[i] + np.array([0, hs * 0.03])
+        ink.ellipse(e, (hs * 0.075, hs * 0.115), 0, hexc(look["iris_dk"]) * 0.8)
+        ink.ellipse(e + np.array([0, hs * 0.03]), (hs * 0.05, hs * 0.06), 0, hexc(look["iris"]))
+        ink.ellipse(e - np.array([hs * 0.025, hs * 0.045]), (hs * 0.03, hs * 0.03), 0, (1, 1, 1))
+        ink.stroke([e + np.array([-hs * 0.1, -hs * 0.1]), e + np.array([hs * 0.1, -hs * 0.12])], lc, hs * 0.04, hs * 0.05)
+    if vis[9] > 0.5 and vis[10] > 0.5:
+        a, b = k[9], k[10]
+        c = (a + b) / 2
+        ink.stroke([c + (a - c) * 0.6, c + (b - c) * 0.6], lc, max(1, hs * 0.03), max(1, hs * 0.03))
+
+
 class Segmenter:
     def __init__(self, seg):
         try:
@@ -143,7 +200,11 @@ class Segmenter:
         except Exception:
             fail("нужен rembg — pip install 'rembg[cpu]'")
         model = {"best": "birefnet-general-lite", "fast": "u2net", "human": "u2net_human_seg"}[seg]
-        self.s, self.rm = new_session(model), remove
+        import onnxruntime as ort
+        so = ort.SessionOptions()
+        so.enable_cpu_mem_arena = False        # иначе пул памяти onnxruntime дорастает до 10+ ГБ
+        so.enable_mem_pattern = False
+        self.s, self.rm = new_session(model, sess_opts=so), remove
 
     def __call__(self, rgb):
         from PIL import Image
@@ -344,9 +405,11 @@ def draw_mouth(ink, p, look, open_override=None, scale=0.78):
 # ------------------------------------------------------------------ кадр
 
 class Toon:
-    def __init__(self, look, fps, seg="best", bg="paint", lw=1.0, eye=1.0, seed=5):
+    def __init__(self, look, fps, seg="best", bg="paint", lw=1.0, eye=1.0, seed=5, people_only=False):
+        self.people_only = people_only
         self.look = LOOKS[look]
         self.faces = FaceTracker(fps)
+        self.poses = PoseTracker(fps)
         self.seg = Segmenter(seg)
         self.bg_mode = bg
         self.bg_img = None
@@ -388,6 +451,12 @@ class Toon:
         gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
         Lc = self.clahe.apply(gray).astype(np.float32) / 255
         m = self.seg(rgb)
+        poses = self.poses(rgb)
+        segs = [q["seg"] for q in poses if q["seg"] is not None]
+        if segs and self.people_only:   # только люди: мебель и предметы, прилипшие к силуэту, отрезаются маской позы
+            people = cv2.dilate((np.maximum.reduce(segs) > 0.4).astype(np.uint8), np.ones((9, 9), np.uint8))
+            people = cv2.GaussianBlur(people.astype(np.float32), (0, 0), max(2, w / 200))
+            m = m * np.clip(people * 1.5, 0, 1)
         if self.prev_mask is not None:   # маска без мерцания: сдвиг по оптическому потоку + инерция
             fl = self.dis.calc(gray, self.prev_gray, None)
             gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
@@ -427,6 +496,25 @@ class Toon:
             # откуда свет: какая щека светлее
             lcheek, rcheek = Lc[int(p[50][1]), int(np.clip(p[50][0], 0, w - 1))], Lc[int(p[280][1]), int(np.clip(p[280][0], 0, w - 1))]
             light = 1.0 if rcheek >= lcheek else -1.0
+        small = []   # головы без найденного лица (общий план): кожа и волосы по точкам позы
+        for q in poses:
+            k, vis = q["p"], q["vis"]
+            if vis[0] < 0.5 or any(cv2.pointPolygonTest(f["p"][OVAL].astype(np.float32), tuple(map(float, k[0])), False) >= 0
+                                   for f in faces):
+                continue
+            hs = max(np.linalg.norm(k[7] - k[8]) * 1.3, np.linalg.norm(k[2] - k[5]) * 3.2, np.linalg.norm(k[9] - k[10]) * 3.5)
+            if hs < 8:
+                continue
+            small.append((k, vis, hs))
+            hm = np.zeros((h, w), np.uint8)
+            cv2.ellipse(hm, (int(k[0][0]), int(k[0][1] - hs * 0.1)), (int(hs * 0.55), int(hs * 0.75)), 0, 0, 360, 1, -1)
+            eye_y = (k[2][1] + k[5][1]) / 2
+            hr = hm.copy()
+            hr[max(0, int(eye_y - hs * 0.18)):] = 0
+            sk = hm * (1 - hr)
+            sk[min(h, int(k[0][1] + hs * 0.55)):] = 0
+            skin = np.maximum(skin, (sk * mb).astype(np.float32))
+            hair = np.maximum(hair, (hr * mb).astype(np.float32))
         skin = cv2.GaussianBlur(skin, (0, 0), 1.0) * m
         hair = cv2.medianBlur((hair * 255).astype(np.uint8), 5).astype(np.float32) / 255 * (1 - skin)
         body = np.clip(m - skin - hair, 0, 1)
@@ -445,7 +533,8 @@ class Toon:
         cl = np.array([hexc(c) for c in L["cloth"]])
         bvals = Ls[body > 0.5]
         thr = np.percentile(bvals, [22, 55, 85]) if len(bvals) > 50 else np.array([0.25, 0.5, 0.75])
-        ti = np.digitize(cv2.medianBlur((Ls * 255).astype(np.uint8), 7).astype(np.float32) / 255, thr)
+        ti = np.digitize(cv2.medianBlur((Ls * 255).astype(np.uint8), 9).astype(np.float32) / 255, thr)
+        ti = cv2.medianBlur(ti.astype(np.uint8), 7)
         col_body = cl[np.clip(ti, 0, len(cl) - 1)]
 
         bg = self.background(rgb)
@@ -489,6 +578,8 @@ class Toon:
                 draw_brow(ink, p, side, L, self.eye, br_lift + fw * 0.015)
             draw_nose(ink, p, L, light)
             draw_mouth(ink, p, L, voice)
+        for k, vis, hs in small:
+            draw_small_face(ink, k, vis, L, hs)
         fc, fa = ink.down()
         out = out * (1 - fa[..., None]) + fc * fa[..., None]
         self.alpha = np.clip(np.maximum(m, cv2.dilate(lines, np.ones((3, 3), np.uint8)) * (m > 0.02)), 0, 1)
@@ -519,6 +610,7 @@ def main():
     ap.add_argument("--audio", action="store_true", help="звук из этого же куска видео")
     ap.add_argument("--alpha", action="store_true", help="+ out/alpha/*.png (персонаж с прозрачностью) для scene.py")
     ap.add_argument("--preview", action="store_true", help="4 кадра, сравнение было → стало")
+    ap.add_argument("--people-only", action="store_true", help="срезать предметы, прилипшие к людям (по маске позы)")
     a = ap.parse_args()
 
     start = parse_time(a.start)
@@ -535,7 +627,7 @@ def main():
     fdir.mkdir(parents=True)
     if a.alpha:
         adir.mkdir()
-    t = Toon(a.look, a.fps, a.seg, a.bg, a.line, a.eyes)
+    t = Toon(a.look, a.fps, a.seg, a.bg, a.line, a.eyes, people_only=a.people_only)
     from PIL import Image
     paths = []
     for j, i in enumerate(pick):
@@ -547,6 +639,11 @@ def main():
         paths.append(p)
         print(f"\rкадр {j + 1}/{len(pick)}", end="", file=sys.stderr)
     print(file=sys.stderr)
+    for d in (t.faces.det, t.poses.det):
+        try:
+            d.close()
+        except Exception:
+            pass
     if a.preview:
         tmp = []
         for j, i in enumerate(pick):

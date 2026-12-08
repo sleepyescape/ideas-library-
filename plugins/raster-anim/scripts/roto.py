@@ -136,7 +136,11 @@ class Roto:
             try:
                 from rembg import new_session, remove
                 model = {"best": "birefnet-general-lite", "fast": "u2net", "human": "u2net_human_seg"}[seg]
-                self.seg, self._remove = new_session(model), remove
+                import onnxruntime as ort
+                so = ort.SessionOptions()
+                so.enable_cpu_mem_arena = False   # иначе пул памяти onnxruntime дорастает до 10+ ГБ
+                so.enable_mem_pattern = False
+                self.seg, self._remove = new_session(model, sess_opts=so), remove
             except Exception as e:  # без сегментации всё рисуется одним слоем
                 print(f"roto: без отделения персонажа ({e.__class__.__name__}); pip install 'rembg[cpu]'", file=sys.stderr)
 
