@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Опара — хлеб на закваске, ул. Право-Булачная, 14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Концепт: сайт как лист с печи — расписание выпечки, ценники мелом, штамп пекаря.
+   Направление: ремесленный / печатный. Шкала 1.5. Цвет: крафт 60 / сажа 30 / печной красный 10. */
+:root{
+  --paper:#efe6d6; --paper2:#e6d9c2; --ink:#241e18; --soft:#5b4f43; --oven:#b3361d; --line:#c9b89c;
+  --serif:"PT Serif",Georgia,serif; --sans:"Golos Text",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
+  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:104px;--s7:168px;
+  --pad:clamp(20px,7vw,112px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--sans);font-feature-settings:"tnum"}
+a{color:inherit}
+.wrap{padding:0 var(--pad)}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:var(--s3) var(--pad);border-bottom:1px solid var(--line);font-size:16px}
+.logo{font:700 italic 24px/1 var(--serif)}
+header nav a{margin-left:var(--s3);text-decoration:none;color:var(--soft)}
+header nav a:hover{color:var(--oven)}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3);padding:var(--s6) var(--pad) var(--s5)}
+.hero h1{grid-column:1/9;margin:0;font:700 108px/.95 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.hero h1 em{font-weight:400;color:var(--oven)}
+.hero .lead{grid-column:1/6;margin:var(--s4) 0 0;color:var(--soft);max-width:34ch}
+.cta{grid-column:1/6;justify-self:start;white-space:nowrap;display:inline-block;margin-top:var(--s4);padding:18px 28px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;border-radius:2px;transition:background .2s}
+.cta:hover,.cta:focus-visible{background:var(--oven);outline:none}
+.art{grid-column:9/13;grid-row:1/4;align-self:center;position:relative}
+.art svg{width:100%;height:auto;display:block}
+.stamp{position:absolute;right:-8px;top:-24px;background:var(--paper);width:180px;height:180px;border:3px double var(--oven);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--oven);transform:rotate(-9deg);font:500 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.stamp b{display:block;font:700 italic 36px/1 var(--serif);letter-spacing:0;text-transform:none}
+/* фирменный приём: «лист с печи» */
+.sheet{margin:0 var(--pad);background:var(--paper2);border-top:3px solid var(--ink);padding:var(--s4) var(--s4) var(--s3)}
+.sheet h2{font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;margin:0 0 var(--s3);color:var(--soft)}
+.row{display:grid;grid-template-columns:90px 1fr auto 110px;gap:var(--s3);align-items:baseline;padding:14px 0;border-bottom:1px dashed var(--line)}
+.row time{font:500 16px var(--mono);color:var(--oven)}
+.row .name{font:700 24px/1.2 var(--serif)}
+.row .note{color:var(--soft);font-size:16px}
+.row .price{font:500 18px var(--mono);text-align:right}
+.row.gone{opacity:.45}.row.gone .name{text-decoration:line-through}
+.pause{padding:var(--s7) var(--pad);display:grid;grid-template-columns:repeat(12,1fr)}
+.pause p{grid-column:3/11;margin:0;font:400 italic 54px/1.15 var(--serif);text-wrap:balance}
+.pause cite{grid-column:3/11;margin-top:var(--s3);font:normal 16px var(--sans);color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3);padding:var(--s5) var(--pad);background:var(--ink);color:var(--paper)}
+.facts .big{grid-column:1/6;font:700 180px/.85 var(--serif);color:var(--oven)}
+.facts .txt{grid-column:6/12;align-self:end;font-size:24px;line-height:1.4;max-width:40ch}
+.facts .txt span{color:#bcae98}
+footer{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3);padding:var(--s5) var(--pad) var(--s4);font-size:16px}
+footer .addr{grid-column:1/6;font:700 36px/1.2 var(--serif)}
+footer .hours{grid-column:7/10}footer .tel{grid-column:10/13}
+footer small{display:block;font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--soft);margin-bottom:var(--s1)}
+@media (max-width:760px){
+  header nav{display:none}
+  .hero,.facts,footer,.pause{grid-template-columns:1fr;gap:var(--s2)}
+  .hero{padding-top:var(--s5)}
+  .hero h1{font-size:54px}.pause p{font-size:36px}.facts .big{font-size:108px}footer .addr{font-size:24px}
+  .art{grid-column:1/-1;grid-row:2;width:72%;margin:var(--s2) 0 var(--s3) auto}.stamp{width:130px;height:130px;right:auto;left:-28%;top:10%}
+  .cta{grid-column:1/-1}
+  .hero h1,.hero .lead{grid-column:1/-1}
+  .stamp b{font-size:24px}
+  .sheet{margin:0;padding:var(--s3) var(--pad)}
+  .row{grid-template-columns:56px 1fr auto;gap:var(--s2)}.row .name{font-size:18px}.row .note{grid-column:2/4;grid-row:2}
+  .pause p,.pause cite{grid-column:1/-1}
+  .facts .big,.facts .txt,footer .addr,footer .hours,footer .tel{grid-column:1/-1}
+}
+</style></head><body>
+<header><span class="logo">Опара</span><nav><a href="#sheet">Что из печи</a><a href="#addr">Где мы</a><a href="tel:+78432000714">+7 843 200-07-14</a></nav></header>
+<section class="hero">
+  <h1>Хлеб на закваске&nbsp;— <em>из печи к семи утра</em></h1>
+  <p class="lead">Маленькая пекарня на Право-Булачной. Ржаная закваска живёт у нас с 2019 года, тесто стоит 18&nbsp;часов. Отложим буханку, пока вы идёте.</p>
+  <a class="cta" href="tel:+78432000714">Отложить хлеб на утро</a>
+  <div class="art"><svg viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke="#241e18" stroke-width="3" stroke-linecap="round">
+<ellipse cx="200" cy="262" rx="170" ry="14" fill="#e0d1b6" stroke="none"/>
+<path d="M40 210 C40 120 110 70 200 70 C290 70 360 120 360 210 C360 245 300 258 200 258 C100 258 40 245 40 210Z" fill="#c98a4b"/>
+<path d="M58 200 C70 140 120 100 200 96 C280 100 330 140 342 200" stroke="#9b5f2c" stroke-width="2" opacity=".6"/>
+<path d="M110 130 C140 112 170 106 200 108" stroke="#efe6d6" stroke-width="7"/>
+<path d="M150 170 C190 146 230 140 270 142" stroke="#efe6d6" stroke-width="7"/>
+<path d="M190 214 C230 192 270 186 310 190" stroke="#efe6d6" stroke-width="7"/>
+<g fill="#efe6d6" stroke="none" opacity=".7"><circle cx="90" cy="180" r="2.5"/><circle cx="300" cy="120" r="2"/><circle cx="250" cy="226" r="2.5"/><circle cx="130" cy="224" r="2"/><circle cx="320" cy="170" r="2"/></g>
+</svg><div class="stamp"><div>печём с<b>2019</b>Казань</div></div></div>
+</section>
+<section class="sheet" id="sheet">
+  <h2>Лист с печи · вторник, 8 декабря</h2>
+  <div class="row gone"><time>06:40</time><span class="name">Багет на пшеничной закваске</span><span class="note">разобрали к 9:10</span><span class="price">140 ₽</span></div>
+  <div class="row"><time>07:00</time><span class="name">Ржаной с кориандром</span><span class="note">600 г, хранится 5 дней</span><span class="price">260 ₽</span></div>
+  <div class="row"><time>08:30</time><span class="name">Чиабатта с оливками</span><span class="note">осталось 6 штук</span><span class="price">190 ₽</span></div>
+  <div class="row"><time>11:00</time><span class="name">Круассаны на масле 82,5%</span><span class="note">слоим вручную, 27 слоёв</span><span class="price">150 ₽</span></div>
+  <div class="row"><time>16:00</time><span class="name">Вечерний деревенский</span><span class="note">большой, 1 кг, на компанию</span><span class="price">380 ₽</span></div>
+</section>
+<section class="pause"><p>«Берём ржаной с кориандром по субботам уже третий год. Дети съедают корку по дороге домой».</p><cite>Алия Гарипова, живёт через дорогу</cite></section>
+<section class="facts"><div class="big">18 ч</div><div class="txt">столько стоит тесто, прежде чем попасть в печь. <span>Без улучшителей и дрожжей из пакета — только мука мельницы «Аркада», вода и соль.</span></div></section>
+<footer id="addr"><div class="addr">Право-Булачная, 14<br>вход со двора, синяя дверь</div>
+<div class="hours"><small>Часы</small>Ежедневно 7:00–20:00<br>Пн — выходной</div>
+<div class="tel"><small>Отложить</small><a href="tel:+78432000714">+7 843 200-07-14</a></div></footer>
+</body></html>
