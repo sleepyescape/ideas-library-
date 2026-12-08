@@ -130,6 +130,7 @@ STYLES = {
     "pencil":     dict(line=0.65, line_col="#3b3a40", press=0.45, taper=True, shade="hatch", base="tint", passes=2, paper=1.0, line_a=0.75),
     "watercolor": dict(line=0.45, line_col="tint", press=0.5, taper=True, shade="wash", base="wash", passes=1, paper=1.0, line_a=0.45),
     "cartoon":    dict(line=2.0, line_col="#111111", press=0.0, taper=False, shade="flat", base="flat", passes=1, paper=0.0, line_a=1.0),
+    "action":     dict(line=1.5, line_col="#15121c", press=0.12, taper=True, shade="flat", base="flat", passes=1, paper=0.0, line_a=1.0),
     "manga":      dict(line=1.25, line_col="#0d0d0f", press=0.5, taper=True, shade="tone", base="mono", passes=1, paper=0.4, line_a=1.0),
 }
 _TEX = {}

@@ -59,6 +59,20 @@ class Girl:
         self.C = {k: rgb(v) for k, v in d.items()}
         self.style = style
         self.seed = seed
+        # внешность: длина волос, своя чёлка, колючая макушка, глаза, брови, румянец
+        self.hair_len = 1.0
+        self.bang_spec = None
+        self.spikes = []          # [(угол по кругу, высота, длина, ширина)] — колючие пряди на черепе
+        self.eye_h = 1.0
+        self.eye_w = 1.0
+        self.brow_w = 1.0
+        self.blush = True
+        self.collar = "sailor"
+        self.side_locks = True
+        self.lashes = True
+        self.hi_count = 13
+        self.cap_rx = 104          # ширина черепа с волосами
+        self.cap_low = 0           # до какой высоты спускаются волосы по бокам (меньше — короче)
 
     # ------------------------------------------------------------ модель
     @staticmethod
@@ -68,8 +82,13 @@ class Girl:
         L = [(-x, y, z) for x, y, z in R[::-1]][1:-1]
         return np.array(R + L, float)
 
+    def bangs(self):
+        if self.bang_spec:
+            return self.bang_spec
+        return self._bangs()
+
     @staticmethod
-    def bangs():
+    def _bangs():
         # (корень x, кончик x, полуширина, кончик y)
         return [(-70, -84, 16, 36), (-50, -58, 14, -4), (-30, -34, 15, 2), (-10, -6, 14, -12), (10, 16, 15, -2),
                 (30, 38, 14, -10), (50, 60, 14, 0), (70, 86, 16, 40)]
@@ -89,6 +108,9 @@ class Girl:
         back = [(0, -124, -12), (52, -118, -22), (94, -90, -30), (112, -40, -40), (118, 40, -50), (122 + lag * 8, 130, -60),
                 (114 + lag * 14, 200, -60), (88 + lag * 14, 214, -70), (60 + lag * 12, 196, -70), (30 + lag * 10, 214, -75), (0, 200, -80)]
         backL = [(-x if i else x, y, z) for i, (x, y, z) in enumerate(back)][::-1]
+        hl_ = self.hair_len
+        kx_ = self.cap_rx / 104 * (1 if hl_ > 0.5 else 0.82)
+        back = [(x * kx_, y if y < -40 else -40 + (y + 40) * hl_, z) for x, y, z in back]
         bl = [(-x + lag * 20 * (y > 100), y, z) for x, y, z in back[1:]][::-1]
         ring = np.array(back + bl, float)
         hb = spl(V(B(ring, 0.6, 1)), closed=True, corners=(6, 8, 10, 12, 14), n=8)
@@ -108,24 +130,43 @@ class Girl:
         cel.line(nk[: len(nk) // 2], lw * 0.8, C["line"], seed=sd + 5)
         cel.line(nk[len(nk) // 2:], lw * 0.8, C["line"], seed=sd + 6)
         cel.fill(tb, C["shirt"])
-        # воротник-матроска
-        col = [(-34, 146, 30), (0, 214, 46), (34, 146, 30), (80, 166, 8), (100, 210, 4), (0, 262, 40), (-100, 210, 4), (-80, 166, 8)]
-        cs = spl(VB(B(col, 0.5, 7)), closed=True, corners=(0, 1, 2, 4, 5, 6), n=6)
-        cel.shade(cs, C["collar"], tb)
-        stripe = [(-90, 186, 6), (0, 244, 42), (90, 186, 6)]
-        cel.clip(cs)
-        cel.line(spl(VB(stripe), n=8), lw * 1.2, C["shirt"], taper=(0, 0), seed=sd + 8)
-        cel.unclip()
-        # тень на теле с дальней от света стороны
-        tsh = [(-key * 60, 150, 20), (-key * 90, 220, 0), (-key * 96, 300, 0), (-key * 90, 420, 0), (-key * 200, 420, 0), (-key * 200, 150, 0)]
-        cel.shade(spl(VB(tsh), closed=True, corners=(3, 4, 5), n=6), C["shirt_sh"], tb, 0.85)
-        tie = [(-12, 214, 46), (0, 210, 47), (12, 214, 46), (18, 236, 46), (0, 250, 47), (-18, 236, 46)]
-        tt = spl(VB(B(tie, 0.4, 9)), closed=True, corners=(0, 2, 4), n=5)
-        cel.fill(tt, C["tie"], kind="detail")
-        cel.line(tt, lw * 0.7, C["line"], closed=True, seed=sd + 10, taper=(0, 0))
-        cel.line(tb[: len(tb) // 2 + 2], lw, C["line"], seed=sd + 11)
-        cel.line(tb[len(tb) // 2 - 2:], lw, C["line"], seed=sd + 12)
-        cel.line(cs, lw * 0.8, C["line"], closed=True, seed=sd + 13, taper=(0, 0), alpha=0.8)
+        if self.collar == "jacket":
+            # куртка нараспашку: футболка в вырезе, высокий воротник-стойка, лацканы, полоса на плече
+            tee = [(-40, 148, 30), (0, 168, 46), (40, 148, 30), (46, 420, 30), (-46, 420, 30)]
+            cel.shade(spl(VB(B(tee, 0.4, 7)), closed=True, corners=(0, 2, 3, 4), n=5), C["collar"], tb)
+            cel.line(spl(VB([(-30, 160, 36), (0, 178, 46), (30, 160, 36)]), n=8), lw * 0.7, C["line"], seed=sd + 8, alpha=0.7)
+            for sdx in (-1, 1):
+                lap = [(sdx * 32, 132, 26), (sdx * 54, 140, 18), (sdx * 52, 200, 30), (sdx * 46, 420, 32), (sdx * 30, 420, 34), (sdx * 34, 190, 38), (sdx * 30, 150, 34)]
+                lp_ = spl(VB(B(lap, 0.4, 8 + sdx)), closed=True, corners=(0, 1, 3, 4), n=5)
+                cel.shade(lp_, C["shirt"], tb)
+                cel.line(lp_, lw * 0.8, C["line"], closed=True, seed=sd + 14 + sdx, taper=(0, 0))
+                st_ = [(sdx * 96, 172, 4), (sdx * 128, 210, -8), (sdx * 140, 260, -14)]
+                cel.clip(tb)
+                cel.line(spl(VB(st_), n=8), lw * 3.2, C["tie"], taper=(0, 0), seed=sd + 16 + sdx)
+                cel.unclip()
+            tsh = [(-key * 60, 150, 20), (-key * 90, 220, 0), (-key * 96, 300, 0), (-key * 90, 420, 0), (-key * 200, 420, 0), (-key * 200, 150, 0)]
+            cel.shade(spl(VB(tsh), closed=True, corners=(3, 4, 5), n=6), C["shirt_sh"], tb, 0.85)
+            cel.line(tb[: len(tb) // 2 + 2], lw, C["line"], seed=sd + 11)
+            cel.line(tb[len(tb) // 2 - 2:], lw, C["line"], seed=sd + 12)
+        else:
+            # воротник-матроска
+            col = [(-34, 146, 30), (0, 214, 46), (34, 146, 30), (80, 166, 8), (100, 210, 4), (0, 262, 40), (-100, 210, 4), (-80, 166, 8)]
+            cs = spl(VB(B(col, 0.5, 7)), closed=True, corners=(0, 1, 2, 4, 5, 6), n=6)
+            cel.shade(cs, C["collar"], tb)
+            stripe = [(-90, 186, 6), (0, 244, 42), (90, 186, 6)]
+            cel.clip(cs)
+            cel.line(spl(VB(stripe), n=8), lw * 1.2, C["shirt"], taper=(0, 0), seed=sd + 8)
+            cel.unclip()
+            # тень на теле с дальней от света стороны
+            tsh = [(-key * 60, 150, 20), (-key * 90, 220, 0), (-key * 96, 300, 0), (-key * 90, 420, 0), (-key * 200, 420, 0), (-key * 200, 150, 0)]
+            cel.shade(spl(VB(tsh), closed=True, corners=(3, 4, 5), n=6), C["shirt_sh"], tb, 0.85)
+            tie = [(-12, 214, 46), (0, 210, 47), (12, 214, 46), (18, 236, 46), (0, 250, 47), (-18, 236, 46)]
+            tt = spl(VB(B(tie, 0.4, 9)), closed=True, corners=(0, 2, 4), n=5)
+            cel.fill(tt, C["tie"], kind="detail")
+            cel.line(tt, lw * 0.7, C["line"], closed=True, seed=sd + 10, taper=(0, 0))
+            cel.line(tb[: len(tb) // 2 + 2], lw, C["line"], seed=sd + 11)
+            cel.line(tb[len(tb) // 2 - 2:], lw, C["line"], seed=sd + 12)
+            cel.line(cs, lw * 0.8, C["line"], closed=True, seed=sd + 13, taper=(0, 0), alpha=0.8)
 
         # --- лицо
         fr = self.face_ring()
@@ -161,7 +202,7 @@ class Girl:
             cel.fill(V(self._lock(xr + 4 * k, xt + 5 * k, w, yt + 12, lag, i, B, sd)), C["skin_sh"], 0.95, kind="shade")
         cel.unclip()
         # румянец — штрихи
-        for sdx in (-1, 1):
+        for sdx in ((-1, 1) if self.blush else ()):
             if V.facing((sdx * 0.6, 0, 1)) < 0.1:
                 continue
             cel.clip(m=fm)
@@ -183,7 +224,7 @@ class Girl:
         for sdx in (-1, 1):
             br = P.get("brow", 0)
             pts = [(sdx * 14, -26 - br * 6 + 4 * br * 0, zf(14) - 6), (sdx * 32, -32 - br * 8, zf(32) - 8), (sdx * 54, -26 - br * 3, zf(54) - 12)]
-            cel.line(spl(V(B(pts, 0.3, 40 + sdx)), n=8), lw * 0.9, C["hair_sh"], taper=(0.5, 0.2), seed=sd + 41 + sdx)
+            cel.line(spl(V(B(pts, 0.3, 40 + sdx)), n=8), lw * 0.9 * self.brow_w, C["hair_sh"], taper=(0.5, 0.2), seed=sd + 41 + sdx)
         cel.unclip()
         # нос: кончик — тень-штрих; в повороте видна линия спинки
         cel.clip(m=fm)
@@ -205,8 +246,8 @@ class Girl:
         # --- волосы спереди: шапка, чёлка, боковые пряди
         # объём черепа: силуэт эллипсоида (всегда круглый при любом повороте) минус лицо ниже линии роста волос
         th, ph = np.meshgrid(np.linspace(0, 2 * np.pi, 40), np.linspace(-np.pi / 2, np.pi / 2, 20))
-        E = np.stack([104 * np.cos(ph) * np.sin(th), -38 + 94 * np.sin(ph), -8 + 100 * np.cos(ph) * np.cos(th)], -1).reshape(-1, 3)
-        E = E[E[:, 1] < 0]
+        E = np.stack([self.cap_rx * np.cos(ph) * np.sin(th), -38 + 94 * np.sin(ph), -8 + 100 * np.cos(ph) * np.cos(th)], -1).reshape(-1, 3)
+        E = E[(E[:, 1] < self.cap_low) | ((E[:, 2] < -30) & (E[:, 1] < self.cap_low + 40))]
         hull = cv2.convexHull(np.float32(V(E))).reshape(-1, 2)
         hairline = [(-104, -10, -10), (-96, -30, 10), (-82, -44, 40), (-44, -64, 64), (0, -68, 74), (44, -64, 64), (82, -44, 40), (96, -30, 10), (104, -10, -10)]
         below = np.vstack([spl(V(hairline), n=6), V([(140, 40, -10), (140, 200, 60), (-140, 200, 60), (-140, 40, -10)])])
@@ -216,11 +257,27 @@ class Girl:
         for sdx in (-1, 1):
             q = [(sdx * 74, -50, 24), (sdx * 94, -10, 8), (sdx * (98 + lag * 6), 60, 2), (sdx * (90 + lag * 12), 140, 2),
                  (sdx * (80 + lag * 14), 176, 2), (sdx * (76 + lag * 10), 120, 6), (sdx * 72, 40, 12), (sdx * 66, -20, 26)]
+            q = [(x, y if y < 30 else 30 + (y - 30) * self.hair_len, z) for x, y, z in q]
             sides.append((sdx, spl(V(B(q, 0.5, 70 + sdx)), closed=True, corners=(4,), n=8)))
         hm = cm.copy()
+        for j, (ang, h_, ln, wd) in enumerate(self.spikes):   # колючки: основание на черепе, кончик наружу по нормали
+            th_ = math.radians(ang)
+            def on(a_, hh):
+                ph_ = math.asin(max(-1, min(1, hh)))
+                return np.array([104 * math.cos(ph_) * math.sin(a_), -38 - 94 * math.sin(ph_), -8 + 100 * math.cos(ph_) * math.cos(a_)])
+            c0 = on(th_, h_)
+            nrm = (c0 - np.array([0, -38, -8])) / np.array([104, 94, 100]) ** 2
+            nrm /= np.linalg.norm(nrm)
+            tip = c0 + nrm * ln + np.array([lag * 6, 0, 0])
+            a0, a1 = on(th_ - wd, h_ - 0.06), on(th_ + wd, h_ - 0.06)
+            mid = (c0 + tip) / 2 + nrm * 4
+            poly = spl(V(B([a0, mid - (a1 - a0) * 0.15, tip, mid + (a1 - a0) * 0.15, a1], 0.4, 140 + j)), closed=True, corners=(0, 2, 4), n=5)
+            hm = np.maximum(hm, cel.mask(poly))
         for poly in locks:
             hm = np.maximum(hm, cel.mask(poly))
         far = 1 if yaw > 0.12 else (-1 if yaw < -0.12 else 0)
+        if not self.side_locks:
+            sides = []
         for sdx, poly in sides:   # дальняя прядь уходит за щеку
             m_ = cel.mask(poly)
             if sdx == far:
@@ -236,7 +293,7 @@ class Girl:
         # блик: ряд узких штрихов-«чешуек» по дуге макушки (а не одна линия)
         if V.facing((0, -0.5, 0.8)) > 0:
             hlm = np.zeros((cel.H, cel.W), np.float32)
-            for j, x in enumerate(np.linspace(-78, 78, 13)):
+            for j, x in enumerate(np.linspace(-78, 78, self.hi_count)):
                 y = -98 + (x / 80) ** 2 * 24 + (3 if j % 2 else -2)
                 ln = 11 + 6 * ((j * 7) % 3)
                 z = zf(x) * 0.4 + 36
@@ -289,8 +346,8 @@ class Girl:
             return V(c + pts[:, :1] * U + pts[:, 1:2] * Vv + n * dz)
 
         # верх/низ века: s — внешний угол
-        top = np.array([(-sdx * 21, -1), (-sdx * 14, -14), (0, -18), (sdx * 15, -14), (sdx * 25, 0)], float)
-        bot = np.array([(sdx * 25, 0), (sdx * 9, 14), (-sdx * 7, 14), (-sdx * 21, -1)], float)
+        top = np.array([(-sdx * 21, -1), (-sdx * 14, -14), (0, -18), (sdx * 15, -14), (sdx * 25, 0)], float) * [self.eye_w, self.eye_h]
+        bot = np.array([(sdx * 25, 0), (sdx * 9, 14), (-sdx * 7, 14), (-sdx * 21, -1)], float) * [self.eye_w, self.eye_h]
         top[:, 1] = top[:, 1] * opn + (1 - opn) * 6 - smile * 3 * (1 - opn)
         bot[:, 1] = bot[:, 1] - smile * 5
         opening = spl(L(np.vstack([top, bot[1:-1]])), closed=True, corners=(0, 4), n=8)
@@ -298,7 +355,7 @@ class Girl:
             cel.fill(opening, C["sclera"], kind="detail")
             cel.clip(opening)
             ic = np.array([lu * 6 - sdx * 1, 1 + lv * 4])
-            ring = [(ic[0] + 12 * math.cos(a), ic[1] + 16 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16, endpoint=False)]
+            ring = [(ic[0] + 12 * self.eye_w * math.cos(a), ic[1] + 16 * self.eye_h * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16, endpoint=False)]
             ir = spl(L(ring, 1), closed=True, n=5)
             cel.fill(ir, C["iris"], kind="detail")
             # тёмный верх радужки и тень от века
@@ -320,7 +377,7 @@ class Girl:
         cel.line(np.vstack([tl, wing[1:]]), lw * 2.0 * (0.7 + 0.3 * fac), C["lash"], taper=(0.35, 0.15), press=0.15, seed=sd + 210 + sdx)
         # ресницы-пучки у внешнего угла
         for j, (u0, v0, du, dv) in enumerate(((sdx * 16, -9, sdx * 7, -4), (sdx * 20, -5, sdx * 8, -1))):
-            if opn > 0.3:
+            if opn > 0.3 and self.lashes:
                 cel.line(L([(u0, v0), (u0 + du, v0 + dv)]), lw * 1.0, C["lash"], taper=(0.1, 0.8), seed=sd + 220 + j)
         if opn > 0.15:
             cel.line(spl(L(bot[:3]), n=6), lw * 0.7, C["line"], taper=(0.2, 0.7), seed=sd + 230 + sdx, alpha=0.8)
@@ -491,7 +548,7 @@ def audio_env(path, fps):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["turnaround", "act", "styles"])
-    ap.add_argument("--style", default="anime", choices=["anime", "film", "pencil", "watercolor", "cartoon", "manga"])
+    ap.add_argument("--style", default="anime", choices=["anime", "film", "pencil", "watercolor", "cartoon", "manga", "action"])
     ap.add_argument("-o", "--out", default="anime_out")
     ap.add_argument("--pal", default="day", choices=list(PAL))
     ap.add_argument("--dur", type=float, default=8.0)
