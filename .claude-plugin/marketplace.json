@@ -20,6 +20,12 @@
       "version": "0.1.0"
     },
     {
+      "name": "design-taste",
+      "source": "./plugins/design-taste",
+      "description": "Дизайнерский вкус внутри Claude (аналог Juice-1): бриф → концепт → дизайн-система → вёрстка → детектор «слопа» со скриншотами → правки",
+      "version": "0.1.0"
+    },
+    {
       "name": "hello-ideas",
       "source": "./plugins/hello-ideas",
       "description": "Пример: подбирает идеи из библиотеки ideas-library под задачу пользователя",
