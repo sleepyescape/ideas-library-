@@ -522,19 +522,22 @@ class Toon:
         # --- заливки (cel): по реальному свету кадра, но ровными пятнами
         Ls = cv2.GaussianBlur(Lc, (0, 0), max(2, w / 220))
         sk_med = np.median(Ls[skin > 0.5]) if (skin > 0.5).sum() > 30 else 0.6
-        sh = (Ls < sk_med - 0.07).astype(np.float32)
-        sh = cv2.medianBlur((sh * 255).astype(np.uint8), 7).astype(np.float32) / 255
+        Lk = cv2.GaussianBlur(Lc, (0, 0), max(4, w / 70))           # тени кожи — крупными формами, как рисуют
+        sh = ((Lk < sk_med - 0.1) * 255).astype(np.uint8)
+        sh = cv2.morphologyEx(sh, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+        sh = cv2.medianBlur(sh, 15).astype(np.float32) / 255
         col_skin = hexc(L["skin"]) * (1 - sh[..., None]) + hexc(L["skin_sh"]) * sh[..., None]
         hmed = np.median(Ls[hair > 0.5]) if (hair > 0.5).sum() > 30 else 0.2
-        Lh = cv2.GaussianBlur(Lc, (0, 0), max(3, w / 120))
+        Lh = cv2.GaussianBlur(Lc, (0, 0), max(5, w / 60))
         hq = np.percentile(Lh[hair > 0.5], 78) if (hair > 0.5).sum() > 30 else 1.0
         hh = cv2.medianBlur(((Lh > hq) * (hair > 0.5) * 255).astype(np.uint8), 11).astype(np.float32) / 255
         col_hair = hexc(L["hair"]) * (1 - hh[..., None]) + hexc(L["hair_hi"]) * hh[..., None]
         cl = np.array([hexc(c) for c in L["cloth"]])
         bvals = Ls[body > 0.5]
         thr = np.percentile(bvals, [22, 55, 85]) if len(bvals) > 50 else np.array([0.25, 0.5, 0.75])
-        ti = np.digitize(cv2.medianBlur((Ls * 255).astype(np.uint8), 9).astype(np.float32) / 255, thr)
-        ti = cv2.medianBlur(ti.astype(np.uint8), 7)
+        Lb2 = cv2.GaussianBlur(Lc, (0, 0), max(3, w / 140))         # одежда без мелкого узора ткани
+        ti = np.digitize(cv2.medianBlur((Lb2 * 255).astype(np.uint8), 11).astype(np.float32) / 255, thr)
+        ti = cv2.medianBlur(ti.astype(np.uint8), 9)
         col_body = cl[np.clip(ti, 0, len(cl) - 1)]
 
         bg = self.background(rgb)
