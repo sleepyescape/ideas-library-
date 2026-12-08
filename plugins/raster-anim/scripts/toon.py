@@ -289,6 +289,71 @@ def eye_shape(c, u, n, W, H, up_k=0.62, lo_k=0.38, steps=24):
     return np.array(up), np.array(lo)
 
 
+FOREHEAD = [54, 103, 67, 109, 10, 338, 297, 332, 284]
+
+
+def draw_hair(ink, p, look, hair_mask, seed=0):
+    """Аниме-причёска поверх силуэта волос: чёлка прядями и острые пряди по контуру.
+    Положения заданы в координатах головы — пряди не «прыгают» от кадра к кадру."""
+    rng = np.random.default_rng(seed)
+    oval = p[OVAL]
+    hc = oval.mean(0)
+    fh = np.ptp(oval[:, 1])
+    if fh < 20:
+        return
+    eyes_axis = p[263] - p[33]
+    ang0 = math.atan2(eyes_axis[1], eyes_axis[0])
+    ca, sa = math.cos(ang0), math.sin(ang0)
+    rot = lambda v: np.array([v[0] * ca - v[1] * sa, v[0] * sa + v[1] * ca])
+    hcol, hhi, lc = hexc(look["hair"]), hexc(look["hair_hi"]), hexc(look["line"])
+    lw = max(1.0, fh * 0.012)
+    h, w = hair_mask.shape
+    # пряди по контуру: луч из центра головы до края волос → острый клин наружу
+    for k in range(9):
+        t = -math.pi * (0.1 + 0.8 * k / 8) + rng.normal(0, 0.05)
+        d = rot(np.array([math.cos(t), math.sin(t)]))
+        edge = None
+        for r in np.linspace(fh * 0.4, fh * 1.25, 40):
+            q = hc + d * r
+            x, y = int(q[0]), int(q[1])
+            if 0 <= x < w and 0 <= y < h and hair_mask[y, x] > 0.5:
+                edge = q
+        if edge is None:
+            continue
+        L = fh * (0.05 + 0.13 * rng.random() ** 1.5)           # разная длина — не «корона»
+        side = np.array([-d[1], d[0]])
+        tip = edge + d * L * 0.8 + side * L * 0.9               # все пряди зачёсаны в одну сторону
+        base_w = fh * 0.09
+        tri = [edge - d * fh * 0.06 - side * base_w, tip, edge - d * fh * 0.06 + side * base_w]
+        ink.poly(tri, hcol)
+        ink.line([tri[0], tri[1], tri[2]], lc, lw)
+    # чёлка: пряди от линии лба вниз, кончики — к середине лица, не ниже бровей
+    fore = p[FOREHEAD]
+    brow_y = np.mean(p[[105, 334]], 0)
+    n_str = 6
+    for k in range(n_str):
+        t = (k + 0.5) / n_str
+        i = t * (len(fore) - 1)
+        a = fore[int(i)] * (1 - (i % 1)) + fore[min(int(i) + 1, len(fore) - 1)] * (i % 1)
+        down = rot(np.array([0.0, 1.0]))
+        base = a - down * fh * 0.1
+        toward = (hc[0] - a[0]) * 0.25
+        depth = fh * (0.16 + 0.1 * math.sin(math.pi * t) + 0.04 * rng.random())
+        tip = a + down * depth + rot(np.array([toward * 0.6, 0]))
+        tip[1] = min(tip[1], brow_y[1] - fh * 0.03)
+        half = fh * (0.07 + 0.02 * rng.random())
+        side = rot(np.array([1.0, 0]))
+        strand = [base - side * half, base + side * half, a + side * half * 0.6 + down * depth * 0.3, tip, a - side * half * 0.4 + down * depth * 0.4]
+        ink.poly(strand, hcol)
+        ink.line([strand[1], strand[2], strand[3], strand[4], strand[0]], lc, lw)
+        ink.stroke([a + down * fh * 0.0 + side * half * 0.1, (a + tip) / 2 + side * half * 0.05], hhi, lw * 1.4, lw * 0.4, alpha=0.8)
+    # блик на волосах — дуга-«ангельское кольцо»
+    top = p[10] - rot(np.array([0, 1.0])) * fh * 0.22
+    xs = np.linspace(-1, 1, 12)
+    arc = [top + rot(np.array([x * fh * 0.3, abs(x) ** 1.5 * fh * 0.05])) for x in xs]
+    ink.stroke(arc, hhi, lw * 2.2, lw * 0.8, alpha=0.85)
+
+
 def draw_eye(ink, p, e, look, blink, scale, light):
     outer, inner = p[e["outer"]], p[e["inner"]]
     w = np.linalg.norm(outer - inner)
@@ -407,6 +472,7 @@ def draw_mouth(ink, p, look, open_override=None, scale=0.78):
 class Toon:
     def __init__(self, look, fps, seg="best", bg="paint", lw=1.0, eye=1.0, seed=5, people_only=False):
         self.people_only = people_only
+        self.hair_style = True
         self.look = LOOKS[look]
         self.faces = FaceTracker(fps)
         self.poses = PoseTracker(fps)
@@ -575,6 +641,8 @@ class Toon:
             p, bs = f["p"], f["bs"]
             fw = np.linalg.norm(p[234] - p[454])
             ink.line(p[JAW], lc, max(1.2, fw * 0.012) * self.lw)
+            if self.hair_style:
+                draw_hair(ink, p, L, hair, seed=7)
             br_lift = fw * 0.03 * (bs.get("browInnerUp", 0) + bs.get("browOuterUpLeft", 0)) - fw * 0.02 * bs.get("browDownLeft", 0)
             for side, bk in (("r", "eyeBlinkLeft"), ("l", "eyeBlinkRight")):   # зеркально: «левый» у модели — с её стороны
                 draw_eye(ink, p, EYES[side], L, bs.get(bk, 0.0), self.eye, light)
