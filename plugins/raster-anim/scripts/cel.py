@@ -122,8 +122,49 @@ class View:
 
 
 # ---------------------------------------------------------------- холст
+# ---------------------------------------------------------------- стили
+# Стиль меняет не модель, а «материал»: чем залито, как положена тень, какой линией обведено.
+STYLES = {
+    "anime":      dict(line=1.0, line_col=None, press=0.25, taper=True, shade="flat", base="flat", passes=1, paper=0.0, line_a=1.0),
+    "film":       dict(line=0.7, line_col="tint", press=0.35, taper=True, shade="flat", base="gouache", passes=1, paper=0.35, line_a=0.9),
+    "pencil":     dict(line=0.65, line_col="#3b3a40", press=0.45, taper=True, shade="hatch", base="tint", passes=2, paper=1.0, line_a=0.75),
+    "watercolor": dict(line=0.45, line_col="tint", press=0.5, taper=True, shade="wash", base="wash", passes=1, paper=1.0, line_a=0.45),
+    "cartoon":    dict(line=2.0, line_col="#111111", press=0.0, taper=False, shade="flat", base="flat", passes=1, paper=0.0, line_a=1.0),
+    "manga":      dict(line=1.25, line_col="#0d0d0f", press=0.5, taper=True, shade="tone", base="mono", passes=1, paper=0.4, line_a=1.0),
+}
+_TEX = {}
+PAPER = np.array([0xf3, 0xef, 0xe6], np.float32) / 255
+
+
+def _tex(name, H, W, ss):
+    key = (name, H, W)
+    if key in _TEX:
+        return _TEX[key]
+    r = np.random.default_rng(7)
+    yy, xx = np.mgrid[0:H, 0:W].astype(f32)
+    if name == "hatch":       # штриховка карандашом: наклонные линии с дрожью и разной силой
+        jit = cv2.resize(r.normal(0, 1, (H // 40 + 2, W // 40 + 2)).astype(f32), (W, H)) * 2 * ss
+        ph = (xx + yy * 0.9 + jit) % (6 * ss)
+        t = np.clip(1 - np.abs(ph - 1.5 * ss) / (1.1 * ss), 0, 1)
+        t *= 0.6 + 0.4 * cv2.resize(r.random((H // 25 + 2, W // 25 + 2)).astype(f32), (W, H))
+    elif name == "tone":      # скринтон: точки 45°
+        u, v = (xx + yy) / (5 * ss), (xx - yy) / (5 * ss)
+        d = np.hypot((u % 1) - 0.5, (v % 1) - 0.5)
+        t = np.clip((0.33 - d) * 6, 0, 1)
+    elif name == "grain":     # зерно бумаги
+        g = r.normal(0, 1, (H // ss, W // ss)).astype(f32)
+        g = cv2.GaussianBlur(g, (0, 0), 0.8) + 0.5 * cv2.resize(cv2.GaussianBlur(r.normal(0, 1, (H // ss // 6 + 2, W // ss // 6 + 2)).astype(f32), (0, 0), 1), (W // ss, H // ss))
+        t = cv2.resize(g, (W, H))
+    elif name == "bleed":     # пятна разводов для акварели
+        t = cv2.resize(cv2.GaussianBlur(r.normal(0, 1, (H // (14 * ss) + 2, W // (14 * ss) + 2)).astype(f32), (0, 0), 0.8), (W, H), interpolation=cv2.INTER_CUBIC)
+    _TEX[key] = t.astype(f32)
+    return _TEX[key]
+
+
 class Cel:
-    def __init__(self, w, h, ss=3, bg=None):
+    def __init__(self, w, h, ss=3, bg=None, style="anime"):
+        self.st = STYLES[style]
+        self.style = style
         self.w, self.h, self.ss = w, h, ss
         self.W, self.H = w * ss, h * ss
         self.img = np.zeros((self.H, self.W, 3), f32) if bg is None else cv2.resize(bg.astype(f32), (self.W, self.H), interpolation=cv2.INTER_CUBIC)
@@ -141,19 +182,58 @@ class Cel:
     def mask(self, P):
         return self._mask(P)
 
-    def _apply(self, m, col, a):
+    def _apply(self, m, col, a, kind="base"):
         if self.clips:
             m = m * self.clips[-1]
         m = m * a
-        self.img += (np.asarray(col, f32) - self.img) * m[..., None]
+        col = np.asarray(col, f32)
+        st = self.st
+        if kind == "shade":
+            mode = st["shade"]
+        elif kind == "base":
+            mode = st["base"]
+        else:                     # детали (глаза, рот, блики) — всегда плотно; в манге — в серых
+            mode = ("mono_d" if kind == "detail" else "mono") if st["base"] == "mono" else "flat"
+        if mode == "hatch":              # тень = штриховка цветом тени, поверх лёгкой подкладки
+            self.img += (col - self.img) * (m * 0.25)[..., None]
+            m = m * _tex("hatch", self.H, self.W, self.ss)
+            col = col * 0.55
+        elif mode == "tone":             # тень = скринтон
+            m = m * _tex("tone", self.H, self.W, self.ss)
+            col = np.full(3, 0.1, f32)
+        elif mode == "mono":             # манга: тёмное — сплошной чёрный, остальное — белая бумага
+            l = float(col @ np.array([0.3, 0.59, 0.11], f32))
+            col = np.full(3, 0.07 if l < 0.3 else 0.98, f32)
+        elif mode == "mono_d":           # детали манги: радужка тёмная, белки и блики белые
+            l = float(col @ np.array([0.3, 0.59, 0.11], f32))
+            col = np.full(3, 0.08 if l < 0.55 else 0.98, f32)
+        elif mode == "tint":             # цветной карандаш: под формой — чистая бумага, сверху прозрачный тон с зерном
+            self.img += (PAPER - self.img) * m[..., None]
+            g = _tex("grain", self.H, self.W, self.ss)
+            m = m * np.clip(0.42 + g * 0.18, 0, 1)
+        elif mode in ("wash",):          # акварель: неровная заливка, темнее у края, разводы
+            if kind == "base":
+                self.img += (PAPER - self.img) * m[..., None]
+            b = cv2.GaussianBlur(m, (0, 0), 3 * self.ss)
+            edge = np.clip((m - b) * 3, 0, 1)
+            bl = _tex("bleed", self.H, self.W, self.ss)
+            m = m * np.clip(0.62 + bl * 0.15 + edge * 0.35, 0, 1)
+            col = col * (1 - 0.18 * edge[..., None]) if False else col
+        elif mode == "gouache":          # гуашь: плотно, с лёгкой неравномерностью мазка
+            bl = _tex("bleed", self.H, self.W, self.ss)
+            col = col[None, None, :] * (1 + bl[..., None] * 0.035)
+            self.img += (col - self.img) * m[..., None]
+            self.alpha = np.maximum(self.alpha, m)
+            return m
+        self.img += (col - self.img) * m[..., None]
         self.alpha = np.maximum(self.alpha, m)
         return m
 
-    def fill(self, P, col, a=1.0):
-        return self._apply(self._mask(P), col, a)
+    def fill(self, P, col, a=1.0, kind="base"):
+        return self._apply(self._mask(P), col, a, kind)
 
-    def fill_mask(self, m, col, a=1.0):
-        return self._apply(m, col, a)
+    def fill_mask(self, m, col, a=1.0, kind="base"):
+        return self._apply(m, col, a, kind)
 
     def clip(self, P=None, m=None):
         m = self._mask(P) if m is None else m
@@ -166,12 +246,28 @@ class Cel:
             self.clips.pop()
 
     def shade(self, P, col, within, a=1.0):
-        self.clip(within)
-        self.fill(P, col, a)
+        if isinstance(within, np.ndarray) and within.ndim == 2 and within.shape == (self.H, self.W):
+            self.clip(m=within)
+        else:
+            self.clip(within)
+        self.fill(P, col, a, kind="shade")
         self.unclip()
 
-    def line(self, P, w, col, taper=(0.25, 0.25), press=0.25, seed=0, alpha=1.0, closed=False, breaks=0.0, tremor=0.25):
+    def line(self, P, w, col, taper=(0.25, 0.25), press=0.25, seed=0, alpha=1.0, closed=False, breaks=0.0, tremor=0.25, _sub=False):
         """Линия-лента: ширина w (в пикселях итога), нажим и сужение к концам, дрожание, разрывы."""
+        st = self.st
+        w = w * st["line"]
+        alpha = alpha * st["line_a"]
+        press = press + st["press"] * 0.5 if st["press"] else 0.0
+        if not st["taper"]:
+            taper = (0.0, 0.0)
+            breaks = 0.0
+        if st["line_col"] == "tint":
+            col = np.asarray(col, f32) * 0.8 + np.array([0.12, 0.05, 0.0], f32)
+        elif st["line_col"]:
+            col = rgb(st["line_col"])
+        if st["passes"] > 1 and not _sub:   # карандаш: второй, более лёгкий проход с дрожью
+            self.line(P, w / st["line"] * 0.8, col, taper, press, seed + 99991, alpha / st["line_a"] * 0.5, closed, max(breaks, 0.25), tremor * 2.5, _sub=True)
         P = np.asarray(P, float)
         if closed:
             P = np.vstack([P, P[:1]])
@@ -212,6 +308,9 @@ class Cel:
 
     def result(self):
         out = cv2.resize(self.img, (self.w, self.h), interpolation=cv2.INTER_AREA)
+        if self.st["paper"] > 0:            # фактура бумаги поверх всего — один лист для фона и персонажа
+            g = cv2.resize(_tex("grain", self.H, self.W, self.ss), (self.w, self.h), interpolation=cv2.INTER_AREA)
+            out = out * (1 + g[..., None] * 0.035 * self.st["paper"])
         a = cv2.resize(self.alpha, (self.w, self.h), interpolation=cv2.INTER_AREA)
         return out, a
 
