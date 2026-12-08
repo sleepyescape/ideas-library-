@@ -29,4 +29,13 @@ if ! python3 -c "import cv2, rembg" >/dev/null 2>&1; then
         || echo "session-setup: не удалось установить opencv/rembg для raster-anim" >&2
 fi
 
+# raster-anim: аниме-персонажи (toon.py) — точки лица mediapipe; ей в Linux нужна libEGL.
+if ! python3 -c "import mediapipe" >/dev/null 2>&1; then
+    python3 -m pip install --user -q mediapipe >/dev/null 2>&1 \
+        || echo "session-setup: не удалось установить mediapipe для raster-anim" >&2
+fi
+if command -v apt-get >/dev/null 2>&1 && ! ldconfig -p 2>/dev/null | grep -q libEGL.so.1; then
+    apt-get install -y -q libegl1 libgles2 >/dev/null 2>&1 || true
+fi
+
 exit 0
