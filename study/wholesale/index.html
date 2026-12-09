@@ -70,6 +70,17 @@ tr.known td.en::after{content:" ✓";color:var(--ok)}
 .done{text-align:center;padding:40px 10px}
 .done .w{font:400 34px/1.1 "DM Serif Display",serif}
 [hidden]{display:none!important}
+.hi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-8px 0 14px;font-weight:600}
+.hi button{min-height:36px;font-size:13px;padding:0 10px;font-weight:500;color:var(--mut)}
+.ov{position:fixed;inset:0;z-index:20;background:#0b1220aa;display:grid;place-items:center;padding:16px}
+.ov form{width:min(420px,100%);background:var(--paper);border-radius:16px;padding:24px;display:grid;gap:12px;box-shadow:0 20px 60px -20px #000}
+.ov h2{font:400 30px/1.1 "DM Serif Display",Georgia,serif;margin:0}
+.toast{position:fixed;left:50%;bottom:22px;z-index:15;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+background:var(--ok);color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;box-shadow:0 10px 30px -10px #0008;
+max-width:calc(100% - 28px);text-align:center;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast.soft{background:var(--ink);color:var(--paper)}
+.toast.star{background:var(--red)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
 @media(max-width:600px){.card{padding-left:52px;min-height:280px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 10px}}
 </style>
 </head>
@@ -77,6 +88,10 @@ tr.known td.en::after{content:" ✓";color:var(--ok)}
 <div class="wrap">
 <h1>We Can Get Them for You Wholesale</h1>
 <p class="sub">Neil Gaiman · слова к рассказу: глоссарий, упражнение 1.1 и слова из упражнений 1.2–1.3</p>
+<div class="hi" id="hi" hidden><span id="hiT"></span><button id="chn" type="button">Сменить имя</button></div>
+<div class="ov" id="nm" hidden><form id="nf"><h2>Введи своё имя</h2><p class="muted" style="margin:0">Чтобы тренажёр знал, кого хвалить.</p>
+<input id="ni" maxlength="30" autocomplete="given-name" placeholder="Имя" aria-label="Имя" required><button class="pri">Начать</button></form></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <nav class="tabs" id="tabs">
 <button data-v="cards" class="on">Карточки</button><button data-v="quiz">Тест</button><button data-v="write">Напиши</button><button data-v="gaps">Пропуски 1.4</button><button data-v="trans">Перевод 1.5</button><button data-v="list">Весь список</button>
 </nav>
@@ -186,6 +201,21 @@ const GN={g:"Глоссарий",p:"Упражнение 1.1",x:"Из упраж
 let known=new Set();try{known=new Set(JSON.parse(localStorage.getItem("wh-known")||"[]"))}catch(e){}
 const save=()=>{try{localStorage.setItem("wh-known",JSON.stringify([...known]))}catch(e){}};
 let view="cards",rev=false,deck=[],pos=0,shown=false;
+let name="";try{name=localStorage.getItem("wh-name")||""}catch(e){}
+const PR=["{n}, молодец, так держать!","Отлично, {n}!","Верно! {n}, ты в ударе!","Браво, {n}!","{n}, так держать!","Прекрасно, {n}! Идём дальше","Точно в цель, {n}!","{n}, супер! Пётр Пинтер бы позавидовал","Блестяще, {n}!","{n}, у тебя здорово получается!","Ура, {n}! Ещё одно слово твоё","Чистая победа, {n}!"];
+const OOPS=["Ничего, {n}, в следующий раз получится","{n}, почти! Запомни и идём дальше","Не беда, {n}: ошибки помогают запомнить","{n}, не сдавайся, у тебя всё получится"];
+const STREAK={3:"{n}, три подряд! Отличный темп",5:"{n}, пять подряд без ошибок! Ты звезда",10:"{n}, десять подряд! Это уровень эксперта",15:"{n}, пятнадцать подряд! Невероятно",20:"{n}, двадцать подряд! Легенда"};
+let streak=0,praised=0,lastP=-1,tt;
+const nm=s=>s.replace(/\{n\}/g,name||"Ты");
+function toast(t,cls){const e=$("#toast");e.textContent=nm(t);e.className="toast show "+(cls||"");clearTimeout(tt);tt=setTimeout(()=>e.className="toast",2200)}
+function good(){streak++;if(STREAK[streak]){toast(STREAK[streak],"star");return}
+  let i=0;if(praised++){do{i=Math.floor(Math.random()*PR.length)}while(i===lastP)}lastP=i;toast(PR[i])}
+function bad(){streak=0;toast(OOPS[Math.floor(Math.random()*OOPS.length)],"soft")}
+function verdict(ok,all){const r=all?ok/all:0;return nm(r===1?"{n}, идеально! Ни одной ошибки, так держать!":r>=.8?"{n}, отличный результат! Молодец!":r>=.5?"Хорошо, {n}! Повтори ошибки — и будет идеально":"{n}, не сдавайся! Пройди карточки и попробуй ещё раз")}
+function hi(){$("#hi").hidden=!name;$("#hiT").textContent=name?`Привет, ${name}!`:""}
+function askName(){$("#nm").hidden=false;$("#ni").value=name;setTimeout(()=>$("#ni").focus(),50)}
+$("#nf").onsubmit=e=>{e.preventDefault();const v=$("#ni").value.trim().slice(0,30);if(!v)return;name=v;try{localStorage.setItem("wh-name",name)}catch(e){}$("#nm").hidden=true;hi();toast("Привет, {n}! Удачи в учёбе")};
+$("#chn").onclick=askName;
 const pool=()=>{const g=$("#grp").value;return W.filter(w=>g==="all"||(g==="left"?!known.has(w[0]):w[3]===g))};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/\b(something|one's|his|her|your)\b/g,"").replace(/[^a-z' -]/g," ").replace(/\s+/g," ").trim().replace(/^(to|a|an|the) /,"");
@@ -196,7 +226,7 @@ function prog(){const n=W.filter(w=>known.has(w[0])).length;$("#pbar").style.wid
 function newDeck(){deck=shuffle(pool());pos=0;shown=false}
 function cards(){
   const el=$("#v-cards");
-  if(!deck.length||pos>=deck.length){el.innerHTML=`<div class="card done"><div class="w">Колода пройдена</div><p class="muted">Нажми «Заново», или выбери «Только невыученные».</p><div><button class="pri" id="again">Заново</button></div></div>`;$("#again").onclick=()=>{newDeck();cards()};return}
+  if(!deck.length||pos>=deck.length){el.innerHTML=`<div class="card done"><div class="w">Колода пройдена</div><p style="font-weight:600">${esc(nm("{n}, молодец, так держать!"))}</p><p class="muted">Нажми «Заново», или выбери «Только невыученные».</p><div><button class="pri" id="again">Заново</button></div></div>`;$("#again").onclick=()=>{newDeck();cards()};return}
   const w=deck[pos],front=rev?`<div class="w" style="font-size:clamp(26px,6vw,38px)">${esc(w[1])}</div>`:`<div class="w">${esc(w[0])}</div><div class="tr">[${esc(w[2])}]</div>`;
   const back=rev?`<div class="w">${esc(w[0])}</div><div class="tr">[${esc(w[2])}]</div>`:`<div class="w" style="font-size:clamp(24px,5.5vw,34px)">${esc(w[1])}</div>`;
   el.innerHTML=`<div class="card flip" id="cd" role="button" tabindex="0" aria-label="Перевернуть карточку">
@@ -207,20 +237,20 @@ function cards(){
   <div class="row2"><button class="bad" id="no">Ещё раз</button><button class="good" id="yes">Знаю</button></div>`;
   $("#cd").onclick=e=>{if(e.target.closest("#sp"))return;shown=!shown;cards()};
   $("#sp").onclick=()=>say(w[0]);
-  $("#yes").onclick=()=>{known.add(w[0]);save();prog();pos++;shown=false;cards()};
+  $("#yes").onclick=()=>{known.add(w[0]);save();prog();good();pos++;shown=false;cards()};
   $("#no").onclick=()=>{known.delete(w[0]);save();prog();const c=deck.splice(pos,1)[0];deck.splice(Math.min(pos+3,deck.length),0,c);shown=false;cards()};
 }
 let qz={i:0,ok:0,items:[]};
 function quiz(start){
   const el=$("#v-quiz");
   if(start){qz={i:0,ok:0,items:shuffle(pool()).slice(0,15)}}
-  if(qz.i>=qz.items.length){el.innerHTML=`<div class="box done"><div class="w">${qz.ok} из ${qz.items.length}</div><p class="muted">правильных ответов</p><button class="pri" id="qa">Ещё тест</button></div>`;$("#qa").onclick=()=>quiz(true);return}
+  if(qz.i>=qz.items.length){el.innerHTML=`<div class="box done"><div class="w">${qz.ok} из ${qz.items.length}</div><p class="muted">правильных ответов</p><p style="font-weight:600">${esc(verdict(qz.ok,qz.items.length))}</p><button class="pri" id="qa">Ещё тест</button></div>`;$("#qa").onclick=()=>quiz(true);return}
   const w=qz.items[qz.i],k=rev?0:1,ask=rev?1:0;
   const opts=shuffle([w,...shuffle(W.filter(x=>x!==w&&x[3]===w[3])).slice(0,3)]);
   el.innerHTML=`<div class="card" style="cursor:default;min-height:200px"><span class="tag">Вопрос ${qz.i+1} из ${qz.items.length} · верно ${qz.ok}</span><div class="w" style="font-size:clamp(24px,6vw,38px)">${esc(w[ask])}</div>${rev?"":`<div class="tr">[${esc(w[2])}]</div>`}</div>
   <div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${esc(o[k])}</button>`).join("")}</div><div class="fb" id="qf"></div>`;
   el.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
-    const o=opts[+b.dataset.i],r=o===w;if(r)qz.ok++;
+    const o=opts[+b.dataset.i],r=o===w;if(r){qz.ok++;good()}else bad();
     el.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(opts[+x.dataset.i]===w)x.className="good"});if(!r)b.className="bad";
     $("#qf").className="fb "+(r?"r":"x");$("#qf").innerHTML=(r?"Верно. ":"Нет. ")+`<span class="muted" style="font-weight:400">${w[4]}</span>`;
     setTimeout(()=>{qz.i++;quiz()},r?900:2600)});
@@ -229,18 +259,18 @@ let wr={i:0,items:[],ok:0};
 function write(start){
   const el=$("#v-write");
   if(start)wr={i:0,ok:0,items:shuffle(pool())};
-  if(wr.i>=wr.items.length){el.innerHTML=`<div class="box done"><div class="w">${wr.ok} из ${wr.items.length}</div><p class="muted">написано верно с первой попытки</p><button class="pri" id="wa">Заново</button></div>`;$("#wa").onclick=()=>write(true);return}
+  if(wr.i>=wr.items.length){el.innerHTML=`<div class="box done"><div class="w">${wr.ok} из ${wr.items.length}</div><p class="muted">написано верно с первой попытки</p><p style="font-weight:600">${esc(verdict(wr.ok,wr.items.length))}</p><button class="pri" id="wa">Заново</button></div>`;$("#wa").onclick=()=>write(true);return}
   const w=wr.items[wr.i];
   el.innerHTML=`<div class="card" style="cursor:default;min-height:190px"><span class="tag">${wr.i+1} / ${wr.items.length} · ${GN[w[3]]}</span><div class="w" style="font-size:clamp(24px,6vw,36px)">${esc(w[1])}</div><span class="muted">Напиши по-английски. «something», «one's» и артикль в начале можно не писать.</span></div>
   <form id="wf" class="bar" style="margin-top:12px"><input id="wi" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1 1 200px" placeholder="english…" aria-label="Ответ"><button class="pri">Проверить</button><button type="button" id="ws">Не помню</button></form><div class="fb" id="wfb"></div>`;
   const inp=$("#wi");inp.focus();let tries=0;
   const show=(r)=>{$("#wfb").className="fb "+(r?"r":"x");$("#wfb").innerHTML=(r?"Верно: ":"Правильно: ")+esc(w[0])+` <span class="tr" style="font-weight:400">[${esc(w[2])}]</span><div class="muted" style="font-weight:400">${w[4]}</div><button class="pri" id="wn" style="margin-top:8px">Дальше</button>`;$("#wn").onclick=()=>{wr.i++;write()};$("#wn").focus()};
-  $("#wf").onsubmit=e=>{e.preventDefault();const r=same(inp.value,w[0]);tries++;if(r){if(tries===1)wr.ok++;say(w[0]);show(true)}else if(tries<2){$("#wfb").className="fb x";$("#wfb").textContent="Не совсем. Попробуй ещё раз."}else show(false)};
-  $("#ws").onclick=()=>{tries=9;show(false)};
+  $("#wf").onsubmit=e=>{e.preventDefault();const r=same(inp.value,w[0]);tries++;if(r){if(tries===1)wr.ok++;good();say(w[0]);show(true)}else if(tries<2){$("#wfb").className="fb x";$("#wfb").textContent=nm("Не совсем, {n}. Попробуй ещё раз.")}else{bad();show(false)}};
+  $("#ws").onclick=()=>{tries=9;streak=0;show(false)};
 }
 function gaps(){
   $("#v-gaps").innerHTML=`<p class="muted">Вставь слова из глоссария и упражнения 1.1 (форму меняй по смыслу). Нажми «Проверить все».</p>`+GAPS.map((g,i)=>{let k=0;return `<div class="box"><span class="n">${i+1}.</span> ${esc(g[0]).replace(/___/g,()=>`<input class="gap" data-g="${i}" data-k="${k++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Пропуск">`)}<div class="ans" hidden id="ga${i}">${g[1].map(a=>esc(a[0])).join(" … ")}</div></div>`}).join("")+`<div class="bar"><button class="pri" id="gc">Проверить все</button><button id="gs">Показать ответы</button><button id="gr">Очистить</button></div><div class="fb" id="gfb"></div>`;
-  $("#gc").onclick=()=>{let ok=0,all=0;document.querySelectorAll(".gap").forEach(x=>{all++;const r=GAPS[x.dataset.g][1][x.dataset.k].some(a=>norm(a)===norm(x.value));x.className="gap "+(r?"r":"x");if(r)ok++});$("#gfb").className="fb";$("#gfb").textContent=`Верно ${ok} из ${all}`};
+  $("#gc").onclick=()=>{let ok=0,all=0;document.querySelectorAll(".gap").forEach(x=>{all++;const r=GAPS[x.dataset.g][1][x.dataset.k].some(a=>norm(a)===norm(x.value));x.className="gap "+(r?"r":"x");if(r)ok++});$("#gfb").className="fb "+(ok/all>=.5?"r":"");$("#gfb").textContent=`Верно ${ok} из ${all}. `+verdict(ok,all);if(ok===all)toast("{n}, все пропуски верно! Так держать!","star");else if(ok)toast(verdict(ok,all))};
   $("#gs").onclick=()=>GAPS.forEach((g,i)=>$("#ga"+i).hidden=false);
   $("#gr").onclick=gaps;
 }
@@ -264,7 +294,7 @@ $("#grp").onchange=()=>R[view]();
 $("#dir").onclick=()=>{rev=!rev;$("#dir").textContent=rev?"RU → EN":"EN → RU";R[view]()};
 document.addEventListener("keydown",e=>{if(view!=="cards"||e.target.matches("input,select,button"))return;
   if(e.key===" "||e.key==="Enter"){e.preventDefault();shown=!shown;cards()}else if(e.key==="ArrowRight")$("#yes")?.click();else if(e.key==="ArrowLeft")$("#no")?.click()});
-prog();go("cards");
+prog();hi();go("cards");if(!name)askName();
 }
 </script>
 </body>

@@ -35,6 +35,7 @@
 
 - **2026-12-09** Учёба: тренажёр слов к рассказу Геймана «Wholesale» (48 слов: глоссарий + упр. 1.1 + слова из 1.2–1.3; карточки, тест, ввод, пропуски 1.4, перевод 1.5 с ответами) — https://claude.ai/artifact/9XaCXADREdD3hLfvcr6Uf5;
   копия на GitHub Pages: `study/wholesale/` → https://sleepyescape.github.io/ideas-library-/study/wholesale/ (Pages: main, корень, `.nojekyll`)
+  + окно «Введи своё имя» и похвалы по имени (тосты, серии 3/5/10 подряд, итог теста).
 - **2026-12-08** Память между чатами: этот файл + правило в CLAUDE.md.
 - **2026-12-08** `design-taste`: навык «мыслить как дизайнер» + `slop_check.cjs`; пример пекарни до/после
   (0 → 100) в `plugins/design-taste/examples/`. Juice-1 (MagicPath, API/MCP) можно подключить отдельно —
