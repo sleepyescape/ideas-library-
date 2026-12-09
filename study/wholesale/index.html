@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wholesale: слова</title>
+<meta name="claude:search" content="Тренажёр английских слов к рассказу Нила Геймана «We Can Get Them for You Wholesale»: глоссарий, фразы из упражнения 1.1 и слова из упражнений. Карточки с переворотом, тест с вариантами, ввод слова, задания на пропуски и перевод с ответами. Оформлен как бухгалтерская книга с линовкой и красным штампом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clerk's ledger: tidy, dry, a little sinister, like Peter Pinter.
+   IDEA: an accountant's ledger page and a price tag: every word is an entry, a stamp says "known".
+   PICTURE: the large flashcard itself, ruled like ledger paper with a red margin line.
+   COLOUR and TYPE: paper white, ledger blue rules, ink navy, red stamp; DM Serif Display for entries, Inter for text.
+   LAYOUT: modest title, tabs, the working card at the top, one calm column, list below. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f9,#0f1420);--paper:light-dark(#ffffff,#171e2d);--ink:light-dark(#14213d,#e7ecf5);
+--mut:light-dark(#5b6782,#9aa6bf);--rule:light-dark(#d5e2f2,#26324a);--red:light-dark(#c8102e,#ff5a6e);
+--blue:light-dark(#1d4ed8,#7aa2ff);--ok:light-dark(#0f7a43,#4fd18b);--line:light-dark(#dfe5ee,#2a3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+h1{font:400 clamp(30px,6vw,44px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 18px;font-size:15px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.tabs button{flex:none}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.good{background:var(--ok);color:#fff;border-color:var(--ok)}
+button.bad{background:var(--red);color:#fff;border-color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+select,input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.prog{height:6px;border-radius:3px;background:var(--rule);overflow:hidden;flex:1 1 120px}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.count{color:var(--mut);font-size:14px;white-space:nowrap}
+.card{position:relative;background:var(--paper);border-radius:14px;border:1px solid var(--line);min-height:300px;
+padding:28px 22px 24px 58px;cursor:pointer;box-shadow:0 10px 30px -18px #14213d55;
+background-image:linear-gradient(90deg,transparent 40px,var(--red) 40px,var(--red) 41.5px,transparent 41.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);
+display:flex;flex-direction:column;justify-content:center;gap:8px;user-select:none}
+.card .tag{font-size:13px;color:var(--mut)}
+.card .w{font:400 clamp(30px,7vw,46px)/1.08 "DM Serif Display",Georgia,serif;text-wrap:balance}
+.card .tr{color:var(--blue);font-size:17px}
+.card .q{font-size:15px;color:var(--mut);font-style:italic;border-left:3px solid var(--rule);padding-left:10px;margin-top:6px}
+.card .q b{color:var(--ink);font-style:normal}
+.card .hint{font-size:13px;color:var(--mut);margin-top:auto}
+.stamp{position:absolute;top:16px;right:16px;border:3px solid var(--red);color:var(--red);font-weight:700;font-size:13px;padding:2px 10px;border-radius:6px;transform:rotate(8deg);opacity:.85}
+.flip{animation:fl .25s ease}
+@keyframes fl{from{transform:rotateX(70deg);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.flip{animation:none}.prog i{transition:none}}
+.say{position:absolute;bottom:14px;right:14px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{text-align:left;font-weight:500;padding:10px 14px;height:auto;line-height:1.35}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.box .n{color:var(--mut);font-size:13px}
+.gap{display:inline-block;width:auto;min-width:120px;max-width:100%;min-height:36px;margin:2px 0;padding:0 8px;border-width:0 0 2px;border-radius:4px;border-color:var(--blue)}
+.gap.r{border-color:var(--ok);color:var(--ok);font-weight:600}.gap.x{border-color:var(--red);color:var(--red)}
+.ans{color:var(--ok);font-weight:600;margin-top:6px}
+.muted{color:var(--mut);font-size:14px}
+.fb{min-height:26px;margin-top:10px;font-weight:600}
+.fb.r{color:var(--ok)}.fb.x{color:var(--red)}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:12px;overflow:hidden;font-size:15px}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.en{font-weight:600}td .t{display:block;color:var(--blue);font-weight:400;font-size:13px}
+tr.known td.en::after{content:" ✓";color:var(--ok)}
+.done{text-align:center;padding:40px 10px}
+.done .w{font:400 34px/1.1 "DM Serif Display",serif}
+[hidden]{display:none!important}
+@media(max-width:600px){.card{padding-left:52px;min-height:280px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>We Can Get Them for You Wholesale</h1>
+<p class="sub">Neil Gaiman · слова к рассказу: глоссарий, упражнение 1.1 и слова из упражнений 1.2–1.3</p>
+<nav class="tabs" id="tabs">
+<button data-v="cards" class="on">Карточки</button><button data-v="quiz">Тест</button><button data-v="write">Напиши</button><button data-v="gaps">Пропуски 1.4</button><button data-v="trans">Перевод 1.5</button><button data-v="list">Весь список</button>
+</nav>
+<div class="bar" id="filters">
+<select id="grp" aria-label="Набор слов"><option value="all">Все слова</option><option value="g">Глоссарий (25)</option><option value="p">Упражнение 1.1 (15)</option><option value="x">Из упражнений 1.2–1.3</option><option value="left">Только невыученные</option></select>
+<button id="dir">EN → RU</button>
+<div class="prog"><i id="pbar"></i></div><span class="count" id="pcount"></span>
+</div>
+
+<section id="v-cards"></section>
+<section id="v-quiz" hidden></section>
+<section id="v-write" hidden></section>
+<section id="v-gaps" hidden></section>
+<section id="v-trans" hidden></section>
+<section id="v-list" hidden></section>
+<p class="muted" style="margin-top:24px">Прогресс («выучено») хранится только в этом браузере. Цитаты — из текста рассказа в методичке.</p>
+</div>
+<script>
+{
+const W=[
+["wholesale","оптом, оптовый","ˈhəʊlseɪl","g","Unless you'd like to take advantage of our <b>wholesale</b> rate."],
+["precept","принцип, правило поведения","ˈpriːsept","g","…he had lived his uneventful life according to this <b>precept</b>."],
+["go to extremes","впадать в крайности","ɡəʊ tə ɪkˈstriːmz","g","He did not <b>go to extremes</b>."],
+["bargain","выгодная покупка","ˈbɑːɡɪn","g","…he loved a <b>bargain</b> and often bought things he had no imaginable use for."],
+["pass something up","упускать возможность","pɑːs ˈʌp","g","He hated to <b>pass up</b> a bargain."],
+["accounting","бухгалтерский учёт","əˈkaʊntɪŋ","g","…a smooth young gentleman from the <b>accounting</b> department."],
+["do away with something","избавляться от чего-либо","duː əˈweɪ wɪð","g","…his rival should be <b>done away with</b>."],
+["nonchalant","невозмутимый, беспечный","ˈnɒnʃ(ə)l(ə)nt","g","His heart pounded in his chest, and he tried to look <b>nonchalant</b>."],
+["elated","в восторге, чрезвычайно радостный","ɪˈleɪtɪd","g","Peter was <b>elated</b>. It had been far easier than he had imagined."],
+["conspicuously","заметно, броско","kənˈspɪkjʊəslɪ","g","Peter held his Financial Times under one arm as <b>conspicuously</b> as he could."],
+["hustle","действовать быстро и энергично","ˈhʌs(ə)l","g","…a small busy man <b>hustled</b> in, looked quickly around him…"],
+["go into something","вдаваться в подробности","ɡəʊ ˈɪntuː","g","We can <b>go into</b> all that later, sir."],
+["go over something","просматривать, разбирать","ɡəʊ ˈəʊvə","g","Let's just quickly <b>go over</b> the financial side."],
+["snag","препятствие, загвоздка","snæɡ","g","There was only one <b>snag</b>."],
+["drop one's voice","понизить голос","drɒp wʌnz vɔɪs","g","…and here he <b>dropped his voice</b>…"],
+["ponder","обдумывать, размышлять","ˈpɒndə","g","Peter <b>pondered</b>. He hated to pass up a bargain…"],
+["bulk rate","льготный тариф при оптовой покупке","bʌlk reɪt","g","I was thinking of our <b>bulk rate</b>."],
+["mingle","смешивать(ся)","ˈmɪŋɡ(ə)l","g","Disappointment <b>mingled</b> with cupidity on Peter's bland and youthful face."],
+["rumour","распространять слухи (be rumoured — ходят слухи)","ˈruːmə","g","The old man was <b>rumored</b> to be quite affluent."],
+["a quid","фунт стерлингов (разг.)","kwɪd","g","…we can do them for a <b>quid</b> each."],
+["audacity","дерзость, наглость","ɔːˈdæs.ə.ti","g","An idea, shocking in its <b>audacity</b>."],
+["bold","смелый, решительный","bəʊld","g","An idea, shocking in its audacity. <b>Bold</b>. Daring."],
+["lineage","родословная, происхождение","ˈlɪniɪdʒ","g","…guaranteeing to trace your <b>lineage</b> for you…"],
+["coat of arms","герб","ˌkəʊt əv ˈɑːmz","g","…and even draw up a <b>coat of arms</b> if you happened to have mislaid your own."],
+["profit margin","маржа прибыли","ˈprɒfɪt ˈmɑːdʒɪn","g","There's not a big <b>profit margin</b> on it…"],
+["a lesser-known follower","менее известный последователь","ˈlesə nəʊn ˈfɒləʊə","p","…Aristippus of the Cyrenaics, <b>a lesser-known follower</b> of Socrates."],
+["in all respects","во всех отношениях","ɪn ɔːl rɪˈspekts","p","<b>In all respects</b> except one… he was a very moderate man."],
+["bearing all that in mind","имея всё это в виду","ˈbeərɪŋ ɔːl ðæt ɪn maɪnd","p","<b>Bearing all that in mind</b>, would you expect to find him in a lowlife pub…"],
+["for fear of attracting attention","из страха привлечь внимание","fə fɪər əv əˈtræktɪŋ əˈtenʃ(ə)n","p","…he was wary of asking anyone outright <b>for fear of attracting attention</b> to himself."],
+["look promising","выглядеть многообещающе","lʊk ˈprɒmɪsɪŋ","p","PEST CONTROL <b>looked promising</b>."],
+["funeral","похороны","ˈfjuː.nər.əl","p","…imagining the smooth young gentleman from accounting's <b>funeral</b>."],
+["apart from this one failing","кроме этого единственного недостатка","əˈpɑːt frəm ðɪs wʌn ˈfeɪlɪŋ","p","<b>Apart from this one failing</b>, he was a most moderate young man."],
+["disappointment mingled with cupidity","разочарование смешалось с алчностью","ˌdɪsəˈpɔɪntmənt ˈmɪŋɡ(ə)ld wɪð kjuːˈpɪdɪtɪ","p","<b>Disappointment mingled with cupidity</b> on Peter's bland and youthful face."],
+["rejoicing in the feeling of power","наслаждаясь ощущением власти","rɪˈdʒɔɪsɪŋ ɪn ðə ˈfiːlɪŋ əv ˈpaʊə","p","…<b>rejoicing in the feeling of power</b> that it gave him."],
+["high turnover and productivity","высокий оборот и производительность","haɪ ˈtɜːnəʊvər ənd prɒd.ʌkˈtɪv.ə.ti","p","…but the <b>high turnover and productivity</b> more than justifies it."],
+["trace your lineage","проследить свою родословную","treɪs jɔː ˈlɪniɪdʒ","p","…guaranteeing to <b>trace your lineage</b> for you…"],
+["mentally rehearse","мысленно репетировать","ˈmentəli rəˈhɜːs","p","…<b>mentally rehearsing</b> his coronation speech…"],
+["dial the number","набрать телефонный номер","ˈdaɪ.əl ðə ˈnʌmbə","p","Peter <b>dialed the number</b>, surprising himself by so doing."],
+["What on earth had the man meant?","Что же он вообще имел в виду?","wɒt ɒn ɜːθ","p","<b>What on earth had the man meant?</b> \"We always have to be asked.\""],
+["a perfectly innocent reason","абсолютно безобидное объяснение","ˈpɜːfɪktli ˈɪnəs(ə)nt ˈriːz(ə)n","p","…perhaps there was <b>a perfectly innocent reason</b> why Archie and Gwendolyn had entered the stockroom together."],
+["cupidity","алчность, жадность","kjuːˈpɪdɪtɪ","x","Disappointment mingled with <b>cupidity</b>…"],
+["rejoice (in)","радоваться, ликовать; наслаждаться","rɪˈdʒɔɪs","x","…<b>rejoicing</b> in the feeling of power that it gave him."],
+["productivity","производительность, продуктивность","prɒd.ʌkˈtɪv.ə.ti","x","…the high turnover and <b>productivity</b> more than justifies it."],
+["turnover","оборот (объём продаж за период)","ˈtɜːnəʊvə","x","…the high <b>turnover</b> and productivity…"],
+["rehearse","репетировать","rəˈhɜːs","x","…mentally <b>rehearsing</b> his coronation speech…"],
+["dial","набирать (номер)","ˈdaɪ.əl","x","…and he <b>dialled</b> the number."],
+["innocent","невинный, безобидный","ˈɪnəs(ə)nt","x","…a perfectly <b>innocent</b> reason…"],
+["failing","недостаток, слабость","ˈfeɪlɪŋ","x","Apart from this one <b>failing</b> (one that so many of us share)…"]
+];
+const GAPS=[
+["However, while it is a mistake to get too ___ by a success, it is also wrong to get too downhearted by setbacks.",[["elated"]]],
+["She creates novel structures from the most commonplace resources, and incorporates ___ experimentation into engaging, exuberant grooves.",[["bold"]]],
+["The commercial future of the company ___ very ___.",[["looks","looked"],["promising"]]],
+["Some seemingly old sayings are relevant for all times and ___.",[["in all respects"]]],
+["Apple's efforts to develop its own modem had hit a ___ and were unlikely to be ready for the 2023 iPhones.",[["snag"]]],
+["How could they ___ a beautiful old building like that and put a car park there instead?",[["do away with"]]],
+["The general plot of the movie… offers complex questions for viewers to ___.",[["ponder"]]],
+["Mundruczó did not ___ the scene, save for one walk-through, which Loeb filmed on his iPhone.",[["rehearse"]]],
+["The nonprofit… has provided assistance with ___ arrangements for families who have lost loved ones.",[["funeral"]]],
+["The prank was ___ in that case, police said, but authorities… have warned of a social media trend…",[["innocent"]]],
+["A teenager who is perceived as too free-spirited, ___ bright, overly plump, or physically weak risks being targeted.",[["conspicuously"]]],
+["Barbary lions were… even depicted on national emblems — as in ___ of Morocco and the United Kingdom.",[["the coats of arms","the coat of arms","coats of arms","coat of arms"]]],
+["The company's annual ___ is somewhere around £70.7 million.",[["turnover"]]],
+["What ___ is that awful noise?",[["on earth"]]],
+["More than 50 percent off for Black Friday, the cubes are already a ___.",[["bargain"]]]
+];
+const TR=[
+["Пожалуйста, наберите номер телефона на экране, чтобы подтвердить свою личность.","Please dial the number on the screen to confirm your identity."],
+["Я не мог поверить наглости клиента, который требовал возврата денег за продукт, которым пользовался несколько месяцев.","I couldn't believe the audacity of the customer who demanded a refund for a product he had been using for several months."],
+["Её семья гордится своим королевским происхождением.","Her family is proud of its royal lineage."],
+["Если вы закажете большую партию, вы получите более дешёвый оптовый тариф.","If you place a large order, you will get a cheaper bulk rate."],
+["Наши планы на отпуск наткнулись на препятствие, когда все рейсы были отменены.","Our holiday plans hit a snag when all the flights were cancelled."],
+["Можем ли мы пройтись по инструкциям ещё раз, прежде чем начать?","Can we go over the instructions once more before we start?"],
+["Прежде чем просить о повышении зарплаты, полезно мысленно отрепетировать, что вы хотите сказать.","Before asking for a pay rise, it is useful to mentally rehearse what you want to say."],
+["Гид отвёл нас на менее известный пляж, который был тихим и красивым.","The guide took us to a lesser-known beach, which was quiet and beautiful."],
+["«Относись к другим так, как хочешь, чтобы относились к тебе» — это фундаментальный принцип во многих культурах.","\"Treat others as you would like to be treated\" is a fundamental precept in many cultures."],
+["Прибыльность компании увеличилась после того, как они нашли более дешёвого поставщика.","The company's profit margin increased after they found a cheaper supplier."],
+["Это винтажное платье оказалось очень выгодной покупкой в благотворительном магазине.","This vintage dress turned out to be a real bargain at the charity shop."],
+["Многие страны пытаются покончить с одноразовым пластиком.","Many countries are trying to do away with single-use plastic."],
+["Пожалуйста, отправьте свои чеки в бухгалтерию для возмещения расходов.","Please send your receipts to the accounting department for reimbursement."],
+["Она ответила на сложный вопрос беспечным пожатием плеч.","She answered the difficult question with a nonchalant shrug."],
+["Легенда предупреждает об опасностях алчности и жажды бесконечных сокровищ.","The legend warns of the dangers of cupidity and the thirst for endless treasure."]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const GN={g:"Глоссарий",p:"Упражнение 1.1",x:"Из упражнений"};
+let known=new Set();try{known=new Set(JSON.parse(localStorage.getItem("wh-known")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("wh-known",JSON.stringify([...known]))}catch(e){}};
+let view="cards",rev=false,deck=[],pos=0,shown=false;
+const pool=()=>{const g=$("#grp").value;return W.filter(w=>g==="all"||(g==="left"?!known.has(w[0]):w[3]===g))};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/\b(something|one's|his|her|your)\b/g,"").replace(/[^a-z' -]/g," ").replace(/\s+/g," ").trim().replace(/^(to|a|an|the) /,"");
+const same=(a,b)=>{const x=norm(a),y=norm(b);return x===y||x.replace(/rumor/,"rumour")===y||(y.includes("(")&&x===norm(b.replace(/\(.*?\)/g,"")))};
+function say(t){try{const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,""));u.lang="en-GB";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const spk='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function prog(){const n=W.filter(w=>known.has(w[0])).length;$("#pbar").style.width=(n/W.length*100)+"%";$("#pcount").textContent=`выучено ${n} из ${W.length}`}
+function newDeck(){deck=shuffle(pool());pos=0;shown=false}
+function cards(){
+  const el=$("#v-cards");
+  if(!deck.length||pos>=deck.length){el.innerHTML=`<div class="card done"><div class="w">Колода пройдена</div><p class="muted">Нажми «Заново», или выбери «Только невыученные».</p><div><button class="pri" id="again">Заново</button></div></div>`;$("#again").onclick=()=>{newDeck();cards()};return}
+  const w=deck[pos],front=rev?`<div class="w" style="font-size:clamp(26px,6vw,38px)">${esc(w[1])}</div>`:`<div class="w">${esc(w[0])}</div><div class="tr">[${esc(w[2])}]</div>`;
+  const back=rev?`<div class="w">${esc(w[0])}</div><div class="tr">[${esc(w[2])}]</div>`:`<div class="w" style="font-size:clamp(24px,5.5vw,34px)">${esc(w[1])}</div>`;
+  el.innerHTML=`<div class="card flip" id="cd" role="button" tabindex="0" aria-label="Перевернуть карточку">
+  ${known.has(w[0])?'<span class="stamp">выучено</span>':""}
+  <span class="tag">${GN[w[3]]} · ${pos+1} / ${deck.length}</span>${front}
+  ${shown?back+`<div class="q">${w[4]}</div>`:'<span class="hint">Нажми, чтобы перевернуть · пробел</span>'}
+  <button class="say" id="sp" aria-label="Произнести">${spk}</button></div>
+  <div class="row2"><button class="bad" id="no">Ещё раз</button><button class="good" id="yes">Знаю</button></div>`;
+  $("#cd").onclick=e=>{if(e.target.closest("#sp"))return;shown=!shown;cards()};
+  $("#sp").onclick=()=>say(w[0]);
+  $("#yes").onclick=()=>{known.add(w[0]);save();prog();pos++;shown=false;cards()};
+  $("#no").onclick=()=>{known.delete(w[0]);save();prog();const c=deck.splice(pos,1)[0];deck.splice(Math.min(pos+3,deck.length),0,c);shown=false;cards()};
+}
+let qz={i:0,ok:0,items:[]};
+function quiz(start){
+  const el=$("#v-quiz");
+  if(start){qz={i:0,ok:0,items:shuffle(pool()).slice(0,15)}}
+  if(qz.i>=qz.items.length){el.innerHTML=`<div class="box done"><div class="w">${qz.ok} из ${qz.items.length}</div><p class="muted">правильных ответов</p><button class="pri" id="qa">Ещё тест</button></div>`;$("#qa").onclick=()=>quiz(true);return}
+  const w=qz.items[qz.i],k=rev?0:1,ask=rev?1:0;
+  const opts=shuffle([w,...shuffle(W.filter(x=>x!==w&&x[3]===w[3])).slice(0,3)]);
+  el.innerHTML=`<div class="card" style="cursor:default;min-height:200px"><span class="tag">Вопрос ${qz.i+1} из ${qz.items.length} · верно ${qz.ok}</span><div class="w" style="font-size:clamp(24px,6vw,38px)">${esc(w[ask])}</div>${rev?"":`<div class="tr">[${esc(w[2])}]</div>`}</div>
+  <div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${esc(o[k])}</button>`).join("")}</div><div class="fb" id="qf"></div>`;
+  el.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+    const o=opts[+b.dataset.i],r=o===w;if(r)qz.ok++;
+    el.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(opts[+x.dataset.i]===w)x.className="good"});if(!r)b.className="bad";
+    $("#qf").className="fb "+(r?"r":"x");$("#qf").innerHTML=(r?"Верно. ":"Нет. ")+`<span class="muted" style="font-weight:400">${w[4]}</span>`;
+    setTimeout(()=>{qz.i++;quiz()},r?900:2600)});
+}
+let wr={i:0,items:[],ok:0};
+function write(start){
+  const el=$("#v-write");
+  if(start)wr={i:0,ok:0,items:shuffle(pool())};
+  if(wr.i>=wr.items.length){el.innerHTML=`<div class="box done"><div class="w">${wr.ok} из ${wr.items.length}</div><p class="muted">написано верно с первой попытки</p><button class="pri" id="wa">Заново</button></div>`;$("#wa").onclick=()=>write(true);return}
+  const w=wr.items[wr.i];
+  el.innerHTML=`<div class="card" style="cursor:default;min-height:190px"><span class="tag">${wr.i+1} / ${wr.items.length} · ${GN[w[3]]}</span><div class="w" style="font-size:clamp(24px,6vw,36px)">${esc(w[1])}</div><span class="muted">Напиши по-английски. «something», «one's» и артикль в начале можно не писать.</span></div>
+  <form id="wf" class="bar" style="margin-top:12px"><input id="wi" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1 1 200px" placeholder="english…" aria-label="Ответ"><button class="pri">Проверить</button><button type="button" id="ws">Не помню</button></form><div class="fb" id="wfb"></div>`;
+  const inp=$("#wi");inp.focus();let tries=0;
+  const show=(r)=>{$("#wfb").className="fb "+(r?"r":"x");$("#wfb").innerHTML=(r?"Верно: ":"Правильно: ")+esc(w[0])+` <span class="tr" style="font-weight:400">[${esc(w[2])}]</span><div class="muted" style="font-weight:400">${w[4]}</div><button class="pri" id="wn" style="margin-top:8px">Дальше</button>`;$("#wn").onclick=()=>{wr.i++;write()};$("#wn").focus()};
+  $("#wf").onsubmit=e=>{e.preventDefault();const r=same(inp.value,w[0]);tries++;if(r){if(tries===1)wr.ok++;say(w[0]);show(true)}else if(tries<2){$("#wfb").className="fb x";$("#wfb").textContent="Не совсем. Попробуй ещё раз."}else show(false)};
+  $("#ws").onclick=()=>{tries=9;show(false)};
+}
+function gaps(){
+  $("#v-gaps").innerHTML=`<p class="muted">Вставь слова из глоссария и упражнения 1.1 (форму меняй по смыслу). Нажми «Проверить все».</p>`+GAPS.map((g,i)=>{let k=0;return `<div class="box"><span class="n">${i+1}.</span> ${esc(g[0]).replace(/___/g,()=>`<input class="gap" data-g="${i}" data-k="${k++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Пропуск">`)}<div class="ans" hidden id="ga${i}">${g[1].map(a=>esc(a[0])).join(" … ")}</div></div>`}).join("")+`<div class="bar"><button class="pri" id="gc">Проверить все</button><button id="gs">Показать ответы</button><button id="gr">Очистить</button></div><div class="fb" id="gfb"></div>`;
+  $("#gc").onclick=()=>{let ok=0,all=0;document.querySelectorAll(".gap").forEach(x=>{all++;const r=GAPS[x.dataset.g][1][x.dataset.k].some(a=>norm(a)===norm(x.value));x.className="gap "+(r?"r":"x");if(r)ok++});$("#gfb").className="fb";$("#gfb").textContent=`Верно ${ok} из ${all}`};
+  $("#gs").onclick=()=>GAPS.forEach((g,i)=>$("#ga"+i).hidden=false);
+  $("#gr").onclick=gaps;
+}
+function trans(){
+  $("#v-trans").innerHTML=`<p class="muted">Переведи сам (вслух или в тетради), потом сверься. Это один из возможных вариантов.</p>`+TR.map((t,i)=>`<div class="box"><span class="n">${i+1}.</span> ${esc(t[0])}<div class="ans" hidden id="ta${i}">${esc(t[1])}</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button data-t="${i}">Показать ответ</button><button data-s="${i}" aria-label="Произнести ответ">${spk}</button></div></div>`).join("");
+  $("#v-trans").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const a=$("#ta"+b.dataset.t);a.hidden=!a.hidden;b.textContent=a.hidden?"Показать ответ":"Скрыть"});
+  $("#v-trans").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>say(TR[b.dataset.s][1]));
+}
+function list(){
+  const g=$("#grp").value;
+  $("#v-list").innerHTML=`<input id="ls" placeholder="Поиск по-английски или по-русски" style="width:100%;margin-bottom:10px" aria-label="Поиск"><table class="stack"><thead><tr><th>Слово</th><th>Перевод</th><th>В рассказе</th></tr></thead><tbody id="lb"></tbody></table>`;
+  const draw=()=>{const q=$("#ls").value.toLowerCase().trim();$("#lb").innerHTML=pool().filter(w=>!q||(w[0]+" "+w[1]).toLowerCase().includes(q)).map(w=>`<tr class="${known.has(w[0])?"known":""}"><td class="en">${esc(w[0])}<span class="t">[${esc(w[2])}]</span></td><td>${esc(w[1])}</td><td class="muted">${w[4]}</td></tr>`).join("")||`<tr><td colspan="3" class="muted">Ничего не найдено</td></tr>`};
+  $("#ls").oninput=draw;draw();
+}
+const R={cards:()=>{newDeck();cards()},quiz:()=>quiz(true),write:()=>write(true),gaps,trans,list};
+function go(v){view=v;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  document.querySelectorAll("section").forEach(s=>s.hidden=s.id!=="v-"+v);
+  $("#filters").hidden=v==="gaps"||v==="trans";$("#dir").hidden=v==="write"||v==="list";R[v]()}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
+$("#grp").onchange=()=>R[view]();
+$("#dir").onclick=()=>{rev=!rev;$("#dir").textContent=rev?"RU → EN":"EN → RU";R[view]()};
+document.addEventListener("keydown",e=>{if(view!=="cards"||e.target.matches("input,select,button"))return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();shown=!shown;cards()}else if(e.key==="ArrowRight")$("#yes")?.click();else if(e.key==="ArrowLeft")$("#no")?.click()});
+prog();go("cards");
+}
+</script>
+</body>
+</html>
