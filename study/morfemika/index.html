@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Правила для тетради: морфемика, приставки, Ы/И</title>
+<style>
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+body { font-family: "Inter", "DejaVu Sans", sans-serif; font-size: 9.6pt; line-height: 1.32;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { width: 297mm; height: 210mm; display: flex; position: relative; page-break-after: always; overflow: hidden; }
+.sheet:last-child { page-break-after: auto; }
+.half { width: 148.5mm; height: 210mm; padding: 6mm 8mm 4mm; display: flex; flex-direction: column; gap: 2.6mm; }
+/* линия разреза A4 → 2 × A5 */
+.cut { position: absolute; left: 148.5mm; top: 0; bottom: 0; border-left: 0.35mm dashed #000; }
+.cut span { position: absolute; left: -2.6mm; background: #fff; font-size: 13pt; line-height: 1; padding: 1mm 0; }
+.cut .s1 { top: 3mm; } .cut .s2 { bottom: 3mm; transform: rotate(180deg); }
+.top { display: flex; justify-content: space-between; font-size: 7.5pt; border-bottom: 0.3mm solid #000; padding-bottom: 1mm; }
+.top b { letter-spacing: .04em; text-transform: uppercase; }
+.card { border: 0.4mm solid #000; border-radius: 2.5mm; padding: 2.2mm 3mm 2.4mm; }
+h2 { margin: 0 0 1.4mm; font-size: 11.5pt; line-height: 1.15; display: flex; gap: 2mm; align-items: baseline; }
+h2 .n { display: inline-block; min-width: 5.5mm; height: 5.5mm; border-radius: 50%; background: #000; color: #fff;
+  font-size: 8.5pt; text-align: center; line-height: 5.5mm; flex: none; }
+p { margin: 0 0 1.1mm; }
+ul, ol { margin: 0.5mm 0 1mm; padding-left: 5mm; }
+li { margin: 0.4mm 0; }
+.rule { border-left: 1.2mm solid #000; padding: 0.8mm 0 0.8mm 2.2mm; margin: 0.8mm 0 1.4mm; font-weight: 600; }
+.ex { font-style: italic; }
+.mem { border: 0.3mm dashed #000; border-radius: 1.5mm; padding: 1mm 2mm; margin-top: 1.2mm; }
+.mem::before { content: "★ "; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border: 0.3mm solid #000; padding: 0.9mm 1.6mm; vertical-align: middle; text-align: left; }
+th { background: #e6e6e6; font-size: 9pt; }
+.c { text-align: center; }
+.big { font-size: 13pt; font-weight: 800; }
+.cols { display: flex; gap: 3mm; } .cols > * { flex: 1; }
+.tag { display: inline-block; border: 0.3mm solid #000; border-radius: 1mm; padding: 0 1.2mm; font-weight: 700; margin: 0.3mm 0; }
+.grow { flex: 1; }
+.foot { margin-top: auto; font-size: 7pt; text-align: center; color: #333; }
+
+/* ===== морфемные значки ===== */
+.w { display: inline-block; white-space: nowrap; padding-top: 2.4mm; padding-bottom: 1.4mm; font-style: italic; font-size: 11pt; }
+.m { position: relative; }
+.m::after { content: ""; position: absolute; pointer-events: none; }
+.pr::after { left: 0; right: 0; top: -1.6mm; height: 1.6mm; border-top: 0.35mm solid #000; border-right: 0.35mm solid #000; }
+.rt::after { left: 0; right: 0; top: -2.2mm; height: 2.2mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M1 20 Q50 -18 99 20' fill='none' stroke='black' stroke-width='3' vector-effect='non-scaling-stroke' style='stroke-width:1.3px'/%3E%3C/svg%3E") no-repeat center/100% 100%; }
+.sf::after { left: 0; right: 0; top: -2.2mm; height: 2.2mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpolyline points='2,20 50,1 98,20' fill='none' stroke='black' vector-effect='non-scaling-stroke' style='stroke-width:1.3px'/%3E%3C/svg%3E") no-repeat center/100% 100%; }
+.en { border: 0.35mm solid #000; padding: 0 0.3mm; }
+.en.zero { display: inline-block; width: 2.6mm; height: 3.4mm; vertical-align: -0.4mm; margin-left: 0.4mm; }
+.os { position: relative; }
+.os::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1.2mm; height: 1.2mm; border: 0.35mm solid #000; border-top: none; }
+.sym { display: inline-block; width: 9mm; height: 5mm; position: relative; vertical-align: middle; }
+.sym.pr::after, .sym.rt::after, .sym.sf::after { top: 1mm; height: 3mm; }
+.sym.en { width: 4mm; height: 4mm; margin: 0 2.5mm; }
+.sym.os::after { bottom: 1.5mm; height: 1.5mm; }
+
+/* схема-дерево */
+.tree { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; text-align: center; }
+.tree .head { grid-column: span 2; border: 0.4mm solid #000; border-radius: 1.5mm; font-size: 14pt; font-weight: 800; padding: 0.4mm; }
+.tree .leaf { border: 0.3mm solid #000; border-radius: 1.5mm; padding: 1mm; font-size: 9pt; }
+.tree .leaf b { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ================= ЛИСТ 1 ================= -->
+<div class="sheet">
+<div class="half">
+  <div class="top"><b>Русский язык · правила</b><span>стр. 1</span></div>
+
+  <div class="card">
+    <h2><span class="n">1</span>Шипящие согласные</h2>
+    <p>Шипящие звуки: <b>[ж], [ш], [ч’], [щ’]</b> — буквы <span class="big">Ж Ш Ч Щ</span></p>
+    <table>
+      <tr><th>Всегда твёрдые</th><th>Всегда мягкие</th></tr>
+      <tr><td class="c big">Ж, Ш</td><td class="c big">Ч, Щ</td></tr>
+    </table>
+    <p style="margin-top:1.4mm">После шипящих <b>под ударением</b> слышится [о], но пишется <b>не всегда О!</b></p>
+    <div class="rule">Подбери однокоренное слово с <u>Е</u>:<br>
+      есть такое слово → пиши <b>Ё</b>; нет такого слова → пиши <b>О</b>.</div>
+    <p><b>Ё:</b> <span class="ex">шёл — шедший, жёлтый — желтеть, чёрный — чернеть, щётка — щетина, шёпот — шептать</span></p>
+    <p><b>О:</b> <span class="ex">шов, шорох, обжора, крыжовник, капюшон</span></p>
+    <div class="mem">Почему <b>шЁл</b>, а <b>шОв</b>? Шёл — шедший (есть Е). К слову «шов» слова с Е нет.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>Морфемика и морфема</h2>
+    <p><b>Морфемика</b> — раздел науки о языке, который изучает <b>состав слова</b>.</p>
+    <div class="rule">Морфема — это самая маленькая (минимальная) значимая часть слова.</div>
+    <ul>
+      <li><b>Минимальная</b> — её нельзя разделить на более мелкие значимые части: тогда слово потеряет смысл.</li>
+      <li><b>Значимая</b> — у неё есть своё значение, она добавляет смысл к слову.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>Зачем нужен морфемный разбор?</h2>
+    <ol>
+      <li>Чтобы <b>понять значение</b> слова.</li>
+      <li>Чтобы <b>правильно писать</b> слова.</li>
+      <li>Чтобы <b>образовывать новые</b> слова.</li>
+    </ol>
+  </div>
+
+</div>
+
+<div class="half">
+  <div class="top"><b>Русский язык · правила</b><span>стр. 2</span></div>
+
+  <div class="card">
+    <h2><span class="n">4</span>Виды морфем</h2>
+    <table>
+      <tr><th style="width:24%">Морфема</th><th style="width:16%" class="c">Значок</th><th>Что делает</th></tr>
+      <tr><td><b>Корень</b></td><td class="c"><span class="sym m rt"></span></td><td>Главная часть слова, в ней основное значение.</td></tr>
+      <tr><td><b>Приставка</b></td><td class="c"><span class="sym m pr"></span></td><td>Стоит <b>перед</b> корнем. Образует новые слова.</td></tr>
+      <tr><td><b>Суффикс</b></td><td class="c"><span class="sym m sf"></span></td><td>Стоит <b>после</b> корня. Образует новые слова.</td></tr>
+      <tr><td><b>Окончание</b></td><td class="c"><span class="sym en"></span></td><td>Изменяемая часть. Образует формы слова, связывает слова в предложении.</td></tr>
+      <tr><td><b>Основа</b></td><td class="c"><span class="sym m os"></span></td><td>Всё слово <b>без окончания</b>.</td></tr>
+    </table>
+    <p style="margin-top:1.2mm">Пример: <span class="w" data-m="!pr:под rt:сказ sf:к en:а"></span> &nbsp; <span class="w" data-m="!rt:лес sf:н en:ой"></span></p>
+  </div>
+  <div class="card">
+    <h2><span class="n">5</span>Порядок морфемного разбора</h2>
+    <p>Разбираем слово <b>заморозки</b>:</p>
+    <table>
+      <tr><th style="width:52%">Что делаю</th><th>Пример</th></tr>
+      <tr><td><b>1.</b> Изменяю форму слова, чтобы выделить <b>окончание</b>.</td>
+          <td><span class="ex">(что?) заморозк<u>и</u>,<br>(о чём?) о заморозк<u>ах</u></span></td></tr>
+      <tr><td><b>2.</b> Выделяю <b>основу</b> — всё слово без окончания.</td>
+          <td><span class="w" data-m="!tx:заморозк en:и"></span></td></tr>
+      <tr><td><b>3.</b> Подбираю однокоренные слова, чтобы выделить <b>корень</b>.</td>
+          <td><span class="w" data-m="rt:мороз"></span>, <span class="w" data-m="rt:мороз tx:ный"></span>, <span class="w" data-m="tx:за rt:мороз tx:ки"></span></td></tr>
+      <tr><td><b>4.</b> Выделяю <b>приставку</b> — она стоит перед корнем.</td>
+          <td><span class="w" data-m="pr:за rt:мороз tx:ки"></span></td></tr>
+      <tr><td><b>5.</b> Выделяю <b>суффикс</b> — он стоит после корня.</td>
+          <td><span class="w" data-m="pr:за rt:мороз sf:к tx:и"></span></td></tr>
+      <tr><td><b>6.</b> Выделяю все части графически и проверяю. Определяю, каким способом образовано слово.</td>
+          <td><span class="w" data-m="!pr:за rt:мороз sf:к en:и"></span><br>
+          <span style="font-size:8.5pt">приставочно-суффиксальный способ</span></td></tr>
+    </table>
+    <div class="mem">Сначала <b>окончание и основа</b>, потом <b>корень</b>, потом всё, что до корня и после него.</div>
+  </div>
+  <div class="foot">Масштаб печати 100% · разрезать по пунктиру посередине</div>
+</div>
+<div class="cut"><span class="s1">✂</span><span class="s2">✂</span></div>
+</div>
+
+<!-- ================= ЛИСТ 2 ================= -->
+<div class="sheet">
+<div class="half">
+  <div class="top"><b>Русский язык · правила</b><span>стр. 3</span></div>
+
+  <div class="card">
+    <h2><span class="n">6</span>Приставка</h2>
+    <div class="rule">Приставка — значимая часть слова, которая стоит перед корнем и служит для образования новых слов.</div>
+    <p><b>Что делает приставка:</b></p>
+    <ul>
+      <li>образует новые слова: <span class="ex">лететь → <u>при</u>лететь</span></li>
+      <li>изменяет значение: <span class="ex">писать → <u>пере</u>писать</span></li>
+      <li>придаёт оттенок действию: <span class="ex">сделать, <u>до</u>делать, <u>пере</u>делать</span></li>
+    </ul>
+    <p><b>Выделяем приставки:</b></p>
+    <p style="line-height:1.1">
+      <span class="w" data-m="!pr:по rt:беж sf:а sf:л en:"></span>&nbsp;
+      <span class="w" data-m="!pr:пере rt:прыг sf:ну sf:л en:"></span>&nbsp;
+      <span class="w" data-m="!pr:за rt:пись en:"></span>&nbsp;
+      <span class="w" data-m="!pr:с rt:дел sf:а sf:л en:"></span>&nbsp;
+      <span class="w" data-m="!pr:по rt:дар sf:ок en:"></span></p>
+    <p style="font-size:8.5pt">Пустой квадрат — <b>нулевое окончание</b>: его не слышно, но при изменении слова оно появляется (подарок — подарк<u>а</u>).</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">7</span>Неизменяемые приставки: как не ошибиться?</h2>
+    <p>Эти приставки <b>всегда пишутся одинаково</b>, как бы они ни звучали:</p>
+    <p style="font-size:11pt; line-height:1.55">
+      <span class="tag">в-</span> <span class="tag">во-</span> <span class="tag">вы-</span> <span class="tag">до-</span>
+      <span class="tag">за-</span> <span class="tag">на-</span> <span class="tag">над-</span> <span class="tag">о-</span>
+      <span class="tag">об-</span> <span class="tag">от-</span> <span class="tag">по-</span> <span class="tag">под-</span>
+      <span class="tag">пере-</span> <span class="tag">пред-</span> <span class="tag">про-</span> <span class="tag">с-</span> <span class="tag">со-</span></p>
+    <p class="ex">сделать (слышим [з]), подписать (слышим [т]), отдать (слышим [д])</p>
+    <ol>
+      <li>Выдели <b>корень</b> в слове.</li>
+      <li>Определи, какая часть стоит <b>перед корнем</b>.</li>
+      <li>Узнал в ней неизменяемую приставку? → <b>Пиши её по памяти!</b></li>
+      <li>Не уверен? → Вспомни список или посмотри в <b>словарь</b>!</li>
+    </ol>
+    <div class="mem">Приставки <b>С-</b> не бывает с буквой З: <i>сделать, сбить, сжечь</i> — всегда <b>С</b>.</div>
+  </div>
+</div>
+
+<div class="half">
+  <div class="top"><b>Русский язык · правила</b><span>стр. 4</span></div>
+
+  <div class="card">
+    <h2><span class="n">8</span>Ы — И после приставок</h2>
+    <p><b>Орфограмма</b> — написание букв Ы и И после приставок. Выбор буквы зависит от того, какая приставка: <b>русская или иноязычная</b>, на <b>согласную или гласную</b>.</p>
+    <div class="rule">После русских приставок, оканчивающихся на согласную, перед корнем на И пишется Ы.</div>
+    <p>Русские приставки на согласную: <b>с-, раз-, без-, из-, вз-, низ-, чрез-, об-, от-, под-, над-, пред-</b> и др.</p>
+    <table>
+      <tr><td>с + играть → <b>сЫграть</b></td><td>под + играл → <b>подЫграл</b></td></tr>
+      <tr><td>раз + искать → <b>разЫскать</b></td><td>без + идейный → <b>безЫдейный</b></td></tr>
+      <tr><td>пред + история → <b>предЫстория</b></td><td>без + инициативный → <b>безЫнициативный</b></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">9</span>Когда буква И сохраняется?</h2>
+    <p><b>1. После иноязычных приставок</b> — всегда И, как бы ни звучало:</p>
+    <p><b>дез-, контр-, пост-, суб-, супер-, транс-, пан-, анти-, гипер-</b></p>
+    <p class="ex">дез + инфекция → дезИнфекция, контр + игра → контрИгра,<br>
+      супер + игра → суперИгра, суб + инспектор → субИнспектор</p>
+    <p><b>2. После приставок на гласную:</b></p>
+    <p class="ex">по + играть → поИграть, до + изучить → доИзучить, пере + играть → переИграть</p>
+    <p><b>3. Исключения</b> — пишется И:</p>
+    <ul>
+      <li>после <b>меж-</b> и <b>сверх-</b>: <span class="ex">межИнститутский, сверхИнтересный</span></li>
+      <li>слово <b>взИмать</b> (хотя приставка вз- на согласную)</li>
+    </ul>
+  </div>
+  <div class="foot">Масштаб печати 100% · разрезать по пунктиру посередине</div>
+</div>
+<div class="cut"><span class="s1">✂</span><span class="s2">✂</span></div>
+</div>
+
+<!-- ================= ЛИСТ 3 ================= -->
+<div class="sheet">
+<div class="half">
+  <div class="top"><b>Русский язык · правила</b><span>стр. 5</span></div>
+
+  <div class="card">
+    <h2><span class="n">10</span>Алгоритм: Ы или И после приставки?</h2>
+    <ol>
+      <li>Найди <b>приставку</b>.</li>
+      <li>Определи, чем она оканчивается — на <b>гласную</b> или <b>согласную</b>.</li>
+      <li>Установи, <b>русская</b> она или <b>иноязычная</b>.</li>
+      <li>Русская и на согласную → пиши <b>Ы</b>.</li>
+      <li>Иноязычная или на гласную → пиши <b>И</b>.</li>
+      <li>Проверь, не относится ли слово к <b>исключениям</b> (меж-, сверх-, взимать).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">11</span>Таблица-схема (обобщение)</h2>
+    <table>
+      <tr><th>Условие</th><th class="c" style="width:16%">Пишется</th><th>Примеры</th></tr>
+      <tr><td>После русских приставок на согласную</td><td class="c big">Ы</td><td class="ex">сыграть, разыскать</td></tr>
+      <tr><td>После иноязычных приставок</td><td class="c big">И</td><td class="ex">дезинфекция, суперигра</td></tr>
+      <tr><td>После приставок на гласную</td><td class="c big">И</td><td class="ex">поиграть, доизучить</td></tr>
+      <tr><td>Исключения: меж-, сверх-, взимать</td><td class="c big">И</td><td class="ex">сверхинтересный, взимать</td></tr>
+    </table>
+    <div class="mem">Коротко: <b>русская + согласная → Ы</b>. Во всех остальных случаях → <b>И</b>.</div>
+  </div>
+  <div class="foot">Масштаб печати 100% · разрезать по пунктиру посередине</div>
+</div>
+
+<div class="half">
+  <div class="top"><b>Русский язык · правила</b><span>стр. 6</span></div>
+
+  <div class="card">
+    <h2><span class="n">12</span>Буквы И — Ы после Ц</h2>
+    <div class="cols">
+      <div>
+        <p><b>И пишется:</b></p>
+        <p>• в <b>корне</b> слова:<br><span class="w" data-m="rt:цирк"></span>, <span class="w" data-m="rt:цифр tx:а"></span>, <span class="w" data-m="rt:циркул tx:ь"></span>, <span class="w" data-m="rt:цитат tx:а"></span></p>
+        <p>• в словах на <b>-ция</b>:<br><span class="ex">стан<u>ция</u>, лек<u>ция</u>, информа<u>ция</u>, коллек<u>ция</u>, инструк<u>ция</u>, экспеди<u>ция</u>, иллюстра<u>ция</u></span></p>
+      </div>
+      <div>
+        <p><b>Ы пишется:</b></p>
+        <p>• в <b>окончаниях</b>:<br><span class="ex">улиц<span class="en">ы</span>, птиц<span class="en">ы</span>, огурц<span class="en">ы</span>, страниц<span class="en">ы</span>, молодц<span class="en">ы</span>, куц<span class="en">ый</span>, бледнолиц<span class="en">ый</span></span></p>
+        <p>• в <b>суффиксе -ЫН</b>:<br><span class="ex">сестриц<b>ын</b> платок, лисиц<b>ын</b> хвост, куниц<b>ын</b> след, цариц<b>ын</b> дворец</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">13</span>Схема «Ы — И после Ц»</h2>
+    <div class="tree">
+      <div class="head">И</div><div class="head">Ы</div>
+      <div class="leaf"><b>в корне</b>цирк, цифра</div>
+      <div class="leaf"><b>на -ция</b>лекция, станция</div>
+      <div class="leaf"><b>в окончании</b>огурцы, куцый</div>
+      <div class="leaf"><b>в суффиксе -ын</b>сестрицын, лисицын</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">14</span>Слова-исключения (Ы в корне)</h2>
+    <p>В корнях нескольких слов вопреки правилу пишется <b>Ы</b>. Их нужно запомнить:</p>
+    <p style="font-size:12pt; font-weight:800; text-align:center; margin:1.2mm 0">цЫган, цЫплёнок, на цЫпочках, цЫкнуть, цЫц</p>
+    <p>Однокоренные слова тоже пишутся с Ы: <span class="ex">цыганский, цыганка, цыплята, цыплячий, цып-цып</span>.</p>
+    <div class="mem">Фраза-помощница: <b><i>Цыган на цыпочках цыкнул цыплёнку: «Цыц!»</i></b></div>
+  </div>
+  <div class="foot">Масштаб печати 100% · разрезать по пунктиру посередине</div>
+</div>
+<div class="cut"><span class="s1">✂</span><span class="s2">✂</span></div>
+</div>
+
+<script>
+// data-m="!pr:под rt:сказ sf:к en:а"  (! — подчеркнуть основу; en: пусто — нулевое окончание; tx: — без значка)
+document.querySelectorAll('.w[data-m]').forEach(el => {
+  let spec = el.dataset.m.trim(), base = spec.startsWith('!');
+  if (base) spec = spec.slice(1);
+  const parts = spec.split(/\s+/).map(t => { const i = t.indexOf(':'); return [t.slice(0, i), t.slice(i + 1)]; });
+  const mk = ([k, v]) => {
+    if (k === 'en') return v ? `<span class="en">${v}</span>` : `<span class="en zero"></span>`;
+    if (k === 'tx') return v;
+    return `<span class="m ${k}">${v}</span>`;
+  };
+  const stem = parts.filter(p => p[0] !== 'en').map(mk).join('');
+  const end = parts.filter(p => p[0] === 'en').map(mk).join('');
+  el.innerHTML = (base ? `<span class="os">${stem}</span>` : stem) + end;
+});
+</script>
+</body>
+</html>
