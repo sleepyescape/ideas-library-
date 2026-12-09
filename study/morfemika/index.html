@@ -14,14 +14,14 @@ body { font-family: "Inter", "DejaVu Sans", sans-serif; font-size: 9.6pt; line-h
 .half { width: 148.5mm; height: 210mm; padding: 6mm 8mm 4mm; display: flex; flex-direction: column; gap: 2.6mm; }
 /* линия разреза A4 → 2 × A5 */
 .cut { position: absolute; left: 148.5mm; top: 0; bottom: 0; border-left: 0.35mm dashed #000; }
-.cut span { position: absolute; left: -2.6mm; background: #fff; font-size: 13pt; line-height: 1; padding: 1mm 0; }
+.cut span { position: absolute; left: -2.6mm; background: #fff; font-size: 1.354em; line-height: 1; padding: 1mm 0; }
 .cut .s1 { top: 3mm; } .cut .s2 { bottom: 3mm; transform: rotate(180deg); }
-.top { display: flex; justify-content: space-between; font-size: 7.5pt; border-bottom: 0.3mm solid #000; padding-bottom: 1mm; }
+.top { display: flex; justify-content: space-between; font-size: 0.781em; border-bottom: 0.3mm solid #000; padding-bottom: 1mm; }
 .top b { letter-spacing: .04em; text-transform: uppercase; }
 .card { border: 0.4mm solid #000; border-radius: 2.5mm; padding: 2.2mm 3mm 2.4mm; }
-h2 { margin: 0 0 1.4mm; font-size: 11.5pt; line-height: 1.15; display: flex; gap: 2mm; align-items: baseline; }
-h2 .n { display: inline-block; min-width: 5.5mm; height: 5.5mm; border-radius: 50%; background: #000; color: #fff;
-  font-size: 8.5pt; text-align: center; line-height: 5.5mm; flex: none; }
+h2 { margin: 0 0 1.4mm; font-size: 1.198em; line-height: 1.15; display: flex; gap: 2mm; align-items: baseline; }
+h2 .n { display: inline-block; min-width: 1.6em; height: 1.6em; border-radius: 50%; background: #000; color: #fff;
+  font-size: 0.885em; text-align: center; line-height: 1.6em; flex: none; align-self: center; }
 p { margin: 0 0 1.1mm; }
 ul, ol { margin: 0.5mm 0 1mm; padding-left: 5mm; }
 li { margin: 0.4mm 0; }
@@ -31,16 +31,16 @@ li { margin: 0.4mm 0; }
 .mem::before { content: "★ "; }
 table { border-collapse: collapse; width: 100%; }
 td, th { border: 0.3mm solid #000; padding: 0.9mm 1.6mm; vertical-align: middle; text-align: left; }
-th { background: #e6e6e6; font-size: 9pt; }
+th { background: #e6e6e6; font-size: 0.938em; }
 .c { text-align: center; }
-.big { font-size: 13pt; font-weight: 800; }
+.big { font-size: 1.354em; font-weight: 800; }
 .cols { display: flex; gap: 3mm; } .cols > * { flex: 1; }
 .tag { display: inline-block; border: 0.3mm solid #000; border-radius: 1mm; padding: 0 1.2mm; font-weight: 700; margin: 0.3mm 0; }
 .grow { flex: 1; }
-.foot { margin-top: auto; font-size: 7pt; text-align: center; color: #333; }
+.foot { margin-top: auto; font-size: 0.729em; text-align: center; color: #333; }
 
 /* ===== морфемные значки ===== */
-.w { display: inline-block; white-space: nowrap; padding-top: 2.4mm; padding-bottom: 1.4mm; font-style: italic; font-size: 11pt; }
+.w { display: inline-block; white-space: nowrap; padding-top: 2.4mm; padding-bottom: 1.4mm; font-style: italic; font-size: 1.146em; }
 .m { position: relative; }
 .m::after { content: ""; position: absolute; pointer-events: none; }
 .pr::after { left: 0; right: 0; top: -1.6mm; height: 1.6mm; border-top: 0.35mm solid #000; border-right: 0.35mm solid #000; }
@@ -59,8 +59,8 @@ th { background: #e6e6e6; font-size: 9pt; }
 
 /* схема-дерево */
 .tree { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; text-align: center; }
-.tree .head { grid-column: span 2; border: 0.4mm solid #000; border-radius: 1.5mm; font-size: 14pt; font-weight: 800; padding: 0.4mm; }
-.tree .leaf { border: 0.3mm solid #000; border-radius: 1.5mm; padding: 1mm; font-size: 9pt; }
+.tree .head { grid-column: span 2; border: 0.4mm solid #000; border-radius: 1.5mm; font-size: 1.458em; font-weight: 800; padding: 0.4mm; }
+.tree .leaf { border: 0.3mm solid #000; border-radius: 1.5mm; padding: 1mm; font-size: 0.938em; }
 .tree .leaf b { display: block; }
 </style>
 </head>
@@ -112,10 +112,10 @@ th { background: #e6e6e6; font-size: 9pt; }
     <h2><span class="n">4</span>Виды морфем</h2>
     <table>
       <tr><th style="width:24%">Морфема</th><th style="width:16%" class="c">Значок</th><th>Что делает</th></tr>
-      <tr><td><b>Корень</b></td><td class="c"><span class="sym m rt"></span></td><td>Главная часть слова, в ней основное значение.</td></tr>
-      <tr><td><b>Приставка</b></td><td class="c"><span class="sym m pr"></span></td><td>Стоит <b>перед</b> корнем. Образует новые слова.</td></tr>
-      <tr><td><b>Суффикс</b></td><td class="c"><span class="sym m sf"></span></td><td>Стоит <b>после</b> корня. Образует новые слова.</td></tr>
-      <tr><td><b>Окончание</b></td><td class="c"><span class="sym en"></span></td><td>Изменяемая часть. Образует формы слова, связывает слова в предложении.</td></tr>
+      <tr><td><b>Корень</b></td><td class="c"><span class="sym m rt"></span></td><td>Главная часть, основное значение.</td></tr>
+      <tr><td><b>Приставка</b></td><td class="c"><span class="sym m pr"></span></td><td><b>Перед</b> корнем, образует новые слова.</td></tr>
+      <tr><td><b>Суффикс</b></td><td class="c"><span class="sym m sf"></span></td><td><b>После</b> корня, образует новые слова.</td></tr>
+      <tr><td><b>Окончание</b></td><td class="c"><span class="sym en"></span></td><td>Изменяемая часть, связывает слова в предложении.</td></tr>
       <tr><td><b>Основа</b></td><td class="c"><span class="sym m os"></span></td><td>Всё слово <b>без окончания</b>.</td></tr>
     </table>
     <p style="margin-top:1.2mm">Пример: <span class="w" data-m="!pr:под rt:сказ sf:к en:а"></span> &nbsp; <span class="w" data-m="!rt:лес sf:н en:ой"></span></p>
@@ -130,14 +130,14 @@ th { background: #e6e6e6; font-size: 9pt; }
       <tr><td><b>2.</b> Выделяю <b>основу</b> — всё слово без окончания.</td>
           <td><span class="w" data-m="!tx:заморозк en:и"></span></td></tr>
       <tr><td><b>3.</b> Подбираю однокоренные слова, чтобы выделить <b>корень</b>.</td>
-          <td><span class="w" data-m="rt:мороз"></span>, <span class="w" data-m="rt:мороз tx:ный"></span>, <span class="w" data-m="tx:за rt:мороз tx:ки"></span></td></tr>
+          <td><span class="w" data-m="rt:мороз"></span>, <span class="w" data-m="rt:мороз tx:ный"></span></td></tr>
       <tr><td><b>4.</b> Выделяю <b>приставку</b> — она стоит перед корнем.</td>
           <td><span class="w" data-m="pr:за rt:мороз tx:ки"></span></td></tr>
       <tr><td><b>5.</b> Выделяю <b>суффикс</b> — он стоит после корня.</td>
           <td><span class="w" data-m="pr:за rt:мороз sf:к tx:и"></span></td></tr>
       <tr><td><b>6.</b> Выделяю все части графически и проверяю. Определяю, каким способом образовано слово.</td>
           <td><span class="w" data-m="!pr:за rt:мороз sf:к en:и"></span><br>
-          <span style="font-size:8.5pt">приставочно-суффиксальный способ</span></td></tr>
+          <span style="font-size:0.885em">приставочно-суффиксальный способ</span></td></tr>
     </table>
     <div class="mem">Сначала <b>окончание и основа</b>, потом <b>корень</b>, потом всё, что до корня и после него.</div>
   </div>
@@ -165,13 +165,13 @@ th { background: #e6e6e6; font-size: 9pt; }
       <span class="w" data-m="!pr:за rt:пись en:"></span>&nbsp;
       <span class="w" data-m="!pr:с rt:дел sf:а sf:л en:"></span>&nbsp;
       <span class="w" data-m="!pr:по rt:дар sf:ок en:"></span></p>
-    <p style="font-size:8.5pt">Пустой квадрат — <b>нулевое окончание</b>: его не слышно, но при изменении слова оно появляется (подарок — подарк<u>а</u>).</p>
+    <p style="font-size:0.885em">Пустой квадрат — <b>нулевое окончание</b>: его не слышно, но при изменении слова оно появляется (подарок — подарк<u>а</u>).</p>
   </div>
 
   <div class="card">
     <h2><span class="n">7</span>Неизменяемые приставки: как не ошибиться?</h2>
     <p>Эти приставки <b>всегда пишутся одинаково</b>, как бы они ни звучали:</p>
-    <p style="font-size:11pt; line-height:1.55">
+    <p style="font-size:1.146em; line-height:1.55">
       <span class="tag">в-</span> <span class="tag">во-</span> <span class="tag">вы-</span> <span class="tag">до-</span>
       <span class="tag">за-</span> <span class="tag">на-</span> <span class="tag">над-</span> <span class="tag">о-</span>
       <span class="tag">об-</span> <span class="tag">от-</span> <span class="tag">по-</span> <span class="tag">под-</span>
@@ -280,7 +280,7 @@ th { background: #e6e6e6; font-size: 9pt; }
   <div class="card">
     <h2><span class="n">14</span>Слова-исключения (Ы в корне)</h2>
     <p>В корнях нескольких слов вопреки правилу пишется <b>Ы</b>. Их нужно запомнить:</p>
-    <p style="font-size:12pt; font-weight:800; text-align:center; margin:1.2mm 0">цЫган, цЫплёнок, на цЫпочках, цЫкнуть, цЫц</p>
+    <p style="font-size:1.250em; font-weight:800; text-align:center; margin:1.2mm 0">цЫган, цЫплёнок, на цЫпочках, цЫкнуть, цЫц</p>
     <p>Однокоренные слова тоже пишутся с Ы: <span class="ex">цыганский, цыганка, цыплята, цыплячий, цып-цып</span>.</p>
     <div class="mem">Фраза-помощница: <b><i>Цыган на цыпочках цыкнул цыплёнку: «Цыц!»</i></b></div>
   </div>
@@ -302,6 +302,15 @@ document.querySelectorAll('.w[data-m]').forEach(el => {
   const stem = parts.filter(p => p[0] !== 'en').map(mk).join('');
   const end = parts.filter(p => p[0] === 'en').map(mk).join('');
   el.innerHTML = (base ? `<span class="os">${stem}</span>` : stem) + end;
+});
+
+// подгоняем размер шрифта каждой половинки, чтобы правила заполнили страницу A5
+document.querySelectorAll('.half').forEach(h => {
+  const fits = () => h.scrollHeight <= h.clientHeight + 0.5;
+  let lo = 9.6, hi = 15;
+  for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; h.style.fontSize = mid + 'pt'; if (fits()) lo = mid; else hi = mid; }
+  h.style.fontSize = lo + 'pt';
+  h.dataset.fs = lo.toFixed(2);
 });
 </script>
 </body>
