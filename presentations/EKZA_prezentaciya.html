@@ -286,14 +286,13 @@ h2{font-size:44px;line-height:1.04}
 .render{position:absolute;left:-40px;top:150px;width:960px;height:540px}
 .render img{width:100%;height:100%}
 .render{transform-origin:0 0}
-.render .fr{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;opacity:0}
-.render .fr.p{visibility:inherit;opacity:1;z-index:1}
-.render .fr.v{visibility:inherit;opacity:1;z-index:2;transition:opacity 70ms linear}
+.render .fr{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.render .fr.v{visibility:visible}
 .render .crop{position:absolute;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
 .s4.on .render{animation:camOut 1.15s cubic-bezier(.6,0,.2,1) both .7s}
 @keyframes camOut{from{transform:var(--zoom)}to{transform:none}}
 .s4.on .render .crop{animation:fadeOut .2s linear both 1.85s}
-.s4.on .render .fr{animation:show .3s linear backwards 1.55s}
+.s4.on .render .fr{animation:show .3s linear both 1.55s}
 .s4.on .a{animation-delay:calc(var(--d,0) * 50ms + 4200ms)}
 .s4.on .w>span{animation-delay:calc(var(--wi) * 40ms + 4100ms)}
 .s4.on .callouts .dot{animation-delay:calc(var(--i) * .1s + 4.25s)}
@@ -1129,8 +1128,15 @@ body.lite .grain,body.lite .bar3d .card,body.lite .flowbar i{animation-play-stat
     const f0 = Math.min(LAST, Math.floor(t)), f1 = Math.min(LAST, f0 + 1), fr = t - f0;
     const c = vorCv.getContext('2d'), a = vorIm[f0], b = vorIm[f1];
     if (a.complete && a.naturalWidth) {
-      c.clearRect(0, 0, 1280, 246); c.globalAlpha = 1; c.drawImage(a, 0, 0);
-      if (fr > 0.01 && b.complete && b.naturalWidth) { c.globalAlpha = fr; c.drawImage(b, 0, 0); c.globalAlpha = 1; }
+      // точное смешивание (1-fr)·A + fr·B: полупрозрачная тень не удваивается и не мерцает
+      c.clearRect(0, 0, 1280, 246);
+      const mix = fr > 0.02 && fr < 0.98 && b.complete && b.naturalWidth;
+      if (!mix) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.drawImage(fr >= 0.98 && b.complete ? b : a, 0, 0); }
+      else {
+        c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1 - fr; c.drawImage(a, 0, 0);
+        c.globalCompositeOperation = 'lighter'; c.globalAlpha = fr; c.drawImage(b, 0, 0);
+        c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+      }
     }
     if (!co) return;
     const dots = co.querySelectorAll('.dot'), labs = co.querySelectorAll('.lab'), lines = co.querySelectorAll('line');
@@ -1160,7 +1166,7 @@ body.lite .grain,body.lite .bar3d .card,body.lite .flowbar i{animation-play-stat
   let seqT = [];
   const playSeq = () => {
     seqT.forEach(clearTimeout); seqT = [];
-    const show = i => frs.forEach((im, j) => { const was = im.classList.contains('v'); im.classList.toggle('p', was && j !== i); if (!was && j !== i) im.classList.remove('p'); im.classList.toggle('v', j === i); });
+    const show = i => frs.forEach((im, j) => im.classList.toggle('v', j === i));
     show(0);
     frs.forEach((_, i) => { if (i) seqT.push(setTimeout(() => show(i), i < 20 ? 1900 + (i - 1) * 45 : 2780 + (i - 20) * 35)); });
   };
