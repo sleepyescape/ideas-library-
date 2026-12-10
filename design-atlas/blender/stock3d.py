@@ -509,8 +509,118 @@ def scene_coins(F):
     camera((2.4, -8.6, 3.6), (0, 0, 1.0), lens=48, dof=8.9, fstop=4)
 
 
+def box(name, size, loc, m, bevel=0.02):
+    o = add('cube', loc=loc, size=1)
+    o.dimensions = size
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    o.name = name
+    return assign(smooth(o, bevel=bevel, segments=2), m)
+
+
+def scene_vorsino(F):
+    """Ворсино: грузовик EKZA подъехал к рефконтейнеру на ж/д платформе, 8 паллет переезжают в контейнер.
+    Контейнер и поезд — участок покупателя. Боковые стенки контейнера и фургона сняты (разрез)."""
+    studio()
+    white = mat('white', '#EEF0EE', rough=0.45, bump=0.03, bump_scale=40)
+    rib = mat('rib', '#DADDDB', rough=0.5)
+    dark = mat('dark', '#2A2D32', rough=0.5, metal=0.2)
+    steel = mat('steel', '#8E949A', rough=0.3, metal=1.0)
+    deck = mat('deck', '#3B3F45', rough=0.6, metal=0.3)
+    sleeper = mat('sleeper', '#4A3B30', rough=0.8)
+    red = mat('red', '#B8262F', rough=0.4, coat=0.3)
+    grey = mat('grey', '#9AA0A6', rough=0.45)
+    glass = mat('glass', '#1A2430', rough=0.1, metal=0.4)
+    blue = mat('blue', '#2D6FB5', rough=0.4)
+    cab = mat('cab', '#F4F4F1', rough=0.35, coat=0.4)
+    kraft = mat('kraft', '#C9925A', rough=0.7, bump=0.05, bump_scale=60)
+    wood = mat('wood', '#B08A5A', rough=0.8)
+    label = mat('label', '#F1E6C8', rough=0.6)
+    # путь
+    for side in (-0.76, 0.76):
+        box('rail', (31, 0.08, 0.14), (-8.3, side, 0.07), steel, 0)
+    for k in range(-36, 11):
+        box('sl', (0.25, 2.5, 0.12), (k * 0.65, 0, 0.0), sleeper, 0.01)
+    # упор в конце пути и бетонная площадка под грузовиком
+    box('stop', (0.5, 2.6, 0.9), (7.35, 0, 0.45), red, 0.05)
+    # платформа с тележками
+    box('deck', (13.2, 2.7, 0.3), (0, 0, 1.15), deck)
+    for x in (-5.0, 5.0):
+        box('bogie', (2.6, 1.9, 0.45), (x, 0, 0.62), dark)
+        for dx in (-0.85, 0.85):
+            for y in (-0.76, 0.76):
+                w = add('cylinder', loc=(x + dx, y, 0.45), rot=(90, 0, 0), radius=0.45, depth=0.14, vertices=32)
+                assign(smooth(w), steel)
+    # локомотив (без логотипов), слева
+    box('loco', (12.5, 3.0, 3.4), (-13.6, 0, 2.95), red, 0.12)
+    box('locoroof', (12.3, 2.8, 0.35), (-13.6, 0, 4.8), grey, 0.08)
+    box('stripe', (12.55, 3.05, 0.22), (-13.6, 0, 2.2), grey, 0.02)
+    box('loco_under', (11.5, 2.2, 0.9), (-13.6, 0, 0.95), dark)
+    for x in (-18.0, -9.2):
+        box('lbogie', (3.2, 1.9, 0.5), (x, 0, 0.6), dark)
+    for i in range(5):
+        box('win', (0.9, 0.04, 0.7), (-18.5 + i * 1.6, -1.51, 3.6), glass, 0.02)
+    box('cabwin', (0.05, 2.4, 0.9), (-19.86, 0, 3.7), glass, 0.02)
+    # рефконтейнер 20' на платформе: x 0.2..6.26, разрез со стороны камеры (y-)
+    cx0, L, W, H, z0 = 0.2, 6.06, 2.44, 2.59, 1.3
+    box('c_floor', (L, W, 0.08), (cx0 + L / 2, 0, z0 + 0.04), steel, 0.01)
+    box('c_back', (L, 0.06, H), (cx0 + L / 2, W / 2, z0 + H / 2), white, 0.01)
+    box('c_roof', (L, W, 0.08), (cx0 + L / 2, 0, z0 + H - 0.04), white, 0.01)
+    for k in range(14):
+        box('c_rib', (0.12, 0.05, H - 0.2), (cx0 + 0.3 + k * 0.42, W / 2 + 0.05, z0 + H / 2), rib, 0.01)
+    box('c_reefer', (0.32, W, H), (cx0 - 0.16, 0, z0 + H / 2), dark, 0.03)
+    box('c_blue', (0.34, W + 0.02, 0.12), (cx0 - 0.16, 0, z0 + H - 0.25), blue, 0.01)
+    for y in (-W / 2, W / 2):
+        box('c_post', (0.14, 0.14, H), (cx0 + L, y, z0 + H / 2), white, 0.02)
+        box('c_rail_top', (L, 0.12, 0.14), (cx0 + L / 2, y, z0 + H - 0.07), white, 0.02)
+        box('c_rail_bot', (L, 0.12, 0.14), (cx0 + L / 2, y, z0 + 0.07), white, 0.02)
+    # створки дверей распахнуты вдоль боковин
+    for y, sgn in ((W / 2, 1), (-W / 2, -1)):
+        box('c_door', (0.06, W / 2, H - 0.1), (cx0 + L + 0.08, y + sgn * W / 4 + sgn * 0.02, z0 + H / 2), white, 0.01)
+    # грузовик EKZA: кузов x 7.4..14.4 (разрез со стороны камеры), кабина дальше
+    tz = 1.3
+    box('t_floor', (7.0, 2.45, 0.12), (11.7, 0, tz - 0.06), grey, 0.01)
+    box('t_back', (7.0, 0.06, 2.5), (11.7, 1.2, tz + 1.25), cab, 0.01)
+    area_light('TruckFill', (11.7, -4.0, 3.2), (75, 0, 0), 5, 260, '#FFFFFF').visible_camera = False
+    box('t_roof', (7.0, 2.45, 0.08), (11.7, 0, tz + 2.5), white, 0.01)
+    box('t_front', (0.08, 2.45, 2.5), (15.2, 0, tz + 1.25), white, 0.01)
+    box('t_chassis', (9.4, 1.6, 0.5), (12.8, 0, 0.85), dark)
+    box('t_cab', (2.2, 2.45, 2.4), (16.5, 0, 2.0), cab, 0.12)
+    box('t_cabwin', (0.05, 2.1, 0.9), (17.62, 0, 2.6), glass, 0.02)
+    box('t_cabside', (1.0, 0.04, 0.7), (16.7, -1.24, 2.6), glass, 0.02)
+    box('t_stripe', (7.0, 0.03, 0.18), (11.7, 1.24, tz + 0.4), blue, 0.0)
+    for x in (9.1, 10.4, 16.4):
+        for y in (-1.0, 1.0):
+            w = add('cylinder', loc=(x, y, 0.5), rot=(90, 0, 0), radius=0.5, depth=0.35, vertices=32)
+            assign(smooth(w), dark)
+    # пандус-мост между фургоном и контейнером
+    box('ramp', (2.0, 2.2, 0.06), (7.3, 0, tz + 0.02), steel, 0.01)
+    # 8 паллет: из фургона (x 8..14) — в контейнер (x 0.9..5.4), два ряда
+    starts, finals = [], []
+    for i in range(8):
+        row = -0.5 if i % 2 == 0 else 0.5
+        finals.append((cx0 + 0.75 + (i // 2) * 1.25, row))
+        starts.append((9.0 + (i // 2) * 1.45, row))
+    for i in range(8):
+        root = bpy.data.objects.new('pal%d' % i, None)
+        bpy.context.collection.objects.link(root)
+        parts = [box('pb', (1.2, 0.8, 0.14), (0, 0, 0.07), wood, 0.01),
+                 box('pc', (1.16, 0.76, 1.25), (0, 0, 0.14 + 0.625), kraft, 0.03),
+                 box('pl', (0.36, 0.02, 0.5), (0.2, -0.39, 0.85), label, 0.0)]
+        for o in parts:
+            o.parent = root
+        (sx, sy), (fx, fy) = starts[i], finals[i]
+        t0 = 6 + i * 10
+        def fn(f, sx=sx, sy=sy, fx=fx, fy=fy, t0=t0):
+            t = ease((f - t0) / 14)
+            lift = 0.06 * math.sin(math.pi * t)
+            return {'loc': (sx + (fx - sx) * t, sy + (fy - sy) * t, tz + lift)}
+        key_all(root, F, fn)
+    lights(key=1500, rim=900)
+    camera((11.0, -17.0, 5.6), (6.3, 0.6, 3.3), lens=21, dof=18.0, fstop=11)
+
+
 SCENES = {'candles': scene_candles, 'herd': scene_herd, 'dice': scene_dice, 'scales': scene_scales,
-          'lens': scene_lens, 'anchor': scene_anchor, 'rocket': scene_rocket, 'coins': scene_coins}
+          'lens': scene_lens, 'anchor': scene_anchor, 'rocket': scene_rocket, 'coins': scene_coins, 'vorsino': scene_vorsino}
 
 
 def main(argv):

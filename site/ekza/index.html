@@ -25,21 +25,21 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .slide{position:absolute;inset:0;visibility:hidden;overflow:hidden}
 .slide.on,.slide.leaving{visibility:visible}.slide.on{z-index:2}.slide.leaving{z-index:1}
 .grain{position:absolute;inset:-50%;z-index:40;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
 
 /* переходы */
 .on.t-push{animation:pushIn .9s var(--snap) both}@keyframes pushIn{from{transform:translateX(100%)}}
-.leaving.t-push{animation:pushOut .9s var(--snap) both}@keyframes pushOut{to{transform:translateX(-30%);filter:brightness(.4)}}
+.leaving.t-push{animation:pushOut .9s var(--snap) both}@keyframes pushOut{to{transform:translateX(-30%);opacity:.35}}
 .on.t-back{animation:backIn .9s var(--snap) both}@keyframes backIn{from{transform:translateX(-100%)}}
-.leaving.t-back{animation:backOut .9s var(--snap) both}@keyframes backOut{to{transform:translateX(30%);filter:brightness(.4)}}
-.on.t-zoom{animation:zoomIn 1s var(--ease) both}@keyframes zoomIn{from{transform:scale(1.15);opacity:0;filter:blur(10px)}}
+.leaving.t-back{animation:backOut .9s var(--snap) both}@keyframes backOut{to{transform:translateX(30%);opacity:.35}}
+.on.t-zoom{animation:zoomIn 1s var(--ease) both}@keyframes zoomIn{from{transform:scale(1.08);opacity:0}}
 .leaving.t-zoom{animation:fadeOut .9s ease both}@keyframes fadeOut{to{opacity:0}}
 .on.t-circle{animation:circIn 1s var(--snap) both}
 @keyframes circIn{from{clip-path:circle(0% at var(--cx,50%) var(--cy,50%))}to{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}}
-.leaving.t-circle{animation:sink 1s ease both}@keyframes sink{to{transform:scale(.94);filter:brightness(.5)}}
+.leaving.t-circle{animation:sink 1s ease both}@keyframes sink{to{transform:scale(.96);opacity:.4}}
 .on.t-up{animation:upIn .9s var(--snap) both}@keyframes upIn{from{transform:translateY(100%)}}
-.leaving.t-up{animation:upOut .9s var(--snap) both}@keyframes upOut{to{transform:translateY(-25%);filter:brightness(.4)}}
+.leaving.t-up{animation:upOut .9s var(--snap) both}@keyframes upOut{to{transform:translateY(-25%);opacity:.35}}
 .on.t-wipe{animation:wipe 1s var(--snap) both}
 @keyframes wipe{from{clip-path:polygon(0 0,0 0,-30% 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
 .on.t-curtain{animation:curtain 1s var(--snap) both}
@@ -47,7 +47,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 
 /* появления */
 .a{opacity:0}
-.on .a{animation:rise .8s var(--out) both;animation-delay:calc(var(--d,0) * 110ms + 550ms)}
+.on .a{animation:rise .9s var(--out) both;will-change:transform,opacity;animation-delay:calc(var(--d,0) * 110ms + 550ms)}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .on .fade{animation:show .9s ease both;animation-delay:calc(var(--d,0) * 110ms + 550ms)}
 @keyframes show{from{opacity:0}to{opacity:1}}
@@ -159,13 +159,14 @@ h2{font-size:44px;line-height:1.04}
 .render{position:absolute;left:-40px;top:150px;width:960px;height:540px}
 .render img{width:100%;height:100%}
 .render{transform-origin:0 0}
-.render .fr{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
-.render .fr.v{visibility:visible}
+.render .fr{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;opacity:0}
+.render .fr.p{visibility:inherit;opacity:1;z-index:1}
+.render .fr.v{visibility:inherit;opacity:1;z-index:2;transition:opacity 70ms linear}
 .render .crop{position:absolute;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
 .s4.on .render{animation:camOut 1.15s cubic-bezier(.6,0,.2,1) both .7s}
 @keyframes camOut{from{transform:var(--zoom)}to{transform:none}}
 .s4.on .render .crop{animation:fadeOut .2s linear both 1.85s}
-.s4.on .render .fr{animation:show .3s linear both 1.55s}
+.s4.on .render .fr{animation:show .3s linear backwards 1.55s}
 .s4.on .a{animation-delay:calc(var(--d,0) * 50ms + 4200ms)}
 .s4.on .w>span{animation-delay:calc(var(--wi) * 40ms + 4100ms)}
 .s4.on .callouts .dot{animation-delay:calc(var(--i) * .1s + 4.25s)}
@@ -206,7 +207,7 @@ h2{font-size:44px;line-height:1.04}
 .s5 .map{position:absolute;inset:0}
 .s5 .map img{width:100%;height:100%;display:block}
 .on .s5 .map,.s5.on .map{animation:mapIn 2s var(--ease) both}
-@keyframes mapIn{from{transform:scale(1.08);filter:brightness(.4)}}
+@keyframes mapIn{from{transform:scale(1.06);opacity:.4}}
 .s5 .ov{position:absolute;inset:0;width:1280px;height:720px}
 .s5 .route{fill:none;stroke:var(--gold);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(242,193,46,.6))}
 .s5.on .route{animation:draw 7s linear forwards 1s}
@@ -441,6 +442,31 @@ h2{font-size:44px;line-height:1.04}
 
 /* UI */
 #progress{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);transition:width .6s var(--ease);z-index:70}
+#toc{position:absolute;left:64px;top:516px;z-index:20;font:600 15px var(--font)}
+#toc>button{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 20px 0 18px;border-radius:25px;border:0;background:var(--ink);color:#F6F0E6;font:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(29,23,18,.22);transition:transform .25s var(--out),box-shadow .25s}
+#toc>button:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(29,23,18,.3)}
+#toc>button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#toc .ic{display:grid;gap:3px}#toc .ic i{display:block;width:16px;height:2px;border-radius:1px;background:var(--gold)}#toc .ic i:nth-child(2){width:11px}
+#toc .chev{width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(-45deg) translateY(2px);transition:transform .3s var(--out);opacity:.7}
+#toc.open .chev{transform:rotate(135deg) translate(-2px,1px)}
+#toc .panel{position:absolute;left:0;bottom:64px;width:790px;padding:16px 14px 12px;box-sizing:border-box;border-radius:18px;background:#1E1712;color:#F6F0E6;box-shadow:0 30px 70px rgba(20,14,10,.45);clip-path:inset(100% 0 0 0 round 18px);opacity:0;visibility:hidden;transition:clip-path .45s var(--out),opacity .25s,visibility 0s .45s}
+#toc.open .panel{clip-path:inset(0 0 0 0 round 18px);opacity:1;visibility:visible;transition:clip-path .5s var(--out),opacity .2s}
+#toc .tochd{display:flex;justify-content:space-between;align-items:baseline;padding:2px 8px 10px;border-bottom:1px solid rgba(246,240,230,.12);margin-bottom:6px}
+#toc .tochd b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+#toc .tochd span{font-size:12px;color:rgba(246,240,230,.5);font-weight:500}
+#toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(7,auto);column-gap:8px}
+#toc li{opacity:0;transform:translateY(8px);transition:opacity .25s,transform .3s var(--out)}
+#toc.open li{opacity:1;transform:none;transition-delay:calc(var(--k) * 28ms + 120ms)}
+#toc li button{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:10px;color:rgba(246,240,230,.86);font:500 14px/1.3 var(--font);cursor:pointer;transition:background .15s,color .15s}
+#toc li button span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(201,154,46,.55);color:var(--gold);font:700 12px var(--font)}
+#toc li button em{font-style:normal;font-size:11px;color:var(--gold);opacity:0}
+#toc li button:hover,#toc li button:focus-visible{background:rgba(246,240,230,.08);color:#fff;outline:none}
+#toc li button:hover em{opacity:.9}
+#toc li.cur button{background:rgba(201,154,46,.16);color:#fff;font-weight:700}
+#toc li.cur button span{background:var(--gold);color:#1E1712;border-color:var(--gold)}
+#toc li.cur button em{opacity:1}
+body.noui #toc{display:none}
+@media print{#toc{display:none}}
 #ui{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;z-index:80;opacity:0;transition:opacity .3s}
 #ui{pointer-events:none}body.ui #ui,#ui:focus-within{opacity:1;pointer-events:auto}body.noui #ui{display:none}
 #ui button{height:40px;min-width:44px;padding:0 12px;border-radius:10px;border:0;background:rgba(245,239,228,.95);color:var(--ink);font:600 13px var(--font);cursor:pointer}
@@ -527,6 +553,45 @@ body.lite .grain,body.lite .bar3d .card,body.lite .flowbar i{animation-play-stat
 .pay11 .ar{width:40px;height:2px;background:var(--gold);position:relative}
 .pay11 .ar::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:9px solid var(--gold);border-right:0}
 .on .pay11{animation:rise .7s var(--out) both 3.7s}
+
+/* слайд FCA Ворсино с 3D */
+.s4.v2.on .render{animation:none}
+.s4.v2 .render .vor{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent)}
+.s4.v2.on .a{animation-delay:calc(var(--d,0) * 60ms + 500ms)}
+.s4.v2.on .w>span{animation-delay:calc(var(--wi) * 50ms + 350ms)}
+.s4.v2.on .callouts .dot{animation-delay:calc(var(--i) * .12s + .25s)}
+.s4.v2.on .callouts line{animation-delay:calc(var(--i) * .12s + .35s)}
+.s4.v2.on .callouts .lab{animation-delay:calc(var(--i) * .12s + .45s)}
+.s4.v2.on .meter i{animation-delay:1.4s}
+.s4.v2.on .avito{animation-delay:2.4s}
+.s4.v2 .callouts .lab{width:250px}
+.s4.v2 .callouts .lab b{white-space:nowrap}
+.s4.v2 .callouts .lab.ek b{color:#1F6B3A}
+.s4.v2 .callouts .lab.rt b{color:#B8262F}
+.s4.v2 .render{left:-40px;top:300px;width:1360px;height:261px}
+.s4.v2 .render .vor{object-fit:fill}
+.s4.v2 .callouts{left:0;top:0;width:1280px;height:720px}
+.s4.v2 .side4{top:58px;right:56px;width:470px;flex-direction:row;gap:34px}
+.s4.v2 .side4>div{flex:1}
+.s4.v2 .avito{top:auto;bottom:34px;right:56px;width:380px}
+.s4.v2 .copy{width:660px}
+.s4.v2 h2{font-size:40px}
+.s4.fca .copy{top:44px;width:1150px}
+.s4.fca h2{font-size:40px}
+.s4.fca .render{top:196px}
+.s4.fca .callouts .lab{width:270px}
+.s4.fca .callouts .lab.risk{width:auto;transform:translateX(-50%);background:#C99A2E;color:#1E1712;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.s4.fca .callouts .lab.risk b{color:#1E1712;font-size:13px;font-weight:800;letter-spacing:.02em}
+.s4.fca .duties{position:absolute;left:64px;right:64px;top:470px;display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.s4.fca .duties::before{content:"";position:absolute;left:50%;top:-10px;bottom:-6px;width:2px;background:#C99A2E;opacity:.7}
+.s4.fca .col h3{margin:0 0 8px;font-size:19px;font-weight:800}
+.s4.fca .col h3 span{font-weight:500;font-size:14px;color:var(--mute);margin-left:6px}
+.s4.fca .col.ek h3{color:#1F6B3A}.s4.fca .col.rt h3{color:#B8262F}
+.s4.fca .col ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:5px 18px}
+.s4.fca .col li{font-size:13.5px;line-height:1.3;color:#3A322B;padding-left:13px;position:relative}
+.s4.fca .col li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%}
+.s4.fca .col.ek li::before{background:#1F6B3A}.s4.fca .col.rt li::before{background:#B8262F}
+.s4.fca .dfoot{position:absolute;left:64px;right:64px;bottom:26px;padding:9px 14px;border-radius:8px;background:rgba(201,154,46,.16);font-size:13px;color:#3A322B}
 </style>
 </head>
 <body>
@@ -625,21 +690,23 @@ body.lite .grain,body.lite .bar3d .card,body.lite .flowbar i{animation-play-stat
   <div class="credit" id="cr5"></div>
 </section>
 
-<!-- 6 · Поезд и FCA -->
-<section class="slide s6" data-tr="wipe" data-notes="FCA, контейнерный терминал Ворсино, Incoterms 2020. В отличие от DAP Шанхай, наши расходы ограничены российским участком. В Ворсино товар передаётся перевозчику покупателя на прибывшем транспорте, готовым к разгрузке, — здесь переходят риски. Право собственности по контракту — после полной оплаты. EKZA отвечает за закупку, упаковку, погрузку в автомобиль, доставку до Ворсино, экспортное оформление и документы. RT-Mart — за рефконтейнер (аренда, подача, эксплуатация, возврат), разгрузку и загрузку в Ворсино, международную перевозку, импорт, маркировку и страхование.">
-  <div class="ph"><img src="img/train.jpg" alt="Контейнерный поезд на берегу Байкала"></div>
+<!-- 6 · FCA Ворсино: обязанности сторон + перегрузка в рефконтейнер -->
+<section class="slide s4 v2 fca" data-tr="push" data-notes="FCA, контейнерный терминал Ворсино, Incoterms 2020. Мы привозим партию в Ворсино на своём автомобиле: закупка, упаковка и паллетизация, погрузка в автомобиль и доставка до терминала — зона EKZA, как и экспортное оформление, документы и наши банковские комиссии. В Ворсино товар передаётся перевозчику покупателя на прибывшем транспорте, готовым к разгрузке, — здесь переходят риски. Дальше всё на стороне RT-Mart: подача рефконтейнера, разгрузка автомобиля и загрузка товара в контейнер, международная перевозка поездом через Хоргос, импортное оформление, маркировка и страхование. Аренда, подача, эксплуатация и возврат рефконтейнера — ответственность покупателя. Партия — 728 коробов на 8 европаллетах, брутто 3 964,36 кг. Право собственности переходит к RT-Mart после полной оплаты.">
   <div class="copy">
-    <div class="kick a" style="--d:0;color:var(--gold)">Распределение обязанностей сторон · FCA, Incoterms 2020</div>
+    <div class="kick a" style="--d:0">Распределение обязанностей сторон · FCA, Incoterms 2020</div>
     <h2 data-words>FCA Ворсино: дальше риск несёт покупатель</h2>
-    <p class="lead a" style="--d:6">Мы не финансируем международный участок. Право собственности переходит к RT-Mart после полной оплаты.</p>
   </div>
-  <div class="relay">
-    <div class="side l"><h3>EKZA (продавец)</h3><ul><li style="--i:0">Закупка продукции</li><li style="--i:1">Упаковка и паллетизация</li><li style="--i:2">Погрузка в автомобиль</li><li style="--i:3">Доставка до Ворсино</li><li style="--i:4">Экспортное таможенное оформление</li><li style="--i:5">Подготовка экспортных документов</li><li style="--i:6">Банковские комиссии</li></ul></div>
-    <div class="mid"><span>Ворсино</span></div>
-    <div class="side r"><h3>RT-Mart (покупатель)</h3><ul><li style="--i:0">Подача рефконтейнера</li><li style="--i:1">Разгрузка автомобиля в Ворсино</li><li style="--i:2">Загрузка товара в контейнер</li><li style="--i:3">Международная перевозка</li><li style="--i:4">Импортное таможенное оформление</li><li style="--i:5">Маркировка для рынка КНР</li><li style="--i:6">Страхование по условиям контракта и остальные банковские комиссии</li></ul></div>
-    <div class="foot">Аренда, подача, эксплуатация и возврат рефконтейнера относятся к ответственности покупателя.</div>
+  <div class="render" id="renderF" role="img" aria-label="3D: грузовик EKZA задом подъезжает к рефконтейнеру на платформе, паллеты переезжают в контейнер"><canvas class="vor" id="vorCv" width="1280" height="246"></canvas></div>
+  <div class="callouts" id="calloutsF"><svg viewBox="0 0 1280 720"><line pathLength="1" x1="1212" y1="311" x2="1110" y2="200" style="--i:0"/><line pathLength="1" x1="791" y1="293" x2="780" y2="190" style="--i:1"/><line pathLength="1" x1="641" y1="348" x2="641" y2="430" style="--i:2"/><line pathLength="1" x1="223" y1="298" x2="170" y2="200" style="--i:3"/></svg>
+    <i class="dot" style="left:1212px;top:311px;--i:0"></i><div class="lab rt" style="left:1000px;top:140px;--i:0"><b>Ж/д перевозка — RT-Mart</b>до Шанхая через Хоргос</div>
+    <i class="dot" style="left:791px;top:293px;--i:1"></i><div class="lab rt" style="left:690px;top:128px;--i:1"><b>Рефконтейнер — RT-Mart</b>аренда, подача, эксплуатация, возврат</div>
+    <i class="dot" style="left:641px;top:348px;--i:2"></i><div class="lab risk" style="left:641px;top:430px;--i:2"><b>Ворсино · переход риска</b></div>
+    <i class="dot" style="left:223px;top:298px;--i:3"></i><div class="lab ek" style="left:64px;top:140px;--i:3"><b>Доставка до Ворсино — EKZA</b>на своём автомобиле</div></div>
+  <div class="duties">
+    <div class="col ek a" style="--d:5"><h3>EKZA <span>продавец</span></h3><ul><li style="--i:0">Закупка продукции</li><li style="--i:1">Упаковка и паллетизация</li><li style="--i:2">Погрузка в автомобиль</li><li style="--i:3">Доставка до Ворсино</li><li style="--i:4">Экспортное таможенное оформление</li><li style="--i:5">Подготовка экспортных документов</li><li style="--i:6">Банковские комиссии</li></ul></div>
+    <div class="col rt a" style="--d:6"><h3>RT-Mart <span>покупатель</span></h3><ul><li style="--i:0">Подача рефконтейнера</li><li style="--i:1">Разгрузка автомобиля в Ворсино</li><li style="--i:2">Загрузка товара в контейнер</li><li style="--i:3">Международная перевозка</li><li style="--i:4">Импортное таможенное оформление</li><li style="--i:5">Маркировка для рынка КНР</li><li style="--i:6">Страхование по условиям контракта и остальные банковские комиссии</li></ul></div>
   </div>
-  <div class="credit" id="cr6"></div>
+  <div class="dfoot a" style="--d:8">Аренда, подача, эксплуатация и возврат рефконтейнера относятся к ответственности покупателя · право собственности — после полной оплаты</div>
 </section>
 
 <!-- 7 · Смета -->
@@ -803,6 +870,7 @@ body.lite .grain,body.lite .bar3d .card,body.lite .flowbar i{animation-play-stat
     <h1 data-words>Спасибо <span class="serif">за внимание</span></h1>
     <p class="lead a" style="--d:5">Готовы ответить на вопросы</p>
   </div>
+  <nav id="toc" class="a" style="--d:7" aria-label="Содержание"><button id="tocBtn" aria-expanded="false" aria-controls="tocPanel"><span class="ic"><i></i><i></i><i></i></span>Содержание<span class="chev"></span></button><div class="panel" id="tocPanel"><div class="tochd"><b>Содержание</b><span id="tocN"></span></div><ol id="tocList"></ol></div></nav>
   <div class="bar3d"><div class="shadow"></div><div class="card"><img src="img/alenka-wrapper.png" alt="Шоколад «Алёнка», обёртка"><div class="glare"></div></div></div>
 </section>
 
@@ -918,10 +986,54 @@ body.lite .grain,body.lite .bar3d .card,body.lite .flowbar i{animation-play-stat
     Object.assign(cropImg.style, { left: CROP.x * f + 'px', top: CROP.y * f + 'px', width: CROP.w * f + 'px', height: CROP.h * f + 'px' });
     render.style.setProperty('--zoom', `translate(${40 - K * CROP.x * f}px, ${-150 - K * CROP.y * f}px) scale(${K})`);
   }
+  // Ворсино: покадровая анимация + подписи, привязанные к объектам сцены
+  const VORF = ["img/vor/f_0001.webp", "img/vor/f_0002.webp", "img/vor/f_0003.webp", "img/vor/f_0004.webp", "img/vor/f_0005.webp", "img/vor/f_0006.webp", "img/vor/f_0007.webp", "img/vor/f_0008.webp", "img/vor/f_0009.webp", "img/vor/f_0010.webp", "img/vor/f_0011.webp", "img/vor/f_0012.webp", "img/vor/f_0013.webp", "img/vor/f_0014.webp", "img/vor/f_0015.webp", "img/vor/f_0016.webp", "img/vor/f_0017.webp", "img/vor/f_0018.webp", "img/vor/f_0019.webp", "img/vor/f_0020.webp", "img/vor/f_0021.webp", "img/vor/f_0022.webp", "img/vor/f_0023.webp", "img/vor/f_0024.webp", "img/vor/f_0025.webp", "img/vor/f_0026.webp", "img/vor/f_0027.webp", "img/vor/f_0028.webp", "img/vor/f_0029.webp", "img/vor/f_0030.webp", "img/vor/f_0031.webp", "img/vor/f_0032.webp", "img/vor/f_0033.webp", "img/vor/f_0034.webp", "img/vor/f_0035.webp", "img/vor/f_0036.webp", "img/vor/f_0037.webp", "img/vor/f_0038.webp", "img/vor/f_0039.webp", "img/vor/f_0040.webp", "img/vor/f_0041.webp", "img/vor/f_0042.webp", "img/vor/f_0043.webp", "img/vor/f_0044.webp", "img/vor/f_0045.webp", "img/vor/f_0046.webp", "img/vor/f_0047.webp", "img/vor/f_0048.webp", "img/vor/f_0049.webp", "img/vor/f_0050.webp", "img/vor/f_0051.webp", "img/vor/f_0052.webp", "img/vor/f_0053.webp", "img/vor/f_0054.webp", "img/vor/f_0055.webp", "img/vor/f_0056.webp", "img/vor/f_0057.webp", "img/vor/f_0058.webp", "img/vor/f_0059.webp", "img/vor/f_0060.webp", "img/vor/f_0061.webp", "img/vor/f_0062.webp", "img/vor/f_0063.webp", "img/vor/f_0064.webp", "img/vor/f_0065.webp", "img/vor/f_0066.webp", "img/vor/f_0067.webp", "img/vor/f_0068.webp", "img/vor/f_0069.webp", "img/vor/f_0070.webp", "img/vor/f_0071.webp", "img/vor/f_0072.webp", "img/vor/f_0073.webp", "img/vor/f_0074.webp", "img/vor/f_0075.webp", "img/vor/f_0076.webp", "img/vor/f_0077.webp", "img/vor/f_0078.webp", "img/vor/f_0079.webp", "img/vor/f_0080.webp", "img/vor/f_0081.webp", "img/vor/f_0082.webp", "img/vor/f_0083.webp", "img/vor/f_0084.webp", "img/vor/f_0085.webp", "img/vor/f_0086.webp", "img/vor/f_0087.webp", "img/vor/f_0088.webp", "img/vor/f_0089.webp", "img/vor/f_0090.webp", "img/vor/f_0091.webp", "img/vor/f_0092.webp", "img/vor/f_0093.webp", "img/vor/f_0094.webp", "img/vor/f_0095.webp", "img/vor/f_0096.webp", "img/vor/f_0097.webp", "img/vor/f_0098.webp", "img/vor/f_0099.webp", "img/vor/f_0100.webp"];
+  const VORP = [[[661.3, 80.6], [326.3, 65.2], [-188.8, 64.0], [-478.4, 60.7]], [[662.0, 80.6], [326.9, 65.2], [-187.5, 64.1], [-477.2, 60.7]], [[664.1, 80.7], [328.8, 65.2], [-183.6, 64.2], [-473.6, 60.8]], [[667.4, 80.7], [331.7, 65.3], [-177.2, 64.4], [-467.7, 61.0]], [[672.0, 80.9], [335.8, 65.4], [-168.5, 64.6], [-459.6, 61.2]], [[677.8, 81.0], [340.9, 65.6], [-157.6, 65.0], [-449.6, 61.6]], [[684.7, 81.2], [347.1, 65.7], [-144.7, 65.4], [-437.6, 61.9]], [[692.6, 81.5], [354.1, 65.9], [-129.8, 65.8], [-423.8, 62.4]], [[701.6, 81.7], [362.1, 66.1], [-113.0, 66.3], [-408.2, 62.8]], [[711.5, 82.0], [370.9, 66.4], [-94.5, 66.9], [-391.1, 63.4]], [[722.4, 82.3], [380.4, 66.7], [-74.4, 67.5], [-372.5, 63.9]], [[734.0, 82.7], [390.8, 66.9], [-52.8, 68.1], [-352.5, 64.6]], [[746.5, 83.0], [401.8, 67.2], [-29.8, 68.8], [-331.3, 65.2]], [[759.6, 83.4], [413.5, 67.6], [-5.6, 69.5], [-308.9, 65.9]], [[773.5, 83.8], [425.7, 67.9], [19.8, 70.3], [-285.4, 66.7]], [[788.0, 84.2], [438.5, 68.3], [46.2, 71.1], [-261.0, 67.4]], [[803.0, 84.6], [451.8, 68.6], [73.4, 71.9], [-235.9, 68.2]], [[818.5, 85.1], [465.5, 69.0], [101.4, 72.8], [-210.0, 69.0]], [[834.5, 85.5], [479.6, 69.4], [130.0, 73.6], [-183.6, 69.8]], [[850.8, 86.0], [494.1, 69.8], [159.0, 74.5], [-156.8, 70.6]], [[867.4, 86.5], [508.8, 70.2], [188.3, 75.4], [-129.7, 71.5]], [[884.3, 87.0], [523.7, 70.6], [217.8, 76.3], [-102.5, 72.3]], [[901.4, 87.5], [538.8, 71.1], [247.2, 77.1], [-75.3, 73.2]], [[918.6, 88.0], [554.0, 71.5], [276.5, 78.0], [-48.4, 74.0]], [[935.9, 88.4], [569.2, 71.9], [305.3, 78.9], [-21.7, 74.8]], [[953.1, 88.9], [584.4, 72.3], [333.7, 79.7], [4.4, 75.7]], [[970.3, 89.4], [599.5, 72.7], [361.2, 80.6], [29.8, 76.4]], [[987.3, 89.9], [614.5, 73.2], [387.8, 81.4], [54.3, 77.2]], [[1004.1, 90.4], [629.3, 73.6], [413.3, 82.1], [77.8, 77.9]], [[1020.5, 90.9], [643.8, 74.0], [437.4, 82.9], [100.0, 78.6]], [[1036.6, 91.3], [658.0, 74.4], [460.0, 83.5], [120.7, 79.3]], [[1052.2, 91.8], [671.7, 74.7], [480.7, 84.2], [139.9, 79.9]], [[1067.3, 92.2], [685.0, 75.1], [499.5, 84.7], [157.2, 80.4]], [[1081.8, 92.6], [697.8, 75.5], [516.1, 85.2], [172.4, 80.9]], [[1095.6, 93.0], [709.9, 75.8], [530.3, 85.6], [185.5, 81.3]], [[1108.6, 93.4], [721.3, 76.1], [541.8, 86.0], [196.1, 81.6]], [[1120.8, 93.8], [732.0, 76.4], [551.6, 86.3], [205.1, 81.9]], [[1132.0, 94.1], [741.9, 76.7], [564.2, 86.8], [213.4, 82.1]], [[1142.2, 94.4], [750.8, 76.9], [581.7, 89.2], [220.9, 82.4]], [[1151.3, 94.6], [758.8, 77.2], [600.7, 95.4], [227.7, 82.6]], [[1159.2, 94.9], [765.8, 77.4], [617.2, 105.5], [233.5, 82.8]], [[1165.9, 95.0], [771.6, 77.5], [628.6, 116.9], [238.4, 82.9]], [[1171.2, 95.2], [776.3, 77.6], [635.0, 126.0], [242.4, 83.0]], [[1175.1, 95.3], [779.7, 77.7], [638.4, 129.6], [245.2, 83.1]], [[1177.5, 95.4], [781.8, 77.8], [640.3, 129.6], [247.0, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]], [[1178.3, 95.4], [782.5, 77.8], [641.0, 129.7], [247.6, 83.2]]];
+  const vorCv = document.getElementById('vorCv');
+  const vorIm = VORF.map(src => { const im = new Image(); im.src = src; return im; });
+  const co = document.getElementById('calloutsF');
+  const rEl = document.getElementById('renderF');
+  const SC = (rEl ? rEl.offsetWidth : 1360) / 1280, OX = rEl ? rEl.offsetLeft : -40, OY = rEl ? rEl.offsetTop : 300, LAST = VORP.length - 1;
+  const pt = (f, k) => [OX + VORP[f][k][0] * SC, OY + VORP[f][k][1] * SC];
+  let vorRaf = 0;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const vorDraw = t => {                         // t — дробный номер кадра: соседние кадры смешиваются
+    if (!vorCv) return;
+    const f0 = Math.min(LAST, Math.floor(t)), f1 = Math.min(LAST, f0 + 1), fr = t - f0;
+    const c = vorCv.getContext('2d'), a = vorIm[f0], b = vorIm[f1];
+    if (a.complete && a.naturalWidth) {
+      c.clearRect(0, 0, 1280, 246); c.globalAlpha = 1; c.drawImage(a, 0, 0);
+      if (fr > 0.01 && b.complete && b.naturalWidth) { c.globalAlpha = fr; c.drawImage(b, 0, 0); c.globalAlpha = 1; }
+    }
+    if (!co) return;
+    const dots = co.querySelectorAll('.dot'), labs = co.querySelectorAll('.lab'), lines = co.querySelectorAll('line');
+    dots.forEach((d, k) => {
+      const p0 = pt(f0, k), p1 = pt(f1, k), [X, Y] = pt(LAST, k);
+      const tr = `${(lerp(p0[0], p1[0], fr) - X).toFixed(2)}px ${(lerp(p0[1], p1[1], fr) - Y).toFixed(2)}px`;
+      d.style.translate = tr; labs[k].style.translate = tr; lines[k].style.translate = tr;
+    });
+  };
+  if (co) co.querySelectorAll('.dot').forEach((d, k) => {
+    const [X, Y] = pt(LAST, k); d.style.left = X + 'px'; d.style.top = Y + 'px';
+    const ln = co.querySelectorAll('line')[k]; ln.setAttribute('x1', X.toFixed(1)); ln.setAttribute('y1', Y.toFixed(1));
+  });
+  const playVor = () => {
+    if (!vorCv) return;
+    cancelAnimationFrame(vorRaf);
+    let t0 = null;
+    vorDraw(0);
+    const step = ts => {
+      if (t0 === null) t0 = ts;
+      const t = Math.min(LAST, (ts - t0) / (1000 / 24));
+      vorDraw(t);
+      if (t < LAST) vorRaf = requestAnimationFrame(step);
+    };
+    Promise.all(vorIm.slice(0, 24).map(im => im.decode ? im.decode().catch(() => {}) : 0)).then(() => { vorRaf = requestAnimationFrame(step); });
+  };
   let seqT = [];
   const playSeq = () => {
     seqT.forEach(clearTimeout); seqT = [];
-    const show = i => frs.forEach((im, j) => im.classList.toggle('v', j === i));
+    const show = i => frs.forEach((im, j) => { const was = im.classList.contains('v'); im.classList.toggle('p', was && j !== i); if (!was && j !== i) im.classList.remove('p'); im.classList.toggle('v', j === i); });
     show(0);
     frs.forEach((_, i) => { if (i) seqT.push(setTimeout(() => show(i), i < 20 ? 1900 + (i - 1) * 45 : 2780 + (i - 20) * 35)); });
   };
@@ -964,6 +1076,7 @@ body.lite .grain,body.lite .bar3d .card,body.lite .flowbar i{animation-play-stat
     cur = n;
     runCounters(next);
     if (next.contains(render)) playSeq();
+    if (vorCv && next.contains(vorCv)) playVor();
     document.getElementById('count').textContent = `${n + 1} / ${slides.length}`;
     document.getElementById('progress').style.width = `${(n + 1) / slides.length * 100}%`;
     history.replaceState(null, '', '#' + (n + 1));
@@ -998,6 +1111,31 @@ body.lite .grain,body.lite .bar3d .card,body.lite .flowbar i{animation-play-stat
   document.getElementById('nt').onclick = () => notes.classList.toggle('show');
   document.getElementById('rp').onclick = replay;
   document.getElementById('fs').onclick = toggleFs;
+  // содержание: закрыто по умолчанию; открывается нажатием или задержанным наведением, плавно разворачивается
+  {
+    const toc = document.getElementById('toc'), list = document.getElementById('tocList'), btn = document.getElementById('tocBtn');
+    document.getElementById('tocN').textContent = `${slides.length} слайдов`;
+    const setOpen = o => { if (o) mark(); toc.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
+    slides.forEach((sl, i) => {
+      const h = sl.querySelector('h1, h2'), t = (h ? h.textContent : `Слайд ${i + 1}`).replace(/\s+/g, ' ').trim();
+      const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('span'), em = document.createElement('em');
+      li.style.setProperty('--k', i); n.textContent = i + 1; em.textContent = '→';
+      b.append(n, document.createTextNode(t), em);
+      b.onclick = e => { e.stopPropagation(); setOpen(false); busy = false; go(i); };
+      li.append(b); list.append(li);
+    });
+    function mark() { list.querySelectorAll('li').forEach((li, i) => { li.classList.toggle('cur', i === cur); li.querySelector('em').textContent = i === cur ? 'вы здесь' : '→'; }); }
+    let hT;
+    toc.addEventListener('mouseenter', () => { clearTimeout(hT); hT = setTimeout(() => setOpen(true), 260); });
+    toc.addEventListener('mouseleave', () => { clearTimeout(hT); hT = setTimeout(() => setOpen(false), 300); });
+    btn.onclick = e => { e.stopPropagation(); clearTimeout(hT); setOpen(!toc.classList.contains('open')); };
+    toc.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('click', () => setOpen(false));
+    addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    new MutationObserver(() => { if (!toc.closest('.slide').classList.contains('on')) setOpen(false); }).observe(toc.closest('.slide'), { attributes: true, attributeFilter: ['class'] });
+    ['touchstart', 'touchend'].forEach(ev => toc.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+  }
+
   const fromHash = () => { const n = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1)); if (n !== cur) { busy = false; go(n); } };
   addEventListener('hashchange', fromHash);
   fromHash();
