@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЕКЗА презентация</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: деловой журнальный материал о реальной сделке, без шаблонных «карточек».
+   IDEA: путь настоящей плитки «Алёнки» из Подмосковья на полку RT-Mart: фото, карта, 3D-контейнер, живые документы.
+   PICTURE: на каждом слайде свой главный предмет: обёртка, триптих, рендер, карта, поезд, фольга, магазин, башня банка, бумаги, календарь, Шанхай.
+   COLOUR/TYPE: шоколад #22160F, жёлтый обёртки #F2C12E, красный #C42A2A, сливочный #F5EFE4, сталь #E7EAEA; Golos Text + Playfair Display italic.
+   LAYOUT: холст 1280×720 с масштабом; движок design-atlas/starter. */
+:root{
+  --choc:#22160F;--choc2:#2E1F15;--cream:#F5EFE4;--paper:#FBF8F2;--gold:#F2C12E;--gold2:#FFD95A;--red:#C42A2A;--ink:#1D1712;--mute:#6F6359;--mute2:#A39789;--steel:#E7EAEA;--green:#2F7A4D;--blue:#21477F;
+  --font:"Golos Text",system-ui,sans-serif;--serif:"Playfair Display",Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);--out:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.3,1.4,.5,1);--snap:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#0d0906;overflow:hidden}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+#viewport{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;overflow:hidden;background:var(--choc)}
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.slide.on,.slide.leaving{visibility:visible}.slide.on{z-index:2}.slide.leaving{z-index:1}
+.grain{position:absolute;inset:-50%;z-index:40;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+
+/* переходы */
+.on.t-push{animation:pushIn .9s var(--snap) both}@keyframes pushIn{from{transform:translateX(100%)}}
+.leaving.t-push{animation:pushOut .9s var(--snap) both}@keyframes pushOut{to{transform:translateX(-30%);filter:brightness(.4)}}
+.on.t-back{animation:backIn .9s var(--snap) both}@keyframes backIn{from{transform:translateX(-100%)}}
+.leaving.t-back{animation:backOut .9s var(--snap) both}@keyframes backOut{to{transform:translateX(30%);filter:brightness(.4)}}
+.on.t-zoom{animation:zoomIn 1s var(--ease) both}@keyframes zoomIn{from{transform:scale(1.15);opacity:0;filter:blur(10px)}}
+.leaving.t-zoom{animation:fadeOut .9s ease both}@keyframes fadeOut{to{opacity:0}}
+.on.t-circle{animation:circIn 1s var(--snap) both}
+@keyframes circIn{from{clip-path:circle(0% at var(--cx,50%) var(--cy,50%))}to{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}}
+.leaving.t-circle{animation:sink 1s ease both}@keyframes sink{to{transform:scale(.94);filter:brightness(.5)}}
+.on.t-up{animation:upIn .9s var(--snap) both}@keyframes upIn{from{transform:translateY(100%)}}
+.leaving.t-up{animation:upOut .9s var(--snap) both}@keyframes upOut{to{transform:translateY(-25%);filter:brightness(.4)}}
+.on.t-wipe{animation:wipe 1s var(--snap) both}
+@keyframes wipe{from{clip-path:polygon(0 0,0 0,-30% 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+.on.t-curtain{animation:curtain 1s var(--snap) both}
+@keyframes curtain{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+
+/* появления */
+.a{opacity:0}
+.on .a{animation:rise .8s var(--out) both;animation-delay:calc(var(--d,0) * 110ms + 550ms)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.on .fade{animation:show .9s ease both;animation-delay:calc(var(--d,0) * 110ms + 550ms)}
+@keyframes show{from{opacity:0}to{opacity:1}}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
+.w>span{display:inline-block}
+.on .w>span{animation:wordUp .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--wi)*60ms + 350ms)}
+@keyframes wordUp{from{transform:translateY(110%)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* общая типографика */
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:44px;line-height:1.04}
+.kick{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--mute)}
+.lead{font-size:18px;line-height:1.5;color:var(--mute);margin:14px 0 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.serif{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0}
+.credit{position:absolute;right:16px;bottom:10px;font-size:10px;color:rgba(255,255,255,.55);z-index:30;text-align:right}
+.credit.dk{color:rgba(29,23,18,.45)}
+.pageno{position:absolute;left:56px;bottom:22px;font-size:12px;font-weight:600;color:rgba(255,255,255,.45);z-index:30}
+.pageno.dk{color:rgba(29,23,18,.4)}
+.ph{position:absolute;inset:0;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.on .ph img{animation:kb 9s ease-out both}
+
+/* ─── 1. обложка ─── */
+.s1{background:radial-gradient(700px 520px at 76% 52%,#4A3020 0%,rgba(74,48,32,0) 70%),radial-gradient(900px 600px at 10% 110%,#3a2416,rgba(0,0,0,0) 60%),var(--choc);color:var(--cream)}
+.s1 .copy{position:absolute;left:80px;top:96px;width:640px}
+.s1 .kick{color:var(--gold)}
+.s1 h1{font-size:82px;line-height:.96;margin-top:22px;letter-spacing:-.035em}
+.s1 h1 .serif{color:var(--gold);font-weight:500;letter-spacing:-.01em}
+.s1 .lead{color:#CDBBA8;font-size:20px;max-width:560px;margin-top:26px}
+.s1 .stats{position:absolute;left:80px;bottom:64px;display:flex;gap:30px}
+.s1 .stats b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.s1 .stats span{font-size:13px;color:#A8957F}
+.bar3d{position:absolute;left:840px;top:70px;width:280px;height:590px;perspective:1400px}
+.bar3d .card{position:absolute;inset:0;transform:rotateY(-16deg) rotateX(6deg) rotateZ(-7deg);transform-style:preserve-3d;border-radius:9px;
+  box-shadow:-30px 40px 60px rgba(0,0,0,.55),-6px 8px 14px rgba(0,0,0,.4)}
+.bar3d img{width:100%;height:100%;display:block;border-radius:9px}
+.bar3d .glare{position:absolute;inset:0;border-radius:9px;overflow:hidden;mix-blend-mode:screen}
+.bar3d .glare::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.45),transparent);transform:skewX(-12deg)}
+.on .bar3d{animation:barIn 1.4s var(--out) both .2s}
+@keyframes barIn{from{transform:translateY(160px) rotate(10deg);opacity:0}}
+.on .bar3d .card{animation:hover 7s ease-in-out infinite 1.6s}
+@keyframes hover{0%,100%{transform:rotateY(-16deg) rotateX(6deg) rotateZ(-7deg) translateY(0)}50%{transform:rotateY(-9deg) rotateX(3deg) rotateZ(-6deg) translateY(-12px)}}
+.on .bar3d .glare::after{animation:glare 1.6s ease-in-out 1.4s both}
+@keyframes glare{to{left:130%}}
+.bar3d .shadow{position:absolute;left:-40px;right:-10px;bottom:-34px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.tagcn{position:absolute;left:1040px;top:500px;width:190px;transform:rotate(4deg);background:var(--gold);color:var(--ink);border-radius:6px;padding:14px 16px;box-shadow:0 18px 30px rgba(0,0,0,.4)}
+.tagcn b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.tagcn span{font-size:12px;font-weight:600}
+.on .tagcn{animation:tagIn 1s var(--spring) both 1.5s}
+@keyframes tagIn{from{opacity:0;transform:translateY(-30px) rotate(-10deg)}}
+
+/* ─── 2. триптих ─── */
+.s2{background:#0f0a07;color:#fff}
+.tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tri .col{position:relative;overflow:hidden}
+.tri .col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tri .col::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,7,.85) 0%,rgba(15,10,7,0) 34%,rgba(15,10,7,0) 48%,rgba(15,10,7,.92) 82%)}
+.on .tri .col{animation:colIn 1.1s var(--snap) both;animation-delay:calc(var(--i)*.18s + .1s)}
+@keyframes colIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.on .tri .col img{animation:kb 10s ease-out both}
+.tri .txt{position:absolute;left:30px;right:26px;bottom:92px;z-index:2}
+.tri .role{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.tri h3{font-size:34px;margin-top:8px}
+.tri p{font-size:15px;line-height:1.45;color:#D8CCBF;margin:8px 0 0}
+.s2 .head{position:absolute;left:30px;top:28px;right:30px;z-index:5;display:flex;justify-content:space-between;align-items:flex-start}
+.s2 h2{font-size:34px;max-width:780px;color:#fff}
+.flowbar{position:absolute;left:30px;right:30px;bottom:34px;height:36px;z-index:5}
+.flowbar .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:rgba(255,255,255,.25)}
+.flowbar .lbl{position:absolute;top:-2px;font-size:13px;font-weight:600;color:#fff;background:#0f0a07;padding:0 8px}
+.flowbar i{position:absolute;top:11px;width:14px;height:14px;border-radius:50%;opacity:0}
+.flowbar i.g{background:#8B5A3C;border:2px solid #E3C9A8}
+.flowbar i.m{background:var(--gold)}
+.on .flowbar i.g{animation:goR 5s linear infinite;animation-delay:calc(var(--i)*1.25s + 1.8s)}
+.on .flowbar i.m{animation:goL 5s linear infinite;animation-delay:calc(var(--i)*1.25s + 2.4s)}
+@keyframes goR{0%{left:0;opacity:0}6%,92%{opacity:1}100%{left:calc(100% - 14px);opacity:0}}
+@keyframes goL{0%{left:calc(100% - 14px);opacity:0}6%,92%{opacity:1}100%{left:0;opacity:0}}
+
+/* ─── 3. ассортимент ─── */
+.s3{background:linear-gradient(180deg,#F7F2E9 0%,#EFE6D7 100%)}
+.s3 .copy{position:absolute;left:64px;top:56px;width:560px}
+.s3 h2{font-size:48px}
+.shelf{position:absolute;left:64px;bottom:120px;width:700px;height:420px;display:flex;align-items:flex-end;gap:44px}
+.shelf .it{position:relative;display:flex;flex-direction:column;align-items:center}
+.shelf img{display:block;border-radius:5px;box-shadow:-14px 20px 30px rgba(60,35,20,.35),-2px 3px 6px rgba(60,35,20,.3)}
+.on .shelf .it img{animation:drop 1s var(--spring) both;animation-delay:calc(var(--i)*.18s + .7s)}
+@keyframes drop{from{opacity:0;transform:translateY(-220px) rotate(-8deg)}}
+.shelf .floor{position:absolute;left:-20px;right:-20px;bottom:-14px;height:14px;border-radius:3px;background:linear-gradient(#D9CBB4,#C8B79C);box-shadow:0 10px 20px rgba(60,35,20,.2)}
+.legend3{position:absolute;left:64px;bottom:36px;width:720px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.legend3 b{display:block;font-size:24px;font-weight:800}
+.legend3 span{display:block;font-size:13.5px;line-height:1.45;color:var(--mute);margin-top:4px}
+.total3{position:absolute;right:64px;top:150px;width:390px}
+.total3 .k{font-size:15px;font-weight:600;color:var(--mute)}
+.total3 .v{font-size:62px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:8px}
+.total3 .v small{font-size:28px;font-weight:700}
+.total3 .row{display:flex;justify-content:space-between;border-top:1px solid rgba(29,23,18,.15);padding:13px 0;font-size:16px}
+.total3 .row:first-of-type{margin-top:30px}
+.total3 .row b{font-weight:700}
+.total3 .note{font-size:13.5px;color:var(--mute);line-height:1.5;margin-top:16px}
+
+/* ─── 4. 3D-контейнер ─── */
+.s4{background:radial-gradient(900px 520px at 42% 62%,#FFFFFF 0%,#E9ECEC 60%,#D9DEDF 100%)}
+.s4 .copy{position:absolute;left:64px;top:52px;width:640px}
+.s4 h2{font-size:42px}
+.render{position:absolute;left:-40px;top:150px;width:960px;height:540px}
+.render img{width:100%;height:100%}
+.render{transform-origin:0 0}
+.render .fr{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.render .fr.v{visibility:visible}
+.render .crop{position:absolute;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
+.s4.on .render{animation:camOut 1.15s cubic-bezier(.6,0,.2,1) both .7s}
+@keyframes camOut{from{transform:var(--zoom)}to{transform:none}}
+.s4.on .render .crop{animation:fadeOut .2s linear both 1.85s}
+.s4.on .render .fr{animation:show .3s linear both 1.55s}
+.s4.on .a{animation-delay:calc(var(--d,0) * 50ms + 4200ms)}
+.s4.on .w>span{animation-delay:calc(var(--wi) * 40ms + 4100ms)}
+.s4.on .callouts .dot{animation-delay:calc(var(--i) * .1s + 4.25s)}
+.s4.on .callouts line{animation-delay:calc(var(--i) * .1s + 4.35s)}
+.s4.on .callouts .lab{animation-delay:calc(var(--i) * .1s + 4.45s)}
+.s4.on .meter i{animation-delay:4.6s}
+@keyframes truck{from{transform:translateX(260px) scale(.94);opacity:0}}
+.callouts{position:absolute;left:-40px;top:150px;width:960px;height:540px}
+.callouts svg{position:absolute;inset:0;overflow:visible}
+.callouts line{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1}
+.on .callouts line{animation:draw .6s ease forwards;animation-delay:calc(var(--i)*.35s + 1.9s)}
+.callouts .dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(196,42,42,.2);opacity:0}
+.on .callouts .dot{animation:dotIn .5s var(--spring) both;animation-delay:calc(var(--i)*.35s + 1.7s)}
+@keyframes dotIn{from{opacity:0;transform:scale(0)}to{opacity:1}}
+.callouts .lab{position:absolute;font-size:14px;line-height:1.35;color:var(--mute);width:210px;opacity:0}
+.callouts .lab b{display:block;color:var(--ink);font-size:18px;font-weight:700}
+.on .callouts .lab{animation:show .5s both;animation-delay:calc(var(--i)*.35s + 2.2s)}
+.side4{position:absolute;right:56px;top:180px;width:300px;display:flex;flex-direction:column;gap:22px}
+.side4 .k{white-space:nowrap;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.side4>div>span{display:block;font-size:14px;line-height:1.45;color:var(--mute);margin-top:6px}
+.avito{position:absolute;right:56px;top:420px;width:300px;padding:14px 18px!important;display:flex;gap:14px;align-items:stretch;padding:10px;border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 18px 40px rgba(30,40,45,.16),0 2px 6px rgba(30,40,45,.08);opacity:0;z-index:6}
+.avito img{width:104px;height:150px;object-fit:cover;object-position:50% 35%;border-radius:6px;flex:none}
+.avito .av-b{display:flex;flex-direction:column;min-width:0}
+.avito .av-k{font-size:12px;font-weight:600;color:var(--mute)}
+.avito .av-t{font-size:16px;font-weight:700;margin-top:6px;line-height:1.2}
+.avito .av-p{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.avito .av-m{font-size:11.5px;line-height:1.4;color:var(--mute);margin-top:4px}
+.avito .av-l{font-size:12.5px;font-weight:700;color:#0A8CDB;margin-top:auto}
+.avito:hover{box-shadow:0 22px 48px rgba(30,40,45,.24)}
+.s4.on .avito{animation:avIn .7s var(--spring) both 4.6s}
+@keyframes avIn{from{opacity:0;transform:translateY(30px) rotate(-3deg)}to{opacity:1;transform:none}}
+.meter{height:8px;border-radius:4px;background:rgba(29,23,18,.1);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:18.02%;background:var(--ink);transform-origin:left}
+.on .meter i{animation:growX 1.4s var(--ease) both 2.4s}
+
+/* ─── 5. карта ─── */
+.s5{background:#120E0B;color:var(--cream)}
+.s5 .map{position:absolute;inset:0}
+.s5 .map img{width:100%;height:100%;display:block}
+.on .s5 .map,.s5.on .map{animation:mapIn 2s var(--ease) both}
+@keyframes mapIn{from{transform:scale(1.08);filter:brightness(.4)}}
+.s5 .ov{position:absolute;inset:0;width:1280px;height:720px}
+.s5 .route{fill:none;stroke:var(--gold);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(242,193,46,.6))}
+.s5.on .route{animation:draw 7s linear forwards 1s}
+.s5 .glow{fill:none;stroke:rgba(242,193,46,.18);stroke-width:12;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.s5.on .glow{animation:draw 7s linear forwards 1s}
+.cont{position:absolute;left:0;top:0;width:26px;height:12px;border-radius:2px;background:#F3F3EF;border:1.5px solid #111;offset-path:path('M139.0 131.7 C136.3 132.0 119.0 131.3 122.9 133.5 C126.8 135.6 133.8 138.7 162.6 144.7 C191.4 150.7 262.8 161.2 295.7 169.6 C328.5 178.0 344.5 186.4 359.7 195.0 C374.8 203.7 364.4 201.0 386.6 221.6 C408.7 242.1 466.3 294.5 492.8 318.2 C519.3 341.9 521.0 358.8 545.3 363.6 C569.6 368.3 615.8 352.5 638.7 346.8 C661.7 341.2 660.1 331.4 682.9 329.8 C705.7 328.1 725.7 312.7 775.7 336.9 C825.7 361.0 937.5 446.5 983.0 474.6 C1028.6 502.6 1027.9 501.3 1048.8 505.2 C1069.7 509.1 1081.7 488.7 1108.5 497.9 C1135.2 507.1 1192.4 550.1 1209.2 560.5');offset-rotate:auto;offset-distance:100%;box-shadow:0 0 14px rgba(242,193,46,.8)}
+.cont::after{content:"";position:absolute;left:-5px;top:1px;width:4px;height:7px;background:#2D5DA8}
+.s5.on .cont{animation:ride 7s linear both 1s}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+.ctry{position:absolute;font-size:15px;font-weight:700;letter-spacing:.5em;color:rgba(245,239,228,.28)}
+.city{position:absolute;font-size:12px;color:rgba(245,239,228,.45);transform:translate(8px,-8px)}
+.city::before{content:"";position:absolute;left:-9px;top:6px;width:4px;height:4px;border-radius:50%;background:rgba(245,239,228,.45)}
+.stn{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#120E0B;border:3px solid var(--gold);opacity:0}
+.s5.on .stn{animation:dotIn .5s var(--spring) both;animation-delay:var(--at)}
+.pc{position:absolute;width:212px;background:#F5EFE4;color:var(--ink);border-radius:6px;padding:6px 6px 10px;box-shadow:0 20px 40px rgba(0,0,0,.55);opacity:0}
+.pc img{display:block;width:200px;height:118px;object-fit:cover;border-radius:3px}
+.pc b{display:block;font-size:15px;margin:8px 6px 0}
+.pc span{display:block;font-size:12px;line-height:1.35;color:var(--mute);margin:2px 6px 0}
+.s5.on .pc{animation:pcIn .7s var(--spring) both;animation-delay:var(--at)}
+@keyframes pcIn{from{opacity:0;transform:translateY(16px) scale(.9) rotate(var(--r,0deg))}to{opacity:1;transform:rotate(var(--r,0deg))}}
+.pc{transform:rotate(var(--r,0deg))}
+.s5 .copy{position:absolute;left:660px;top:44px;width:560px}
+.s5 h2{font-size:36px;color:#fff}
+.s5 .lead{color:#BFAE9C;font-size:16px}
+.thermo5{position:absolute;left:56px;bottom:56px;display:flex;align-items:center;gap:14px}
+.thermo5 b{font-size:46px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.thermo5 span{font-size:13px;line-height:1.45;color:#BFAE9C;max-width:280px}
+
+/* ─── 6. поезд, FCA ─── */
+.s6{color:#fff}
+.s6 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,7,.88) 0%,rgba(12,9,7,.55) 45%,rgba(12,9,7,.15) 70%),linear-gradient(0deg,rgba(12,9,7,.85) 0%,rgba(12,9,7,0) 45%)}
+.s6 .copy{position:absolute;left:64px;top:64px;width:600px}
+.s6 h2{font-size:52px;color:#fff}
+.s6 .lead{color:#D9CEC2}
+.relay{position:absolute;left:64px;right:64px;bottom:56px;display:grid;grid-template-columns:1fr 2px 1fr;gap:0;border-radius:10px;overflow:hidden;background:rgba(20,14,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
+.relay .side{padding:20px 26px}
+.relay .side h3{font-size:20px;font-weight:700}
+.relay .side.r h3{color:var(--gold)}
+.relay ul{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.relay li{font-size:14px;line-height:1.35;color:#E6DDD2;padding-left:14px;position:relative}
+.relay li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6}
+.relay .mid{background:var(--gold);position:relative}
+.relay .mid span{position:absolute;left:50%;top:-1px;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-size:12px;font-weight:800;padding:5px 10px;border-radius:0 0 6px 6px;white-space:nowrap}
+.on .relay{animation:rise 1s var(--out) both 1s}
+.on .relay .side.l li{animation:rise .6s var(--out) both;animation-delay:calc(var(--i)*.1s + 1.5s)}
+.on .relay .side.r li{animation:rise .6s var(--out) both;animation-delay:calc(var(--i)*.1s + 2s)}
+.on .relay .mid{animation:grow .8s var(--ease) both 1.3s}
+
+/* ─── 7. смета ─── */
+.s7{background:var(--paper)}
+.s7 .copy{position:absolute;left:64px;top:56px;width:620px}
+.s7 h2{font-size:46px}
+.bud{position:absolute;left:64px;top:240px;width:690px}
+.bud .hero{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.bud .hero b{font-size:22px;font-weight:700}
+.bud .hero span{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.bud .r{display:grid;grid-template-columns:270px 1fr 120px;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(29,23,18,.1);font-size:15px}
+.bud .r .bar{height:12px;border-radius:2px;background:#C9B79E;transform-origin:left}
+.bud .r.res .bar{background:#E2D3BE}
+.on .bud .r .bar{animation:growX .9s var(--ease) both;animation-delay:calc(var(--i)*.15s + 1s)}
+.bud .r em{font-style:normal;text-align:right;font-weight:600}
+.bud .r small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.bud .tot{display:flex;justify-content:space-between;padding-top:14px;font-size:22px;font-weight:800}
+.cap{position:absolute;right:64px;top:84px;width:330px;height:560px}
+.cap .tube{position:absolute;left:0;top:70px;width:110px;bottom:0;border-radius:10px;background:#EFE7DA;overflow:hidden}
+.cap .fill{position:absolute;left:0;right:0;bottom:0;height:98.07%;background:linear-gradient(180deg,#6B4229,#3A2416);transform-origin:bottom}
+.on .cap .fill{animation:grow 2s var(--ease) both 1.1s}
+.cap .rest{position:absolute;left:0;right:0;top:0;height:1.93%;background:var(--gold)}
+.on .cap .rest{animation:show .4s both 3.1s}
+.cap .t{position:absolute;left:136px;width:200px}
+.cap .t b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.cap .t span{display:block;font-size:13.5px;line-height:1.45;color:var(--mute);margin-top:4px}
+.cap .t.top{top:56px}.cap .t.mid{top:300px}.cap .t.bot{bottom:0}
+.cap .k{position:absolute;left:0;top:0;font-size:15px;font-weight:600;color:var(--mute)}
+
+/* ─── 8. цена ─── */
+.s8{background:#160F0A;color:var(--cream)}
+.s8 .ph{left:auto;width:560px}
+.s8 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#160F0A 0%,rgba(22,15,10,.6) 30%,rgba(22,15,10,0) 60%)}
+.s8 .copy{position:absolute;left:64px;top:56px;width:700px}
+.s8 h2{font-size:44px;color:#fff}
+.prices{position:absolute;left:64px;top:170px;width:650px}
+.prices .p{display:grid;grid-template-columns:90px 1fr 170px;align-items:baseline;border-bottom:1px solid rgba(245,239,228,.16);padding:8px 0}
+.prices .p span{font-size:18px;color:#BFAE9C}
+.prices .p small{font-size:13px;color:#8F7F6F}
+.prices .p b{font-size:34px;font-weight:800;text-align:right;letter-spacing:-.03em;color:#fff}
+.on .prices .p{animation:rise .7s var(--out) both;animation-delay:calc(var(--i)*.15s + .9s)}
+.formula{font-size:14px;color:#A8957F;margin-top:14px;line-height:1.5}
+.formula b{color:#E9DCCD;font-weight:600}
+.profit{position:absolute;left:64px;bottom:112px}
+.profit .k{font-size:15px;font-weight:600;color:var(--gold)}
+.profit .v{font-size:72px;font-weight:900;letter-spacing:-.045em;line-height:1;color:var(--gold)}
+.profit .row{display:flex;gap:40px;margin-top:12px}
+.profit .row b{display:block;font-size:24px;font-weight:700;color:#fff}
+.profit .row span{font-size:12.5px;color:#A8957F}
+.fx8{position:absolute;left:64px;right:620px;bottom:30px;height:52px}
+.fx8 .sc{position:absolute;left:0;right:0;top:24px;height:6px;border-radius:3px;background:linear-gradient(90deg,#6A2620 0 30%,#2F5A3F 30%)}
+.fx8 .m{position:absolute;top:0;transform:translateX(-50%);font-size:11.5px;color:#BFAE9C;white-space:nowrap;text-align:center}
+.fx8 .m i{display:block;width:2px;height:20px;margin:3px auto 0;background:#fff}
+.fx8 .m.be i{background:var(--red)}
+.fx8 .gl{position:absolute;top:36px;font-size:12px;font-weight:600;color:#7FC49A;white-space:nowrap}
+
+/* ─── 9. RT-Mart ─── */
+.s9{background:var(--paper)}
+.s9 .ph{width:520px}
+.s9 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,10,7,.6),rgba(15,10,7,0) 40%)}
+.s9 .phcap{position:absolute;left:24px;bottom:28px;width:470px;color:#fff;font-size:15px;line-height:1.45;z-index:3}
+.s9 .phcap b{display:block;font-size:22px}
+.s9 .copy{position:absolute;left:576px;top:56px;width:650px}
+.s9 h2{font-size:38px}
+.st9{position:absolute;left:576px;top:248px;width:640px;display:flex;flex-direction:column;gap:20px}
+.st9 .r{display:grid;grid-template-columns:70px 1fr 64px;gap:14px;align-items:center}
+.st9 .f{font-size:22px;font-weight:800}
+.st9 .rt{font-size:20px;font-weight:800;text-align:right}
+.segs{display:flex;height:50px;border-radius:4px;overflow:hidden}
+.seg{display:flex;align-items:center;padding-left:12px;font-size:14px;font-weight:700;white-space:nowrap;transform-origin:left}
+.seg.a1{background:#3A2416;color:#F5EFE4}.seg.a2{background:var(--gold);color:var(--ink)}.seg.a3{background:var(--blue);color:#fff}
+.on .seg{animation:growX .8s var(--ease) both;animation-delay:calc(var(--r)*.25s + var(--c)*.5s + .9s)}
+.key9{display:flex;gap:22px;font-size:13px;color:var(--mute);margin-left:84px}
+.key9 i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tot9{position:absolute;left:576px;bottom:48px;width:640px;display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:2px solid var(--ink);padding-top:14px}
+.tot9 b{display:block;font-size:32px;font-weight:800;letter-spacing:-.02em}
+.tot9 span{font-size:13.5px;line-height:1.45;color:var(--mute)}
+
+/* ─── 10. аккредитив ─── */
+.s10{background:#0E1420;color:#E8ECF3}
+.s10 .ph{width:380px}
+.s10 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,20,32,0) 60%,#0E1420 100%)}
+.s10 .copy{position:absolute;left:420px;top:48px;width:820px}
+.s10 .kick{color:#8EA3C4}
+.s10 h2{font-size:38px;color:#fff}
+.seq{position:absolute;left:420px;top:184px;width:800px;height:420px}
+.lane{position:absolute;top:0;bottom:0;width:170px;transform:translateX(-50%);text-align:center}
+.lane .hd{font-size:16px;font-weight:700;padding:10px 6px;border-radius:6px;background:#1B2436;border:1px solid #2C3A55}
+.lane .hd small{display:block;font-size:11.5px;font-weight:500;color:#8EA3C4;margin-top:2px}
+.lane.bank .hd{background:#21477F;border-color:#3B66A8}
+.lane::after{content:"";position:absolute;left:50%;top:76px;bottom:0;width:1px;background:linear-gradient(#3A4A68 50%,transparent 0) 0 0/1px 8px}
+.msg{position:absolute;height:40px}
+.msg .ln{position:absolute;left:0;right:0;bottom:6px;height:2px;background:#C9D3E3;transform:scaleX(0)}
+.msg.l2r .ln{transform-origin:left}.msg.r2l .ln{transform-origin:right}
+.msg .ln::after{content:"";position:absolute;top:-5px;border:6px solid transparent}
+.msg.l2r .ln::after{right:-3px;border-left:9px solid #C9D3E3}.msg.r2l .ln::after{left:-3px;border-right:9px solid #C9D3E3}
+.msg.money .ln{background:var(--gold);height:3px}.msg.money.l2r .ln::after{border-left-color:var(--gold)}.msg.money.r2l .ln::after{border-right-color:var(--gold)}
+.msg .tx{position:absolute;left:0;right:0;top:0;text-align:center;font-size:13px;color:#DCE3EE;opacity:0;white-space:nowrap}
+.msg .tx b{color:var(--gold);margin-right:6px}
+.msg .env{position:absolute;bottom:-1px;width:20px;height:14px;border-radius:2px;background:#E8ECF3;opacity:0}
+.msg.money .env{width:16px;height:16px;border-radius:50%;background:var(--gold);bottom:-2px}
+.on .msg .ln{animation:lnIn .42s var(--ease) both;animation-delay:calc(var(--i)*.38s + .7s)}
+@keyframes lnIn{to{transform:scaleX(1)}}
+.on .msg .tx{animation:show .3s both;animation-delay:calc(var(--i)*.38s + .8s)}
+.on .msg.l2r .env{animation:envR .42s var(--ease) both;animation-delay:calc(var(--i)*.38s + .7s)}
+.on .msg.r2l .env{animation:envL .42s var(--ease) both;animation-delay:calc(var(--i)*.38s + .7s)}
+@keyframes envR{0%{opacity:1;left:0}90%{opacity:1}100%{opacity:0;left:calc(100% - 20px)}}
+@keyframes envL{0%{opacity:1;left:calc(100% - 20px)}90%{opacity:1}100%{opacity:0;left:0}}
+.terms{position:absolute;left:420px;right:40px;bottom:30px;display:flex;flex-wrap:wrap;gap:8px}
+.terms span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:4px;border:1px solid #3B66A8;color:#C9D7EE}
+.on .terms span{animation:rise .5s var(--out) both;animation-delay:calc(var(--i)*.08s + 3.5s)}
+
+/* ─── 11. документы ─── */
+.s11{background:radial-gradient(800px 500px at 70% 40%,#5A4232 0%,#3A2A1F 70%),#3A2A1F;color:var(--cream)}
+.s11 .copy{position:absolute;left:56px;top:56px;width:380px}
+.s11 .kick{color:var(--gold)}
+.s11 h2{font-size:40px;color:#fff}
+.s11 .lead{color:#D3C2AF;font-size:16px}
+.s11 .no{position:absolute;left:56px;bottom:52px;width:380px;font-size:13.5px;line-height:1.5;color:#C2AF9A;border-top:1px solid rgba(245,239,228,.2);padding-top:12px}
+.s11 .no b{color:#fff}
+.doc{position:absolute;width:300px;background:#FDFBF6;color:#222;border-radius:2px;padding:16px 18px;font-size:8.5px;line-height:1.35;box-shadow:0 22px 40px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.3);transform:rotate(var(--r))}
+.doc .t{font-size:13px;font-weight:800;letter-spacing:.02em;border-bottom:1.5px solid #222;padding-bottom:5px;margin-bottom:6px;display:flex;justify-content:space-between}
+.doc .t small{font-weight:500;font-size:8.5px;color:#666}
+.doc table{width:100%;border-collapse:collapse;margin-top:6px}
+.doc td,.doc th{border:.5px solid #999;padding:2px 3px;text-align:left;font-weight:400}
+.doc th{background:#EEE9DF;font-weight:700}
+.doc td.n{text-align:right;font-variant-numeric:tabular-nums}
+.doc .g{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+.doc .g div{border:.5px solid #999;padding:3px 4px;min-height:24px}
+.doc .g i{display:block;font-style:normal;color:#777;font-size:7px}
+.doc .sg{display:flex;justify-content:space-between;margin-top:8px;color:#666}
+.on .doc{animation:dealIn .9s var(--out) both;animation-delay:calc(var(--i)*.2s + .6s)}
+@keyframes dealIn{from{transform:translate(380px,420px) rotate(calc(var(--r) + 40deg));opacity:.3}}
+.stampb{position:absolute;padding:8px 14px;border:3px solid #2A55A0;border-radius:6px;color:#2A55A0;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;transform:rotate(var(--r));opacity:0;mix-blend-mode:multiply;text-align:center;line-height:1.15}
+.stampb small{display:block;font-size:9px;letter-spacing:.04em}
+.on .stampb{animation:slam .4s cubic-bezier(.5,0,.6,1.4) both;animation-delay:var(--t)}
+@keyframes slam{0%{opacity:0;transform:rotate(var(--r)) scale(2.4)}70%{opacity:.9;transform:rotate(var(--r)) scale(.95)}100%{opacity:.85;transform:rotate(var(--r)) scale(1)}}
+
+/* ─── 12. календарь ─── */
+.s12{background:var(--cream)}
+.s12 .copy{position:absolute;left:64px;top:56px;width:760px}
+.s12 h2{font-size:46px}
+.days12{position:absolute;right:64px;top:44px;text-align:right}
+.days12 b{display:block;font-size:120px;font-weight:900;letter-spacing:-.05em;line-height:.9;color:var(--red)}
+.days12 span{font-size:14px;color:var(--mute)}
+.tl{position:absolute;left:64px;right:64px;top:250px;height:340px}
+.tl .axis{position:absolute;left:0;right:0;top:170px;height:4px;background:rgba(29,23,18,.12);border-radius:2px}
+.tl .prog{position:absolute;left:0;right:0;top:170px;height:4px;background:var(--ink);border-radius:2px;transform-origin:left}
+.on .tl .prog{animation:growX 2.2s linear both .7s}
+.tl .tick{position:absolute;top:164px;width:1px;height:16px;background:rgba(29,23,18,.25)}
+.tl .mon{position:absolute;top:186px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.ev{position:absolute;width:150px;margin-left:-12px}
+.ev i{position:absolute;left:6px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:3px solid var(--cream);box-sizing:content-box;margin-left:-3px}
+.ev.dl i{background:var(--red)}
+.ev b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.ev.dl b{color:var(--red)}
+.ev span{display:block;font-size:13px;line-height:1.35;color:var(--mute)}
+.ev.rt{margin-left:-140px;text-align:right}.ev.rt i{left:auto;right:3px}.ev.rt::before{left:auto!important;right:8px}
+.ev.up{bottom:176px}.ev.up i{bottom:-15px}
+.ev.dn{top:196px}.ev.dn i{top:-33px}
+.ev.up::before,.ev.dn::before{content:"";position:absolute;left:8px;width:1px;background:rgba(29,23,18,.25)}
+.ev.up::before{bottom:-8px;height:8px}
+.on .ev{animation:rise .6s var(--out) both;animation-delay:var(--at)}
+.rule12{position:absolute;left:64px;bottom:40px;width:900px;font-size:14px;line-height:1.5;color:var(--mute)}
+.rule12 b{color:var(--ink)}
+
+/* ─── 13. вывод ─── */
+.s13{color:#fff}
+.s13 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,14,.2) 0%,rgba(8,8,14,.35) 40%,rgba(8,8,14,.92) 75%)}
+.s13 .copy{position:absolute;left:64px;top:56px;width:900px}
+.s13 .kick{color:var(--gold)}
+.s13 h2{font-size:56px;color:#fff}
+.big13{position:absolute;left:64px;right:64px;bottom:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.big13 div{border-top:2px solid rgba(255,255,255,.5);padding-top:12px}
+.big13 div.hl{border-color:var(--gold)}
+.big13 b{display:block;font-size:52px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.big13 div.hl b{color:var(--gold)}
+.big13 span{display:block;font-size:14px;line-height:1.4;color:#D2CCD8;margin-top:8px}
+.todo13{position:absolute;left:64px;right:64px;bottom:44px;display:flex;gap:28px;align-items:center;font-size:14.5px;color:#E7E2EC}
+.todo13 .h{font-weight:700;color:var(--gold)}
+.todo13 p{margin:0;display:flex;align-items:center;gap:8px}
+.todo13 p i{position:relative;width:16px;height:16px;border:1.5px solid rgba(255,255,255,.7);border-radius:3px;flex:none}
+.todo13 p i::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid var(--gold);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0)}
+.on .todo13 p i::after{animation:tick .35s var(--spring) forwards;animation-delay:calc(var(--i)*.3s + 2.4s)}
+@keyframes tick{to{transform:rotate(45deg) scale(1)}}
+
+/* UI */
+#progress{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);transition:width .6s var(--ease);z-index:70}
+#ui{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;z-index:80;opacity:0;transition:opacity .3s}
+#ui{pointer-events:none}body.ui #ui,#ui:focus-within{opacity:1;pointer-events:auto}body.noui #ui{display:none}
+#ui button{height:40px;min-width:44px;padding:0 12px;border-radius:10px;border:0;background:rgba(245,239,228,.95);color:var(--ink);font:600 13px var(--font);cursor:pointer}
+#ui button:focus-visible{outline:3px solid var(--gold)}
+#ui .count{color:#fff;font:600 13px var(--font);min-width:54px;display:grid;place-items:center;text-shadow:0 1px 3px #000}
+#notes{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);width:min(760px,92vw);max-height:40vh;overflow:auto;background:rgba(18,12,8,.95);color:var(--cream);border-radius:12px;padding:16px 20px;font:15px/1.5 var(--font);z-index:90;display:none}
+#notes.show{display:block}#notes b{color:var(--gold)}
+body.lite .grain,body.lite .bar3d .card,body.lite .flowbar i{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* правки по комментариям */
+.legend3 span.num+span.num{color:var(--ink);font-weight:600}
+.total3 .row.mass{border-top:2px solid var(--ink);margin-top:14px}
+.avito .av-t{font-size:15px;font-weight:700;margin-top:6px;line-height:1.35}
+.relay ul{grid-template-columns:1fr;gap:0}
+.relay li{padding:5px 0 5px 14px;border-bottom:1px solid rgba(255,255,255,.1);font-size:13.5px}
+.relay li::before{top:12px}
+.relay .foot{grid-column:1/-1;padding:10px 26px;font-size:13px;color:#F2E6C9;background:rgba(201,154,46,.18);border-top:1px solid rgba(255,255,255,.14)}
+.cap .fill{height:96.14%}
+.cap .resv{position:absolute;left:0;right:0;bottom:96.14%;height:.53%;min-height:4px;background:#8A6A3A}
+.cap .rest{height:3.33%}
+.cap .t.res2{top:150px}
+.prices .ph8{display:grid;grid-template-columns:170px 1fr 210px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8F7F6F;padding-bottom:6px;border-bottom:1px solid rgba(245,239,228,.3)}
+.prices .ph8 span:nth-child(2){text-align:right;padding-right:18px}.prices .ph8 span:last-child{text-align:right}
+.prices .p{grid-template-columns:170px 1fr 210px;padding:12px 0}
+.prices .p small{font-size:22px;color:#BFAE9C;text-align:right;padding-right:18px}
+.prices .p b{font-size:30px}
+.prices .p b em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--gold);letter-spacing:0}
+.profit{bottom:118px;width:650px}
+.pr8{display:grid;grid-template-columns:1fr 34px 1fr;align-items:end;gap:10px;border-top:2px solid var(--gold);padding-top:12px}
+.pr8 div>span{display:block;font-size:13px;color:#A8957F}
+.pr8 b{display:block;font-size:26px;font-weight:800;color:#fff;letter-spacing:-.02em;margin-top:4px}
+.pr8 .ex b{color:var(--gold)}
+.pr8 small{display:block;font-size:14px;color:#E9DCCD;margin-top:2px}
+.pr8 i{font-style:normal;font-size:28px;color:var(--gold);padding-bottom:8px}
+.rate8{margin:10px 0 0;font-size:14px;color:#A8957F}.rate8 b{color:#fff}
+.s13 .copy{width:1150px}
+.s13 h2{font-size:46px}
+.fin13{position:absolute;left:64px;top:178px;width:600px;border-collapse:collapse;font-size:17px;background:rgba(8,8,14,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.fin13 th{text-align:left;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#C9C2D4;padding:10px 16px;border-bottom:2px solid rgba(255,255,255,.5)}
+.fin13 th:last-child,.fin13 td:last-child{text-align:right}
+.fin13 td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.14);color:#F1EEF5}
+.fin13 tr.hl td{color:var(--gold);font-weight:800;font-size:19px;border-bottom:0}
+.kpi13{position:absolute;right:64px;top:178px;width:470px;display:grid;grid-template-columns:1fr 1fr;gap:22px 26px}
+.kpi13 div{border-top:2px solid rgba(255,255,255,.5);padding-top:10px}
+.kpi13 div.hl{grid-column:1/-1;border-color:var(--gold)}
+.kpi13 b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.kpi13 div.hl b{font-size:54px;color:var(--gold)}
+.kpi13 div>span{display:block;font-size:13.5px;color:#D2CCD8;margin-top:6px}
+.vat13{position:absolute;left:64px;right:64px;top:476px;margin:0;font-size:13px;line-height:1.5;color:#CFC8DA;border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
+.s14{background:linear-gradient(180deg,#F7F2E9 0%,#EFE6D7 100%)}
+.s14 .copy{position:absolute;left:64px;top:220px;width:640px}
+.s14 h1{font-size:76px}
+
+/* слайд 11 v2: ровный комплект, печати в одном месте */
+.s11 .copy{left:64px;top:52px;width:1150px}
+.s11 h2{font-size:44px}
+.s11 .lead{font-size:16px;max-width:900px;margin-top:10px}
+.docs11{position:absolute;left:64px;right:64px;top:228px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.docs11 .dk{display:flex;flex-direction:column}
+.docs11 .doc{position:relative;left:auto;top:auto;width:auto;height:248px;padding:12px 12px 0;font-size:7.6px;transform:none}
+.docs11 .doc .t{font-size:11px}
+.docs11 .doc .t small{font-size:7.5px}
+.docs11 .doc .g div{min-height:20px;padding:2px 4px}
+.docs11 .doc .g i{font-size:6.5px}
+.docs11 .doc table{margin-top:5px}
+.on .docs11 .doc{animation:rise .7s var(--out) both;animation-delay:calc(var(--i)*.12s + .5s)}
+.docs11 .dk{--i:0}
+.docs11 .nm{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:700;color:#fff}
+.docs11 .nm em{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#2A1C12;font-size:12px;flex:none}
+.docs11 .dk>span{display:block;font-size:12px;color:#BFAE9C;margin:3px 0 0 30px}
+.on .docs11 .nm,.on .docs11 .dk>span{animation:show .5s both;animation-delay:calc(var(--i)*.12s + .9s)}
+.ok{position:absolute;right:12px;bottom:12px;padding:5px 10px 4px;border:2.5px solid #1F7A4A;border-radius:5px;color:#1F7A4A;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.1;transform:rotate(-6deg);opacity:0;mix-blend-mode:multiply}
+.ok small{display:block;font-size:7.5px;letter-spacing:.08em}
+.on .ok{animation:okIn .35s cubic-bezier(.5,0,.6,1.4) both;animation-delay:var(--t)}
+@keyframes okIn{from{opacity:0;transform:rotate(-6deg) scale(1.9)}to{opacity:.92;transform:rotate(-6deg) scale(1)}}
+.s11 .no{left:64px;bottom:44px;width:560px}
+.pay11{position:absolute;right:64px;bottom:44px;display:flex;align-items:center;gap:14px}
+.pay11 .st{padding:10px 16px;border-radius:8px;border:1px solid rgba(245,239,228,.25);background:rgba(20,14,10,.35)}
+.pay11 .st span{display:block;font-size:12px;color:#BFAE9C}
+.pay11 .st b{display:block;font-size:16px;color:#fff;margin-top:2px}
+.pay11 .st.money{border-color:var(--gold);background:rgba(201,154,46,.15)}
+.pay11 .st.money b{color:var(--gold);font-size:22px}
+.pay11 .ar{width:40px;height:2px;background:var(--gold);position:relative}
+.pay11 .ar::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:9px solid var(--gold);border-right:0}
+.on .pay11{animation:rise .7s var(--out) both 3.7s}
+</style>
+</head>
+<body>
+<div id="viewport">
+
+<!-- 1 · Обложка -->
+<section class="slide s1" data-tr="zoom" data-notes="Мы — экспортёр ООО «EKZA» из Казани. Не производим шоколад: закупаем «Алёнку» у оптовика «Мультилига» и продаём китайской сети RT-Mart от своего имени. Цель — прибыль от оптовой перепродажи при контроле затрат и документарных рисков.">
+  <div class="copy">
+    <div class="kick a" style="--d:0">ООО «EKZA» × RT-Mart · финансовый менеджмент внешнеторговой сделки</div>
+    <h1 data-words>«Алёнка» едет <span class="serif">в Шанхай</span></h1>
+    <p class="lead a" style="--d:5">Организация и финансовое обоснование экспортной сделки между ООО «EKZA» и китайской торговой сетью RT-Mart</p>
+  </div>
+  <div class="stats">
+    <div class="a" style="--d:7"><b class="num" data-count="63168">63 168</b><span>плиток в партии</span></div>
+    <div class="a" style="--d:8"><b class="num">3,60 млн ₽</b><span>затраты на сделку</span></div>
+    <div class="a" style="--d:9"><b class="num">336 441,96 ¥</b><span>сумма контракта</span></div>
+    <div class="a" style="--d:10"><b class="num">+605 тыс. ₽</b><span>прибыль до налогов</span></div>
+  </div>
+  <div class="bar3d"><div class="shadow"></div><div class="card"><img src="img/alenka-wrapper.png" alt="Шоколад «Алёнка», обёртка"><div class="glare"></div></div></div>
+  <div class="tagcn"><span>цена FCA, 90 г</span><b class="num">8,69 ¥</b><span>за плитку</span></div>
+  <div class="credit">Фото обёртки: Trbnl, CC BY-SA 3.0, Wikimedia Commons</div>
+</section>
+
+<!-- 2 · Бизнес-модель: триптих -->
+<section class="slide s2" data-tr="push" data-notes="Цепочка из трёх участников. «Мультилига» (ООО «Фуд Лайн») — оптовый поставщик в Белых Столбах. EKZA — посредник из Казани: покупает готовую продукцию и продаёт от своего имени. RT-Mart — китайская сеть, сама определяет розничную цену. Товар идёт слева направо, деньги — справа налево.">
+  <div class="tri">
+    <div class="col" style="--i:0"><img src="img/shop.jpg" alt="Фирменный магазин «Алёнка» в Москве"><div class="txt"><div class="role">Поставщик</div><h3>«Мультилига»</h3><p>ООО «Фуд Лайн», Белые Столбы. Оптом продаёт готовую «Алёнку»: 15, 90 и 200 г.</p></div></div>
+    <div class="col" style="--i:1"><img src="img/kazan.jpg" alt="Казанский кремль"><div class="txt"><div class="role">Мы · экспортёр</div><h3>EKZA, Казань</h3><p>Не производим шоколад: покупаем партию и продаём её от своего имени. Доход — разница в цене.</p></div></div>
+    <div class="col" style="--i:2"><img src="img/rtmart2.jpg" alt="Гипермаркет RT-Mart в Китае"><div class="txt"><div class="role">Покупатель</div><h3>RT-Mart, Китай</h3><p>Торговая сеть. Сама везёт товар от Ворсино, маркирует и ставит розничную цену.</p></div></div>
+  </div>
+  <div class="head"><h2 data-words>Мы — посредник: покупаем готовый шоколад в России и продаём сети в Китае</h2></div>
+  <div class="flowbar fade" style="--d:8"><div class="ln"></div>
+    <span class="lbl" style="left:0">шоколад →</span><span class="lbl" style="right:0">← оплата</span>
+    <i class="g" style="--i:0"></i><i class="g" style="--i:1"></i><i class="g" style="--i:2"></i><i class="g" style="--i:3"></i>
+    <i class="m" style="--i:0"></i><i class="m" style="--i:1"></i><i class="m" style="--i:2"></i><i class="m" style="--i:3"></i>
+  </div>
+  <div class="credit" id="cr2"></div>
+</section>
+
+<!-- 3 · Ассортимент -->
+<section class="slide s3" data-tr="up" data-notes="Молочный шоколад «Алёнка» в трёх форматах. 15 г — импульсная покупка у кассы, 90 г — для себя, 200 г — семейная. Закупка 63 168 плиток на 3 499 437,60 ₽, масса партии — 3 513,96 кг шоколада. Опыт экспорта кондитерки из Ворсино в Китай описан в отраслевой прессе (InfraNews).">
+  <div class="copy">
+    <div class="kick a" style="--d:0">Ассортимент и закупка</div>
+    <h2 data-words>Три формата — <span style="color:var(--red)">63 168 плиток</span></h2>
+  </div>
+  <div class="shelf">
+    <div class="it"><img style="--i:0;width:118px;height:248px" src="img/alenka-wrapper.png" alt="«Алёнка» 15 г"></div>
+    <div class="it"><img style="--i:1;width:150px;height:316px" src="img/alenka-wrapper.png" alt="«Алёнка» 90 г"></div>
+    <div class="it"><img style="--i:2;width:190px;height:400px" src="img/alenka-wrapper.png" alt="«Алёнка» 200 г"></div>
+    <div class="floor"></div>
+  </div>
+  <div class="legend3">
+    <div class="a" style="--d:6"><b>15 г</b><span class="num">39 984 шт. × 16,89 ₽</span><span class="num">599,76 кг</span><span>импульсная покупка</span></div>
+    <div class="a" style="--d:7"><b>90 г</b><span class="num">15 660 шт. × 90,32 ₽</span><span class="num">1 409,40 кг</span><span>для себя</span></div>
+    <div class="a" style="--d:8"><b>200 г</b><span class="num">7 524 шт. × 187,36 ₽</span><span class="num">1 504,80 кг</span><span>для семьи</span></div>
+  </div>
+  <div class="total3">
+    <div class="k a" style="--d:3">Закупка у «Мультилиги»</div>
+    <div class="v num a" style="--d:4"><span data-count="3499437.6" data-dec="2">3 499 437,60</span> <small>₽</small></div>
+    <div class="row a" style="--d:9"><span>15 г</span><b class="num">675 329,76 ₽</b></div>
+    <div class="row a" style="--d:10"><span>90 г</span><b class="num">1 414 411,20 ₽</b></div>
+    <div class="row a" style="--d:11"><span>200 г</span><b class="num">1 409 696,64 ₽</b></div>
+    <div class="row mass a" style="--d:12"><span>Масса партии, кг</span><b class="num">3 513,96</b></div>
+  </div>
+  <div class="credit dk">Изображение обёртки: Trbnl, CC BY-SA 3.0, Wikimedia Commons. Пропорции форматов условные</div>
+</section>
+
+
+<!-- 5 · Карта -->
+<section class="slide s5" data-tr="circle" data-notes="Из Ворсино — по железной дороге через Казахстан. На переходе Алтынколь — Хоргос контейнер переставляют на платформу китайской колеи без выгрузки шоколада. Дальше — логистический узел Сиань и Шанхай, где покупатель делает импортное оформление и вывозит груз на склад. Маршрут Алтынколь — Сиань — Шанхай есть в схеме сервиса FESCO. Линия на карте — схема, конкретная нитка согласуется при бронировании.">
+  <div class="map"><img src="img/map.svg" alt="Карта Евразии"></div>
+  <svg class="ov" viewBox="0 0 1280 720" aria-label="Маршрут">
+    <path class="glow" pathLength="1" id="routeGlow" d="M139.0 131.7 C136.3 132.0 119.0 131.3 122.9 133.5 C126.8 135.6 133.8 138.7 162.6 144.7 C191.4 150.7 262.8 161.2 295.7 169.6 C328.5 178.0 344.5 186.4 359.7 195.0 C374.8 203.7 364.4 201.0 386.6 221.6 C408.7 242.1 466.3 294.5 492.8 318.2 C519.3 341.9 521.0 358.8 545.3 363.6 C569.6 368.3 615.8 352.5 638.7 346.8 C661.7 341.2 660.1 331.4 682.9 329.8 C705.7 328.1 725.7 312.7 775.7 336.9 C825.7 361.0 937.5 446.5 983.0 474.6 C1028.6 502.6 1027.9 501.3 1048.8 505.2 C1069.7 509.1 1081.7 488.7 1108.5 497.9 C1135.2 507.1 1192.4 550.1 1209.2 560.5"/>
+    <path class="route" pathLength="1" id="route" d="M139.0 131.7 C136.3 132.0 119.0 131.3 122.9 133.5 C126.8 135.6 133.8 138.7 162.6 144.7 C191.4 150.7 262.8 161.2 295.7 169.6 C328.5 178.0 344.5 186.4 359.7 195.0 C374.8 203.7 364.4 201.0 386.6 221.6 C408.7 242.1 466.3 294.5 492.8 318.2 C519.3 341.9 521.0 358.8 545.3 363.6 C569.6 368.3 615.8 352.5 638.7 346.8 C661.7 341.2 660.1 331.4 682.9 329.8 C705.7 328.1 725.7 312.7 775.7 336.9 C825.7 361.0 937.5 446.5 983.0 474.6 C1028.6 502.6 1027.9 501.3 1048.8 505.2 C1069.7 509.1 1081.7 488.7 1108.5 497.9 C1135.2 507.1 1192.4 550.1 1209.2 560.5"/>
+  </svg>
+  <span class="ctry" style="left:150px;top:64px">РОССИЯ</span>
+  <span class="ctry" style="left:380px;top:250px">КАЗАХСТАН</span>
+  <span class="ctry" style="left:820px;top:430px">КИТАЙ</span>
+  <span class="city" style="left:136px;top:124px">Москва</span>
+  <span class="city" style="left:283px;top:124px">Казань</span>
+  <span class="city" style="left:639px;top:347px">Алматы</span>
+  <span class="city" style="left:1144px;top:406px">Пекин</span>
+  <div class="cont" id="cont"></div>
+  <i class="stn" data-x="122.9" data-y="133.5" style="left:122.9px;top:133.5px"></i>
+  <i class="stn" data-x="682.9" data-y="329.8" style="left:682.9px;top:329.8px"></i>
+  <i class="stn" data-x="1048.8" data-y="505.2" style="left:1048.8px;top:505.2px"></i>
+  <i class="stn" data-x="1209.2" data-y="560.5" style="left:1209.2px;top:560.5px"></i>
+  <div class="pc" data-x="122.9" data-y="133.5" style="left:72px;top:190px;--r:-2deg"><img id="pcVor" src="img/mck.jpg" alt="Контейнерные платформы"><b>Ворсино · FCA</b><span>передаём груз перевозчику покупателя</span></div>
+  <div class="pc" data-x="682.9" data-y="329.8" style="left:560px;top:420px;--r:2deg"><img src="img/khorgos.jpg" alt="Граница Казахстана и Китая в Хоргосе"><b>Алтынколь — Хоргос</b><span>смена колеи 1520 → 1435 без выгрузки</span></div>
+  <div class="pc" data-x="1209.2" data-y="560.5" style="left:1010px;top:290px;--r:-2deg"><img src="img/shanghai.jpg" alt="Шанхай ночью"><b>Шанхай</b><span>импорт и автовывоз — покупатель</span></div>
+  <div class="copy">
+    <div class="kick a" style="--d:0;color:var(--gold)">Маршрут</div>
+    <h2 data-words>Поездом через Казахстан: Ворсино — Хоргос — Сиань — Шанхай</h2>
+  </div>
+  <div class="thermo5 a" style="--d:4"><b>+18 °C</b><span>режим во всём пути; температура и топливо под контролем. Сиань — логистический узел перед Шанхаем</span></div>
+  <div class="credit" id="cr5"></div>
+</section>
+
+<!-- 6 · Поезд и FCA -->
+<section class="slide s6" data-tr="wipe" data-notes="FCA, контейнерный терминал Ворсино, Incoterms 2020. В отличие от DAP Шанхай, наши расходы ограничены российским участком. В Ворсино товар передаётся перевозчику покупателя на прибывшем транспорте, готовым к разгрузке, — здесь переходят риски. Право собственности по контракту — после полной оплаты. EKZA отвечает за закупку, упаковку, погрузку в автомобиль, доставку до Ворсино, экспортное оформление и документы. RT-Mart — за рефконтейнер (аренда, подача, эксплуатация, возврат), разгрузку и загрузку в Ворсино, международную перевозку, импорт, маркировку и страхование.">
+  <div class="ph"><img src="img/train.jpg" alt="Контейнерный поезд на берегу Байкала"></div>
+  <div class="copy">
+    <div class="kick a" style="--d:0;color:var(--gold)">Распределение обязанностей сторон · FCA, Incoterms 2020</div>
+    <h2 data-words>FCA Ворсино: дальше риск несёт покупатель</h2>
+    <p class="lead a" style="--d:6">Мы не финансируем международный участок. Право собственности переходит к RT-Mart после полной оплаты.</p>
+  </div>
+  <div class="relay">
+    <div class="side l"><h3>EKZA (продавец)</h3><ul><li style="--i:0">Закупка продукции</li><li style="--i:1">Упаковка и паллетизация</li><li style="--i:2">Погрузка в автомобиль</li><li style="--i:3">Доставка до Ворсино</li><li style="--i:4">Экспортное таможенное оформление</li><li style="--i:5">Подготовка экспортных документов</li><li style="--i:6">Банковские комиссии</li></ul></div>
+    <div class="mid"><span>Ворсино</span></div>
+    <div class="side r"><h3>RT-Mart (покупатель)</h3><ul><li style="--i:0">Подача рефконтейнера</li><li style="--i:1">Разгрузка автомобиля в Ворсино</li><li style="--i:2">Загрузка товара в контейнер</li><li style="--i:3">Международная перевозка</li><li style="--i:4">Импортное таможенное оформление</li><li style="--i:5">Маркировка для рынка КНР</li><li style="--i:6">Страхование по условиям контракта и остальные банковские комиссии</li></ul></div>
+    <div class="foot">Аренда, подача, эксплуатация и возврат рефконтейнера относятся к ответственности покупателя.</div>
+  </div>
+  <div class="credit" id="cr6"></div>
+</section>
+
+<!-- 7 · Смета -->
+<section class="slide s7" data-tr="curtain" data-notes="Смета 3 603 937,60 ₽: закупка продукции 3 499 437,60, транспортная упаковка 10 000, транспортные расходы 42 500, экспортное оформление и сертификат происхождения 22 000, банковские расходы 30 000. Собственный капитал — 3 748 748 ₽. Резерв на непредвиденные расходы — 20 000 ₽, свободные денежные средства — 124 810,40 ₽. Экспорт облагается НДС по ставке 0% при подтверждении в течение 180 дней.">
+  <div class="copy">
+    <div class="kick a" style="--d:0">Смета и капитал</div>
+    <h2 data-words>Сделка стоит 3,60&nbsp;млн&nbsp;₽ — своих денег хватает</h2>
+  </div>
+  <div class="bud">
+    <div class="hero a" style="--d:3"><b>Закупка продукции</b><span class="num">3 499 437,60 ₽</span></div>
+    <div class="r a" style="--d:4"><span>Транспортная упаковка</span><i class="bar" style="width:23.5%;--i:0"></i><em class="num">10 000,00</em></div>
+    <div class="r a" style="--d:5"><span>Транспортные расходы</span><i class="bar" style="width:100%;--i:1"></i><em class="num">42 500,00</em></div>
+    <div class="r a" style="--d:6"><span>Экспортное оформление и сертификат происхождения</span><i class="bar" style="width:51.8%;--i:2"></i><em class="num">22 000,00</em></div>
+    <div class="r a" style="--d:7"><span>Банковские расходы</span><i class="bar" style="width:70.6%;--i:3"></i><em class="num">30 000,00</em></div>
+    <div class="tot a" style="--d:9"><span>Итого</span><span class="num">3 603 937,60 ₽</span></div>
+  </div>
+  <div class="cap">
+    <div class="k a" style="--d:2">Собственный капитал</div>
+    <div class="tube"><div class="fill"></div><div class="resv"></div><div class="rest"></div></div>
+    <div class="t top a" style="--d:12"><b class="num" style="color:#B8890E">124 810,40 ₽</b><span>свободные денежные средства</span></div>
+    <div class="t res2 a" style="--d:11"><b class="num" style="color:#8A6A3A">20 000 ₽</b><span>резерв на непредвиденные расходы</span></div>
+    <div class="t mid a" style="--d:10"><b class="num">3 603 937,60 ₽</b><span>уходит на сделку до получения оплаты</span></div>
+    <div class="t bot a" style="--d:8"><b class="num">3 748 748 ₽</b><span>собственный капитал</span></div>
+  </div>
+  <div class="pageno dk">НДС при экспорте — 0% при подтверждении в течение 180 дней (ФНС)</div>
+</section>
+
+<!-- 8 · Цена и прибыль -->
+<section class="slide s8" data-tr="zoom" data-notes="Сравниваем закупочные и экспортные цены за штуку: 15 г — 16,89 ₽ и 20,24 ₽ (1,62 CNY), 90 г — 90,32 ₽ и 108,58 ₽ (8,69 CNY), 200 г — 187,36 ₽ и 225,16 ₽ (18,02 CNY). Закупочная стоимость партии — 3 499 437,60 ₽, экспортная — 4 203 842,29 ₽, или 336 441,96 CNY. Плановый курс — 12,495 руб. за юань.">
+  <div class="ph" style="left:auto"><img src="img/bar-foil.jpg" alt="Плитка «Алёнки» в фольге"></div>
+  <div class="copy">
+    <div class="kick a" style="--d:0;color:var(--gold)">Цены продукции · рубли и юани</div>
+    <h2 data-words>Закупочные и экспортные цены</h2>
+  </div>
+  <div class="prices">
+    <div class="ph8"><span>Продукция</span><span>Закупка за шт.</span><span>Экспорт за шт.</span></div>
+    <div class="p" style="--i:0"><span>«Алёнка», 15 г</span><small class="num">16,89 ₽</small><b class="num">20,24 ₽<em>1,62 CNY</em></b></div>
+    <div class="p" style="--i:1"><span>«Алёнка», 90 г</span><small class="num">90,32 ₽</small><b class="num">108,58 ₽<em>8,69 CNY</em></b></div>
+    <div class="p" style="--i:2"><span>«Алёнка», 200 г</span><small class="num">187,36 ₽</small><b class="num">225,16 ₽<em>18,02 CNY</em></b></div>
+  </div>
+  <div class="profit">
+    <div class="pr8 a" style="--d:8"><div><span>Закупочная стоимость партии</span><b class="num">3 499 437,60 ₽</b></div><i>→</i><div class="ex"><span>Экспортная стоимость партии</span><b class="num"><span data-count="4203842.29" data-dec="2">4 203 842,29</span> ₽</b><small class="num">336 441,96 CNY</small></div></div>
+    <p class="rate8 a" style="--d:10">Плановый курс — <b>12,495 руб.</b> за юань</p>
+  </div>
+  <div class="fx8 fade" style="--d:14">
+    <div class="sc"></div>
+    <div class="m be" style="left:30%">безубыточность 10,93 ₽/¥<i></i></div>
+    <div class="m" style="left:88%">расчёт 12,495 ₽/¥<i></i></div>
+    <div class="gl" style="left:52%">запас по курсу ≈ 12,5%</div>
+  </div>
+  <div class="credit">Фото: Sasha Krotov, общественное достояние, Wikimedia Commons</div>
+</section>
+
+
+<!-- 10 · Аккредитив -->
+<section class="slide s10" data-tr="up" data-notes="Безотзывный неподтверждённый непокрытый документарный аккредитив на 100%, платёж по предъявлении, без тратты, UCP 600. Bank of China, Shanghai Branch — эмитент и исполняющий банк, ВТБ — авизующий и банк бенефициара. Аккредитив отделён от контракта: банк проверяет документы, а не шоколад. Без подтверждения экономим, но остаётся риск банка-эмитента.">
+  <div class="ph"><img src="img/boc.jpg" alt="Башня Bank of China в Шанхае ночью"></div>
+  <div class="copy">
+    <div class="kick a" style="--d:0">Форма расчётов · UCP 600</div>
+    <h2 data-words>Аккредитив: банк платит за документы, а не за шоколад</h2>
+  </div>
+  <div class="seq" id="seq"></div>
+  <div class="terms">
+    <span style="--i:0">безотзывный</span><span style="--i:1">неподтверждённый</span><span style="--i:2">непокрытый</span><span style="--i:3">по предъявлении</span><span style="--i:4">100% · 336 441,96 CNY</span>
+  </div>
+  <div class="credit" id="cr10"></div>
+</section>
+
+<!-- 11 · Документы -->
+<section class="slide s11" data-tr="circle" data-notes="Комплект для оплаты: инвойс (оригинал + 2 копии), СМГС Ворсино — Шанхай (экземпляр по ст. 24 UCP 600), упаковочный лист (1+2), сертификат происхождения ТПП, копии деклараций соответствия. Экспортная декларация и страховой полис для платежа не нужны. Частичные отгрузки запрещены, перегрузки разрешены. Срок проверки документов — до 5 банковских дней, следующих за днём представления; при расхождениях банк может отказать.">
+  <div class="copy">
+    <div class="kick a" style="--d:0">Документы для оплаты</div>
+    <h2 data-words>Пять бумаг превращают поезд в деньги</h2>
+    <p class="lead a" style="--d:6">Оплата не зависит от прибытия шоколада на склад. <b>Срок проверки документов — до 5 банковских дней, следующих за днём представления.</b> При расхождениях банк может отказать.</p>
+  </div>
+  <div class="docs11">
+    <div class="dk" style="--i:0"><div class="doc">
+      <div class="t">COMMERCIAL INVOICE<small>№ 01/2026/RF</small></div>
+      <div class="g"><div><i>Seller</i>EKZA LLC, Kazan</div><div><i>Buyer</i>RT-Mart, Shanghai</div><div><i>Terms</i>FCA Vorsino, Incoterms 2020</div><div><i>Payment</i>L/C at sight, UCP 600</div></div>
+      <table><tr><th>Goods</th><th>Qty</th><th>CNY</th></tr>
+      <tr><td>«Alyonka» 15 g</td><td class="n">39 984</td><td class="n">64 774.08</td></tr>
+      <tr><td>«Alyonka» 90 g</td><td class="n">15 660</td><td class="n">136 085.40</td></tr>
+      <tr><td>«Alyonka» 200 g</td><td class="n">7 524</td><td class="n">135 582.48</td></tr>
+      <tr><th colspan="2">Total</th><th class="n">336 441.96</th></tr></table>
+      <div class="ok" style="--t:1.9s">Проверено<small>UCP 600</small></div>
+    </div><b class="nm"><em>1</em>Коммерческий инвойс</b><span>оригинал + 2 копии</span></div>
+    <div class="dk" style="--i:1"><div class="doc">
+      <div class="t">СМГС<small>Ворсино → Шанхай</small></div>
+      <div class="g"><div><i>Отправитель</i>ООО «EKZA», Казань</div><div><i>Получатель</i>RT-Mart, Shanghai</div><div><i>Станция отправления</i>Ворсино (МЖД)</div><div><i>Станция назначения</i>Шанхай</div><div><i>Переход</i>Алтынколь — Хоргос</div><div><i>Масса брутто</i>3 964,36 кг</div></div>
+      <div class="ok" style="--t:2.25s">Проверено<small>UCP 600</small></div>
+    </div><b class="nm"><em>2</em>Накладная СМГС</b><span>экземпляр по ст. 24 UCP 600</span></div>
+    <div class="dk" style="--i:2"><div class="doc">
+      <div class="t">PACKING LIST<small>to Inv. 01/2026/RF</small></div>
+      <table><tr><th>Item</th><th>Ctns</th><th>Net, kg</th></tr>
+      <tr><td>15 g × 294</td><td class="n">136</td><td class="n">599.76</td></tr>
+      <tr><td>90 g × 90</td><td class="n">174</td><td class="n">1 409.40</td></tr>
+      <tr><td>200 g × 18</td><td class="n">418</td><td class="n">1 504.80</td></tr>
+      <tr><th>Total</th><th class="n">728</th><th class="n">3 513.96</th></tr></table>
+      <div class="ok" style="--t:2.6s">Проверено<small>UCP 600</small></div>
+    </div><b class="nm"><em>3</em>Упаковочный лист</b><span>оригинал + 2 копии</span></div>
+    <div class="dk" style="--i:3"><div class="doc">
+      <div class="t">СЕРТИФИКАТ<small>ТПП</small></div>
+      <div class="g"><div><i>Экспортёр</i>ООО «EKZA»</div><div><i>Страна происхождения</i>Российская Федерация</div><div><i>Товар</i>шоколад молочный «Алёнка»</div><div><i>Количество</i>63 168 шт., 728 мест</div></div>
+      <div class="ok" style="--t:2.95s">Проверено<small>UCP 600</small></div>
+    </div><b class="nm"><em>4</em>Сертификат происхождения</b><span>ТПП, 1 оригинал</span></div>
+    <div class="dk" style="--i:4"><div class="doc">
+      <div class="t">ДЕКЛАРАЦИИ<small>ЕАЭС</small></div>
+      <div class="g" style="grid-template-columns:1fr"><div><i>Декларация о соответствии</i>«Алёнка» 15 г</div><div><i>Декларация о соответствии</i>«Алёнка» 90 г</div><div><i>Декларация о соответствии</i>«Алёнка» 200 г</div></div>
+      <div class="ok" style="--t:3.3s">Проверено<small>UCP 600</small></div>
+    </div><b class="nm"><em>5</em>Декларации соответствия</b><span>копии</span></div>
+  </div>
+  <div class="no a" style="--d:9"><b>Не нужны для оплаты:</b> экспортная декларация (она для таможни) и страховой полис (страхует покупатель). Частичные отгрузки запрещены, перегрузки разрешены.</div>
+  <div class="pay11">
+    <div class="st"><span>Bank of China</span><b>проверка ≤ 5 банковских дней</b></div>
+    <i class="ar"></i>
+    <div class="st money"><span>платёж EKZA</span><b class="num">336 441,96 CNY</b></div>
+  </div>
+</section>
+
+<!-- 12 · Календарь -->
+<section class="slide s12" data-tr="up" data-notes="Покупатель открывает аккредитив в течение 10 дней после спецификации; продавец передаёт товар в течение 10 дней после более позднего из спецификации и уведомления: 23.10 + 10 = 02.11. Документы — в Bank of China не позднее 21 дня после отгрузки по СМГС и до истечения: при отгрузке 03.11 — до 24.11, при 05.11 — до 26.11.">
+  <div class="copy">
+    <div class="kick a" style="--d:0">Календарь сделки · 2026</div>
+    <h2 data-words>От подписи контракта до истечения аккредитива</h2>
+  </div>
+  <div class="days12 a" style="--d:3"><b class="num" data-count="45">45</b><span>дней, 16.10 — 30.11</span></div>
+  <div class="tl" id="tl"><div class="axis"></div><div class="prog"></div></div>
+  <div class="rule12 a" style="--d:14"><b>Правило 21 дня:</b> документы должны поступить в Bank of China не позже 21 дня после отгрузки по СМГС и до истечения аккредитива.</div>
+</section>
+
+<!-- 13 · Финансовые результаты -->
+<section class="slide s13" data-tr="zoom" data-notes="Экспортная выручка — 4 203 842,29 ₽, совокупные расходы — 3 598 937,60 ₽, прибыль до налогообложения — 604 904,69 ₽. Налог на прибыль 25% — 151 226,17 ₽, чистая прибыль — 453 678,52 ₽. Чистая рентабельность затрат 12,61%, продаж 10,79%. Система налогообложения — ОСНО: она позволяет принять к вычету входной НДС по закупленной продукции; потенциальное возмещение по первой партии — 631 046,12 ₽. В финансовых результатах это возмещение не учтено.">
+  <div class="ph"><img src="img/shanghai-night.jpg" alt="Шанхай ночью"></div>
+  <div class="copy">
+    <div class="kick a" style="--d:0">Итоги</div>
+    <h2 data-words>Финансовые результаты сделки</h2>
+  </div>
+  <table class="fin13">
+    <tr class="a" style="--d:4"><th>Показатель</th><th>Сумма, руб.</th></tr>
+    <tr class="a" style="--d:5"><td>Экспортная выручка</td><td class="num">4 203 842,29</td></tr>
+    <tr class="a" style="--d:6"><td>Совокупные расходы</td><td class="num">3 598 937,60</td></tr>
+    <tr class="a" style="--d:7"><td>Прибыль до налогообложения</td><td class="num">604 904,69</td></tr>
+    <tr class="a" style="--d:8"><td>Налог на прибыль (25 %)</td><td class="num">151 226,17</td></tr>
+    <tr class="a hl" style="--d:9"><td>Чистая прибыль</td><td class="num">453 678,52</td></tr>
+  </table>
+  <div class="kpi13">
+    <div class="a hl" style="--d:10"><b class="num"><span data-count="453679">453 679</span> ₽</b><span>чистая прибыль</span></div>
+    <div class="a" style="--d:11"><b class="num">12,61 %</b><span>чистая рентабельность затрат</span></div>
+    <div class="a" style="--d:12"><b class="num">10,79 %</b><span>чистая рентабельность продаж</span></div>
+    <div class="a" style="--d:13"><b>ОСНО</b><span>система налогообложения</span></div>
+  </div>
+  <p class="vat13 fade" style="--d:16">Выбор ОСНО позволяет компании EKZA принять к вычету входной НДС по закупленной продукции. Потенциальная сумма возмещения НДС по первой партии шоколада составляет 631 046,12 руб., что повышает экономическую привлекательность сделки. Потенциальное возмещение НДС не учтено в представленных финансовых результатах.</p>
+  <div class="credit" id="cr13"></div>
+</section>
+
+
+<!-- 14 · Спасибо за внимание -->
+<section class="slide s14" data-tr="zoom" data-notes="Спасибо за внимание! Готовы ответить на вопросы. В приложении — схема загрузки рефрижераторного контейнера.">
+  <div class="copy">
+    <div class="kick a" style="--d:0">ООО «EKZA» × RT-Mart</div>
+    <h1 data-words>Спасибо <span class="serif">за внимание</span></h1>
+    <p class="lead a" style="--d:5">Готовы ответить на вопросы</p>
+  </div>
+  <div class="bar3d"><div class="shadow"></div><div class="card"><img src="img/alenka-wrapper.png" alt="Шоколад «Алёнка», обёртка"><div class="glare"></div></div></div>
+</section>
+
+<!-- Приложение · Контейнер 3D -->
+<section class="slide s4" data-tr="push" data-cdelay="4250" data-notes="Ноябрь, поэтому нужен автономный 20-футовый рефконтейнер с дизелем и режимом +18 °C: шоколад не морозим, установка держит режим и греет на холоде. Контейнер используется на участке перевозки, организуемом покупателем: аренда, подача, эксплуатация и возврат — ответственность RT-Mart. Паллетизация предварительная: 728 коробов на 8 европаллетах. Брутто 3 964,36 кг: 3 513,96 кг шоколада, 218,4 кг коробов, 200 кг поддонов, 32 кг плёнки — 18% грузоподъёмности.">
+  <div class="copy">
+    <div class="kick a" style="--d:0">Приложение · рефрижераторный контейнер</div>
+    <h2 data-words>Вся партия — в одном 20-футовом рефконтейнере</h2>
+  </div>
+  <div class="render" id="render" role="img" aria-label="3D: короб «Алёнки» загружают в рефконтейнер к восьми поддонам"><img class="crop" id="cropImg" src="img/seq/crop.webp" alt=""></div>
+  <div class="callouts">
+    <svg viewBox="0 0 960 540"><line pathLength="1" x1="98" y1="300" x2="110" y2="420" style="--i:0"/><line pathLength="1" x1="340" y1="320" x2="300" y2="96" style="--i:1"/><line pathLength="1" x1="520" y1="365" x2="560" y2="470" style="--i:2"/><line pathLength="1" x1="790" y1="250" x2="700" y2="96" style="--i:3"/></svg>
+    <i class="dot" style="left:98px;top:300px;--i:0"></i><div class="lab" style="left:70px;top:428px;--i:0"><b>+18 °C</b>автономный агрегат на дизеле, держит режим до 35 суток</div>
+    <i class="dot" style="left:340px;top:320px;--i:1"></i><div class="lab" style="left:250px;top:44px;--i:1"><b>728 коробов</b>294 / 90 / 18 плиток в коробе</div>
+    <i class="dot" style="left:520px;top:365px;--i:2"></i><div class="lab" style="left:530px;top:478px;--i:2"><b>8 европаллет</b>2 × 15 г, 3 × 90 г, 3 × 200 г</div>
+    <i class="dot" style="left:790px;top:250px;--i:3"></i><div class="lab" style="left:640px;top:44px;--i:3"><b>Пломба</b>после загрузки — в Ворсино</div>
+  </div>
+  <div class="side4">
+    <div class="a" style="--d:6"><div class="k num"><span data-count="3964.36" data-dec="2">3 964,36</span> кг</div><span>брутто: шоколад 3 513,96 кг + короба, поддоны, плёнка</span></div>
+    <div class="a" style="--d:8"><div class="k num"><span data-count="18" >18</span>%</div><span>грузоподъёмности контейнера (22 т)</span><div class="meter"><i></i></div></div>
+  </div>
+  <div class="avito rent">
+    <div class="av-b">
+      <div class="av-k">Участок перевозки покупателя</div>
+      <div class="av-t">Контейнер используется на участке перевозки, организуемом покупателем</div>
+    </div>
+  </div>
+</section>
+<div id="progress"></div>
+</div>
+
+<div id="notes" role="region" aria-label="Текст выступления"></div>
+<div id="ui">
+  <button id="prev" aria-label="Назад">←</button>
+  <div class="count" id="count">1 / 13</div>
+  <button id="next" aria-label="Вперёд">→</button>
+  <button id="nt" title="Текст выступления (N)">Текст</button>
+  <button id="rp" title="Повторить анимацию (R)">↻</button>
+  <button id="fs" title="Полный экран (F)">⤢</button>
+</div>
+
+<script>
+{
+  const CREDITS = {
+    cr2: 'Фото: Retired electrician, CC0; A. Savin, FAL; Chubit, CC BY-SA 4.0 — Wikimedia Commons',
+    cr5: 'Границы: Natural Earth. Фото: Leonrid, CC BY-SA 3.0; Akira CA, CC BY-SA 4.0; pxfuel, CC0 — Wikimedia Commons. Линия маршрута — схема',
+    cr6: 'Фото: Sorovas, CC BY-SA 3.0, Wikimedia Commons',
+    cr9: 'Фото: WC-QHS, CC BY-SA 4.0, Wikimedia Commons', cr10: 'Фото: DvTor8303, CC0, Wikimedia Commons', cr13: 'Фото: Larry Qian, CC0, Wikimedia Commons'
+  };
+  Object.entries(CREDITS).forEach(([id, t]) => { const el = document.getElementById(id); if (el && t) el.textContent = t; });
+
+  const vp = document.getElementById('viewport');
+  const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach(s => s.insertAdjacentHTML('beforeend', '<div class="grain"></div>'));
+  let cur = -1, busy = false;
+  const fit = () => { const k = Math.min(innerWidth / 1280, innerHeight / 720); vp.style.transform = `scale(${k})`; };
+  addEventListener('resize', fit); fit();
+
+  document.querySelectorAll('[data-words]').forEach(el => {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/([ \t\n]+)/).forEach(t => {
+          if (!t) return;
+          if (/^[ \t\n]+$/.test(t)) { frag.append(' '); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const s = document.createElement('span'); s.textContent = t; s.style.setProperty('--wi', i++);
+          w.append(s); frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else walk(n);
+    });
+    walk(el);
+  });
+
+  // карта: время появления станций по длине пути
+  const route = document.getElementById('route');
+  if (route) {
+    const L = route.getTotalLength(), N = 600, pts = [];
+    for (let i = 0; i <= N; i++) { const p = route.getPointAtLength(L * i / N); pts.push([p.x, p.y]); }
+    const at = (x, y) => { let b = 0, bd = 1e9; pts.forEach(([px, py], i) => { const d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; b = i; } }); return 1 + 7 * b / N; };
+    document.querySelectorAll('.s5 [data-x]').forEach(el => el.style.setProperty('--at', (at(+el.dataset.x, +el.dataset.y) + (el.classList.contains('pc') ? 0.15 : 0)).toFixed(2) + 's'));
+  }
+
+  // аккредитив
+  const lanes = [['EKZA', 'продавец,<br>Казань', 80], ['ВТБ', 'авизующий банк,<br>банк бенефициара', 300, 1], ['Bank of China', 'эмитент и<br>исполняющий банк', 520, 1], ['RT-Mart', 'покупатель,<br>Шанхай', 730]];
+  const steps = [[3, 2, 'заявление на аккредитив'], [2, 1, 'открытие аккредитива'], [1, 0, 'авизование'], [0, 1, 'документы после отгрузки'], [1, 2, 'представление документов'], [2, 1, 'платёж 336 441,96 CNY', 1], [1, 0, 'зачисление на счёт', 1]];
+  document.getElementById('seq').innerHTML =
+    lanes.map(([n, s, x, b]) => `<div class="lane${b ? ' bank' : ''}" style="left:${x}px"><div class="hd">${n}<small>${s}</small></div></div>`).join('') +
+    steps.map(([f, t, l, m], i) => {
+      const a = lanes[f][2], b = lanes[t][2];
+      return `<div class="msg ${a < b ? 'l2r' : 'r2l'}${m ? ' money' : ''}" style="left:${Math.min(a, b)}px;width:${Math.abs(a - b)}px;top:${92 + i * 46}px;--i:${i}"><div class="tx"><b>${i + 1}</b>${l}</div><div class="ln"></div><div class="env"></div></div>`;
+    }).join('');
+
+  // таймлайн 16.10 — 30.11
+  const tl = document.getElementById('tl'), W = 1152, D0 = Date.UTC(2026, 9, 16), SPAN = 45;
+  const xOf = (d, m) => (Date.UTC(2026, m - 1, d) - D0) / 864e5 / SPAN * W;
+  let h = '';
+  for (let k = 0; k <= SPAN; k++) h += `<i class="tick" style="left:${k / SPAN * W}px;${k % 7 ? 'height:8px;top:168px' : ''}"></i>`;
+  h += `<span class="mon" style="left:0">Октябрь</span><span class="mon" style="left:${xOf(1, 11)}px">Ноябрь</span>`;
+  const ev = [[16, 10, 'подписание контракта', 'up'], [21, 10, 'открытие аккредитива', 'dn'], [23, 10, 'уведомление EKZA', 'up'], [2, 11, 'передача по FCA в Ворсино', 'dn'], [5, 11, 'последняя отгрузка', 'up', 1], [13, 11, 'документы отправлены', 'dn'], [24, 11, 'крайнее представление (отгрузка 03.11)', 'up', 1], [30, 11, 'истечение аккредитива', 'dn', 1]];
+  ev.forEach(([d, m, t, pos, dl]) => { const x = xOf(d, m); h += `<div class="ev ${pos}${dl ? ' dl' : ''}${x > W - 150 ? ' rt' : ''}" style="left:${x}px;--at:${(.7 + 2.2 * x / W).toFixed(2)}s"><i></i><b>${String(d).padStart(2, '0')}.${m}</b><span>${t}</span></div>`; });
+  tl.insertAdjacentHTML('beforeend', h);
+
+  // погрузка: кадры Blender (короб у дверей → двери → короб внутрь)
+  const FRAMES = ['img/seq/f00.webp', 'img/seq/f01.webp', 'img/seq/f02.webp', 'img/seq/f03.webp', 'img/seq/f04.webp', 'img/seq/f05.webp', 'img/seq/f06.webp', 'img/seq/f07.webp', 'img/seq/f08.webp', 'img/seq/f09.webp', 'img/seq/f10.webp', 'img/seq/f11.webp', 'img/seq/f12.webp', 'img/seq/f13.webp', 'img/seq/f14.webp', 'img/seq/f15.webp', 'img/seq/f16.webp', 'img/seq/f17.webp', 'img/seq/f18.webp', 'img/seq/f19.webp', 'img/seq/f20.webp', 'img/seq/f21.webp', 'img/seq/f22.webp', 'img/seq/f23.webp', 'img/seq/f24.webp', 'img/seq/f25.webp', 'img/seq/f26.webp', 'img/seq/f27.webp', 'img/seq/f28.webp', 'img/seq/f29.webp', 'img/seq/f30.webp', 'img/seq/f31.webp', 'img/seq/f32.webp', 'img/seq/f33.webp', 'img/seq/f34.webp', 'img/seq/f35.webp', 'img/seq/f36.webp', 'img/seq/f37.webp', 'img/seq/f38.webp', 'img/seq/f39.webp', 'img/seq/f40.webp', 'img/seq/f41.webp', 'img/seq/f42.webp', 'img/seq/f43.webp', 'img/seq/f44.webp', 'img/seq/f45.webp', 'img/seq/f46.webp', 'img/seq/f47.webp', 'img/seq/f48.webp', 'img/seq/f49.webp', 'img/seq/f50.webp', 'img/seq/f51.webp', 'img/seq/f52.webp', 'img/seq/f53.webp', 'img/seq/f54.webp', 'img/seq/f55.webp', 'img/seq/f56.webp', 'img/seq/f57.webp', 'img/seq/f58.webp', 'img/seq/f59.webp'];
+  const CROP = {"x": 1104.59, "y": 392.45, "w": 132.14, "h": 74.33};          // прямоугольник крупного плана в кадре 1280×720
+  const render = document.getElementById('render'), cropImg = document.getElementById('cropImg');
+  const frs = FRAMES.map((src, i) => { const im = document.createElement('img'); im.className = 'fr' + (i ? '' : ' v'); im.src = src; im.alt = ''; render.insertBefore(im, cropImg); return im; });
+  {
+    const f = 960 / 1280, K = 1280 / (CROP.w * f);
+    Object.assign(cropImg.style, { left: CROP.x * f + 'px', top: CROP.y * f + 'px', width: CROP.w * f + 'px', height: CROP.h * f + 'px' });
+    render.style.setProperty('--zoom', `translate(${40 - K * CROP.x * f}px, ${-150 - K * CROP.y * f}px) scale(${K})`);
+  }
+  let seqT = [];
+  const playSeq = () => {
+    seqT.forEach(clearTimeout); seqT = [];
+    const show = i => frs.forEach((im, j) => im.classList.toggle('v', j === i));
+    show(0);
+    frs.forEach((_, i) => { if (i) seqT.push(setTimeout(() => show(i), i < 20 ? 1900 + (i - 1) * 45 : 2780 + (i - 20) * 35)); });
+  };
+
+  // счётчики
+  const fmt = (v, dec) => v.toLocaleString('ru-RU', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const counters = [...document.querySelectorAll('[data-count]')];
+  counters.forEach(el => { el.dataset.final = el.textContent; });
+  let raf = [];
+  const runCounters = s => {
+    raf.forEach(cancelAnimationFrame); raf = [];
+    counters.filter(el => s.contains(el)).forEach(el => {
+      const to = +el.dataset.count, dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '';
+      const t0 = performance.now() + (+s.dataset.cdelay || 800), dur = 1700;
+      el.textContent = fmt(0, dec) + suf;
+      const tick = now => {
+        const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = p >= 1 ? el.dataset.final : fmt(to * e, dec) + suf;
+        if (p < 1) raf.push(requestAnimationFrame(tick));
+      };
+      raf.push(requestAnimationFrame(tick));
+    });
+  };
+
+  const notes = document.getElementById('notes');
+  const showNotes = () => { const s = slides[cur]; notes.textContent = ''; const b = document.createElement('b'); b.textContent = `Слайд ${cur + 1}. `; notes.append(b, s.dataset.notes || ''); };
+  const go = (n, x, y, force) => {
+    if ((busy && !force) || n < 0 || n >= slides.length || (n === cur && !force)) return;
+    busy = true;
+    const prev = n === cur ? null : slides[cur], next = slides[n];
+    let tr = next.dataset.tr || 'push';
+    if (tr === 'push' && n < cur) tr = 'back';
+    next.style.setProperty('--cx', (x ?? 640) / 12.8 + '%');
+    next.style.setProperty('--cy', (y ?? 360) / 7.2 + '%');
+    slides.forEach(s => s.className = s.className.replace(/\b(on|leaving|t-\w+)\b/g, '').replace(/\s+/g, ' ').trim());
+    if (prev) prev.classList.add('leaving', 't-' + tr);
+    void next.offsetWidth;
+    next.classList.add('on');
+    if (!force) next.classList.add('t-' + tr);
+    cur = n;
+    runCounters(next);
+    if (next.contains(render)) playSeq();
+    document.getElementById('count').textContent = `${n + 1} / ${slides.length}`;
+    document.getElementById('progress').style.width = `${(n + 1) / slides.length * 100}%`;
+    history.replaceState(null, '', '#' + (n + 1));
+    showNotes();
+    setTimeout(() => { if (prev) prev.classList.remove('leaving', 't-' + tr); busy = false; }, force ? 50 : 1000);
+  };
+  const rel = (d, e) => {
+    const r = vp.getBoundingClientRect();
+    go(cur + d, e ? (e.clientX - r.left) / r.width * 1280 : undefined, e ? (e.clientY - r.top) / r.height * 720 : undefined);
+  };
+  const replay = () => go(cur, undefined, undefined, true);
+  const toggleFs = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}); } catch (e) {} };
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); rel(1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); rel(-1); }
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key.toLowerCase() === 'f') toggleFs();
+    else if (e.key.toLowerCase() === 'l') document.body.classList.toggle('lite');
+    else if (e.key.toLowerCase() === 'n') notes.classList.toggle('show');
+    else if (e.key.toLowerCase() === 'r') replay();
+    else if (e.key.toLowerCase() === 'h') document.body.classList.toggle('noui');
+  });
+  vp.addEventListener('click', e => e.target.closest('a') ? null : rel(e.clientX < innerWidth * 0.25 ? -1 : 1, e));
+  let tx = null;
+  addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) rel(dx < 0 ? 1 : -1); tx = null; });
+  let uiT;
+  addEventListener('mousemove', e => { const near = e.clientY > innerHeight - 110; document.body.classList.toggle('ui', near); clearTimeout(uiT); if (near) uiT = setTimeout(() => { if (!document.getElementById('ui').matches(':hover')) document.body.classList.remove('ui'); }, 2500); });
+  document.addEventListener('mouseleave', () => document.body.classList.remove('ui'));
+  document.getElementById('prev').onclick = () => rel(-1);
+  document.getElementById('next').onclick = () => rel(1);
+  document.getElementById('nt').onclick = () => notes.classList.toggle('show');
+  document.getElementById('rp').onclick = replay;
+  document.getElementById('fs').onclick = toggleFs;
+  const fromHash = () => { const n = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1)); if (n !== cur) { busy = false; go(n); } };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+}
+</script>
+</body>
+</html>
