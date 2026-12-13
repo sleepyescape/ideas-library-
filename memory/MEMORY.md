@@ -32,6 +32,8 @@
 | Blender | 5.3 headless, качается в scratchpad (Cycles); пример — интро «Призма» | — |
 
 ## Журнал (новое — сверху; 1–3 строки на задачу: что сделали, где лежит, что осталось)
+- **2026-12-13** Pages давали 404 на `gta6/` и `study/wholesale/`: источник Pages был ветка `claude/presentation-photo-animation-3d-h3pp0o`.
+  `site/` и `presentations/` перенесены в `main`; владелец переключает Settings → Pages → main, /(root).
 - **2026-12-13** Гайд GTA VI на 100 % + платина (трофеи по главам, миссии battlepass.ru, выборы и концовки, коллекции) —
   артефакт https://claude.ai/artifact/EzEvzrLhxxmsavNoK722Kv (синхронизация через аккаунт); копия-веб-приложение `gta6/` →
   https://sleepyescape.github.io/ideas-library-/gta6/ (иконка, manifest, sw.js офлайн, перенос прогресса кодом). Правки — сначала в артефакте, потом пересобрать `gta6/`.
@@ -57,6 +59,9 @@
 - **2026-11** Открытые PR от старых чатов: #1 (плагины из ролика), #3 (плагины в облаке), #4 (библиотека промптов).
 
 ## Уроки (что уже обжигало)
+
+- GitHub Pages публикуются из ветки в Settings → Pages, не обязательно `main`. Проверка: `gh api repos/.../actions/runs`
+  (ветка у «pages build and deployment») + `curl -o /dev/null -w %{http_code}` по ссылке. API `/pages` через прокси закрыт.
 
 - Проверять результат глазами до отправки: кадры ролика → контакт-лист `ffmpeg -vf fps=1,scale=320:-1,tile=5x3`;
   сайты → скриншоты ПК + телефона.
