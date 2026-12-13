@@ -32,6 +32,9 @@
 | Blender | 5.3 headless, качается в scratchpad (Cycles); пример — интро «Призма» | — |
 
 ## Журнал (новое — сверху; 1–3 строки на задачу: что сделали, где лежит, что осталось)
+- **2026-12-13** Гайд GTA VI на 100 % + платина (трофеи по главам, миссии battlepass.ru, выборы и концовки, коллекции) —
+  артефакт https://claude.ai/artifact/EzEvzrLhxxmsavNoK722Kv (синхронизация через аккаунт); копия-веб-приложение `gta6/` →
+  https://sleepyescape.github.io/ideas-library-/gta6/ (иконка, manifest, sw.js офлайн, перенос прогресса кодом). Правки — сначала в артефакте, потом пересобрать `gta6/`.
 
 - **2026-12-09** Учёба: тренажёр слов к рассказу Геймана «Wholesale» (48 слов: глоссарий + упр. 1.1 + слова из 1.2–1.3; карточки, тест, ввод, пропуски 1.4, перевод 1.5 с ответами) — https://claude.ai/artifact/9XaCXADREdD3hLfvcr6Uf5;
   копия на GitHub Pages: `study/wholesale/` → https://sleepyescape.github.io/ideas-library-/study/wholesale/ (Pages: main, корень, `.nojekyll`)
