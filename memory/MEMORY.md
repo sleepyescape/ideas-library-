@@ -32,6 +32,8 @@
 | Blender | 5.3 headless, качается в scratchpad (Cycles); пример — интро «Призма» | — |
 
 ## Журнал (новое — сверху; 1–3 строки на задачу: что сделали, где лежит, что осталось)
+- **2026-12-15** Учёба: семестровый проект «Искусство протеста: как культура меняла общество» — 10 анимированных слайдов (стиль плаката, фото Wikimedia, 3D-рупор Blender Cycles), https://claude.ai/artifact/RaCpGrAPpNCQWhwbh5sqDh;
+  офлайн-HTML + PPTX с текстом выступления в `presentations/iskusstvo-protesta/`. Осталось вписать ФИО/группу/руководителя на титуле.
 - **2026-12-13** Pages давали 404 на `gta6/` и `study/wholesale/`: источник Pages был ветка `claude/presentation-photo-animation-3d-h3pp0o`.
   `site/` и `presentations/` перенесены в `main`; владелец переключает Settings → Pages → main, /(root).
 - **2026-12-13** Гайд GTA VI на 100 % + платина (трофеи по главам, миссии battlepass.ru, выборы и концовки, коллекции) —
@@ -59,6 +61,9 @@
 - **2026-11** Открытые PR от старых чатов: #1 (плагины из ролика), #3 (плагины в облаке), #4 (библиотека промптов).
 
 ## Уроки (что уже обжигало)
+
+- Blender в облаке: EEVEE не стартует (нет libEGL) → сразу Cycles CPU, 20 сэмплов + денойз (~2 с/кадр 960×720).
+- Wikimedia API быстро даёт 429 → качать по точному имени через `Special:FilePath/<имя>?width=1600` с паузой 2 с.
 
 - GitHub Pages публикуются из ветки в Settings → Pages, не обязательно `main`. Проверка: `gh api repos/.../actions/runs`
   (ветка у «pages build and deployment») + `curl -o /dev/null -w %{http_code}` по ссылке. API `/pages` через прокси закрыт.
