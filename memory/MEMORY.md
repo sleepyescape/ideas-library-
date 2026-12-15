@@ -34,7 +34,7 @@
 ## Журнал (новое — сверху; 1–3 строки на задачу: что сделали, где лежит, что осталось)
 - **2026-12-15** Учёба: семестровый проект «Искусство протеста: как культура меняла общество» — 10 анимированных слайдов (стиль плаката, фото Wikimedia, 3D-рупор Blender Cycles), https://claude.ai/artifact/RaCpGrAPpNCQWhwbh5sqDh;
   офлайн-HTML + PPTX с текстом выступления в `presentations/iskusstvo-protesta/`.
-  + PPTX с родными анимациями PowerPoint: `layers.js` (HTML → фон + прозрачные PNG-слои) → `design-atlas/starter/anim_pptx.py` (эффекты появления по таймингу HTML, переход push, GIF-петля). Осталось вписать ФИО/группу/руководителя на титуле.
+  + PPTX с родными анимациями PowerPoint: `layers.js` (HTML → фон + прозрачные PNG-слои) → `design-atlas/starter/anim_pptx.py` (эффекты появления по таймингу HTML, переход push, GIF-петля). Владелец убрал с титула ФИО, штамп и «1830 · Париж".
 - **2026-12-13** Pages давали 404 на `gta6/` и `study/wholesale/`: источник Pages был ветка `claude/presentation-photo-animation-3d-h3pp0o`.
   `site/` и `presentations/` перенесены в `main`; владелец переключает Settings → Pages → main, /(root).
 - **2026-12-13** Гайд GTA VI на 100 % + платина (трофеи по главам, миссии battlepass.ru, выборы и концовки, коллекции) —
