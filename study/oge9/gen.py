@@ -112,7 +112,7 @@ S("root", head("Основные понятия", "Уравнение и его 
   "На экзамене она занимает 20 секунд и спасает от ошибок в знаках.")
 
 # ---------------------------------------------------------------- 4. Свойства
-S("props", head("Равносильные преобразования", "Два главных свойства уравнений") + f'''
+S("props", head("Равносильные преобразования", "Свойства уравнений") + f'''
 <div class="cols2">
 {card("Свойство 1 · перенос", t("Любое слагаемое можно перенести в другую часть, сменив его [[знак]] на противоположный.") +
       m("a + b = c  ⇔  a = c [[− b]]") +
@@ -442,7 +442,7 @@ S("reduce", head("Тип 3", "Уравнения, которые сводятс�
   "x − 3 = 2, x = 5, а корень 3 потерян. Делить на выражение с x нельзя — только выносить за скобку.")
 
 # ---------------------------------------------------------------- 25. Ошибки
-S("mistakes", head("Перед практикой", "Типичные ошибки и как их избежать") + f'''
+S("mistakes", head("Перед практикой", "Типичные ошибки") + f'''
 <table class="tbl wide" style="font-size:40px">
 <tr><th>Ошибка</th><th>Как правильно</th></tr>
 <tr><td>Перенесли слагаемое, не сменив знак</td><td>При переносе знак меняется на [[противоположный]]</td></tr>
@@ -460,7 +460,7 @@ S("mistakes", head("Перед практикой", "Типичные ошибк
   "от шестой — привычка подчёркивать в условии слова «меньший» или «больший».")
 
 # ---------------------------------------------------------------- 26. Памятка
-S("memo", head("Памятка", "Алгоритм на экзамене") + f'''
+S("memo", head("Памятка", "Порядок решения") + f'''
 <div class="row3">
 {card("1 · Посмотри", t("Есть x²? → [[квадратное]]") + t("Есть дроби? → умножь на [[общий знаменатель]]") + t("Иначе → линейное"), "card")}
 {card("2 · Реши", t("Линейное: перенос → ax = b → x = b : a") + t("Неполное: выразить x² или вынести [[x]]") + t("Полное: [[Виета]] или D = b² − 4ac"), "card")}
@@ -616,12 +616,23 @@ os.makedirs(f"{OUT}/project/slides", exist_ok=True)
 with open(f"{OUT}/project/deck.css", "w") as f:
     f.write(CSS)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from notes import NOTES, PNOTES
+PAIRS = {"practice-1": "12", "practice-2": "34", "practice-3": "56", "practice-4": "78"}
+def final_notes(sid):
+    if sid in PAIRS:
+        return "\n\n".join(PNOTES[c] for c in PAIRS[sid])
+    return NOTES[sid]
+speech = []
 order, sections = [], {}
 for sid, cls, body, notes, section in slides:
     order.append(sid)
     if section:
         sections[f"s{len(sections) + 1}"] = {"description": section, "start": sid}
     body = body.replace('<p class="alabel">Ответ:</p><div class="cell">', '<p class="alabel">Ответ:</p><div class="cell first">')
+    notes = final_notes(sid)
+    title = re.sub(r"<[^>]+>", " ", (re.search(r"<h[12]>(.*?)</h[12]>", body, re.S) or [None, sid])[1])
+    speech.append((re.sub(r"\s+", " ", title).strip(), notes))
     aside = f"<aside>{html.escape(notes)}</aside>" if FILLED else ""
     c = f' class="{cls}"' if cls else ""
     with open(f"{OUT}/project/slides/{sid}.html", "w") as f:
@@ -641,4 +652,5 @@ deck = {"v": 5, "createdOnFiles": {"v": 1, "at": NOW}, "lists": "css",
         "cover": "cover", "sections": sections, "faces": faces, "designSystems": []}
 with open(f"{OUT}/project/deck.json", "w") as f:
     json.dump(deck, f, ensure_ascii=False, indent=1)
+json.dump(speech, open(f"{OUT}/speech.json", "w"), ensure_ascii=False)
 print(len(order), "slides ->", OUT)
