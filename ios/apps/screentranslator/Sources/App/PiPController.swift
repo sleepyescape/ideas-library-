@@ -13,7 +13,7 @@ final class PiPController: NSObject, ObservableObject {
     private var controller: AVPictureInPictureController?
     private var possibleObservation: NSKeyValueObservation?
     private var current = SubtitleContent.idle
-    var shape: WindowShape = .strip { didSet { if shape != oldValue { render() } } }
+    var shape: WindowShape = .line { didSet { if shape != oldValue { render() } } }
 
     func setup() {
         guard controller == nil else { return }

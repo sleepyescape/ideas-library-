@@ -19,10 +19,11 @@ struct SubtitleContent: Equatable {
 /// Форма окна «картинка в картинке». Окно повторяет пропорции картинки.
 enum WindowShape: String, CaseIterable, Identifiable {
     /// Низкая полоса: встаёт над плашкой диалога и не закрывает лица.
-    case strip, wide, tall
+    case line, strip, wide, tall
     var id: String { rawValue }
     var title: String {
         switch self {
+        case .line: return "Строка сверху"
         case .strip: return "Полоса над диалогом"
         case .wide: return "Широкое"
         case .tall: return "Повыше"
@@ -30,6 +31,7 @@ enum WindowShape: String, CaseIterable, Identifiable {
     }
     var size: CGSize {
         switch self {
+        case .line: return CGSize(width: 2000, height: 220)
         case .strip: return CGSize(width: 1680, height: 260)
         case .wide: return CGSize(width: 1280, height: 400)
         case .tall: return CGSize(width: 1200, height: 560)
@@ -118,6 +120,11 @@ enum SubtitleRenderer {
         path.lineWidth = 4 * s
         path.stroke()
 
+        if bounds.width / bounds.height > 6 {
+            drawLine(content, box: box, scale: bounds.height / 220)
+            return
+        }
+
         var area = box.insetBy(dx: 34 * s, dy: 24 * s)
 
         if let speaker = content.speaker, !speaker.isEmpty {
@@ -156,6 +163,40 @@ enum SubtitleRenderer {
                               weight: .regular, color: UIColor(white: 1, alpha: 0.5))
             text.draw(with: originalArea, options: [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine], context: nil)
         }
+    }
+
+    /// Тонкая полоса: имя слева, перевод в одну-две строки справа.
+    private static func drawLine(_ content: SubtitleContent, box: CGRect, scale k: CGFloat) {
+        var area = box.insetBy(dx: 22 * k, dy: 14 * k)
+
+        if let speaker = content.speaker, !speaker.isEmpty {
+            let font = UIFont.systemFont(ofSize: 40 * k, weight: .bold)
+            let name = NSAttributedString(string: speaker, attributes: [.font: font, .foregroundColor: UIColor.white])
+            let nameSize = name.size()
+            let width = min(nameSize.width + 36 * k, area.width * 0.3)
+            let tab = CGRect(x: area.minX, y: box.midY - (nameSize.height + 14 * k) / 2,
+                             width: width, height: nameSize.height + 14 * k)
+            let tabPath = UIBezierPath(roundedRect: tab, cornerRadius: 12 * k)
+            tabColor.setFill()
+            tabPath.fill()
+            UIColor(white: 0.93, alpha: 0.95).setStroke()
+            tabPath.lineWidth = 3 * k
+            tabPath.stroke()
+            name.draw(with: tab.insetBy(dx: 18 * k, dy: 7 * k),
+                      options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
+            let used = tab.width + 24 * k
+            area.origin.x += used
+            area.size.width -= used
+        }
+
+        let color = content.isHint ? UIColor(white: 1, alpha: 0.55) : .white
+        let main = fitted(content.text, in: area.size, maxSize: 64 * k, minSize: 18 * k,
+                          weight: .semibold, color: color)
+        let height = main.boundingRect(with: CGSize(width: area.width, height: .greatestFiniteMagnitude),
+                                       options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil).height
+        let rect = CGRect(x: area.minX, y: area.minY + max(0, (area.height - height) / 2),
+                          width: area.width, height: min(area.height, height + 2))
+        main.draw(with: rect, options: [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine], context: nil)
     }
 
     /// Подбирает самый крупный шрифт, при котором текст влезает в область.

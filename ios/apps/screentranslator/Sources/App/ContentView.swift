@@ -54,7 +54,7 @@ struct ContentView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("3. Открой игру")
                             .font(.headline)
-                        Text("Поставь окно прямо над плашкой диалога игры, на уровне груди персонажей: лица останутся видны. Саму английскую плашку не закрывай, иначе её нечем читать. Размер окна меняется двумя пальцами.")
+                        Text("Перетащи окно к верхнему краю экрана, над головами персонажей. Английскую плашку внизу не закрывай, иначе её нечем читать. Размер окна меняется двумя пальцами.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -82,6 +82,7 @@ struct ContentView: View {
 
                 Section("Настройки") {
                     Toggle("Показывать английский оригинал", isOn: $model.showOriginal)
+                        .disabled(model.shape == .line)
                     Picker("Где искать текст", selection: $model.settings.region) {
                         ForEach(ScanSettings.Region.allCases) { Text($0.title).tag($0) }
                     }
