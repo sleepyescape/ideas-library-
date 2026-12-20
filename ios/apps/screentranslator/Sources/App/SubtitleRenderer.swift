@@ -30,7 +30,7 @@ enum WindowShape: String, CaseIterable, Identifiable {
     }
     var size: CGSize {
         switch self {
-        case .strip: return CGSize(width: 1600, height: 320)
+        case .strip: return CGSize(width: 1680, height: 260)
         case .wide: return CGSize(width: 1280, height: 400)
         case .tall: return CGSize(width: 1200, height: 560)
         }
@@ -121,7 +121,7 @@ enum SubtitleRenderer {
         var area = box.insetBy(dx: 34 * s, dy: 24 * s)
 
         if let speaker = content.speaker, !speaker.isEmpty {
-            let font = UIFont.systemFont(ofSize: 28 * s, weight: .bold)
+            let font = UIFont.systemFont(ofSize: 34 * s, weight: .bold)
             let name = NSAttributedString(string: speaker, attributes: [.font: font, .foregroundColor: UIColor.white])
             let nameSize = name.size()
             let tab = CGRect(x: box.minX + 22 * s, y: box.minY + 16 * s,
@@ -146,7 +146,7 @@ enum SubtitleRenderer {
         }
 
         let mainColor = content.isHint ? UIColor(white: 1, alpha: 0.55) : .white
-        let main = fitted(content.text, in: area.size, maxSize: 54 * s, minSize: 14 * s,
+        let main = fitted(content.text, in: area.size, maxSize: 72 * s, minSize: 14 * s,
                           weight: .semibold, color: mainColor)
         // Как в игре: текст прижат к верхнему левому углу.
         main.draw(with: area, options: [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine], context: nil)
