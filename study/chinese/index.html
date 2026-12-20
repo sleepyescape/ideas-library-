@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Устный китайский: тренажёр</title>
+<meta name="claude:search" content="Тренажёр устного экзамена по китайскому для начинающих. Вопрос звучит вслух, ученик отвечает голосом или текстом и сравнивает с образцом; китайское чтение написано русскими буквами. Вкладки: тренировка, все вопросы, слова с озвучкой, фразы на случай, если не понял.">
+<meta name="theme-color" content="#b3121f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#b3121f;--bg:light-dark(#f7f2f1,#120d0c);--ink:light-dark(#1b1414,#f3ecea);--mut:light-dark(#6d5f5d,#b4a7a4);--card:light-dark(#fff,#211a19);--line:light-dark(#eadfdc,#3a2f2d);--gold:#f2b632;--ok:#1d7a46;--soft:light-dark(#fbf3f2,#2a201f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--red);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.w{max-width:720px;margin:0 auto}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:22px;line-height:1.1;margin:0}
+.prog{font-size:14px;text-align:right;white-space:nowrap}
+.bar{height:6px;background:#ffffff40;border-radius:9px;overflow:hidden;margin-top:4px;width:110px}
+.bar i{display:block;height:100%;background:#fff;width:0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .w{display:grid;grid-template-columns:repeat(4,1fr)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:600;min-height:58px;justify-content:center}
+nav a svg{width:24px;height:24px}
+nav a[aria-current=page]{color:var(--red)}
+:root[data-theme=dark] nav a[aria-current=page]{color:#ff7b80}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav a[aria-current=page]{color:#ff7b80}}
+main{padding:14px 16px}
+section[hidden]{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 14px;min-height:40px;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:14px}
+.rd{font-size:clamp(28px,7vw,40px);line-height:1.15;font-weight:700;margin:10px 0 4px}
+.hz{color:var(--mut);font-size:18px}
+.ru{color:var(--mut)}
+.hid .rd,.hid .hz,.hid .ru{filter:blur(8px);user-select:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.b{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.p{background:var(--red);border-color:var(--red);color:#fff}
+.b:disabled{opacity:.5}
+.mic{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin-top:16px;border-radius:16px;border:0;background:var(--ink);color:var(--bg);font-size:18px;font-weight:700;cursor:pointer}
+.mic svg{width:26px;height:26px}
+.mic[data-on="1"]{background:var(--gold);color:#1b1414}
+@media(prefers-reduced-motion:no-preference){.mic[data-on="1"]{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px #f2b63240}}}
+details.type{margin-top:10px}
+details.type summary{cursor:pointer;color:var(--mut);font-size:15px;padding:6px 0;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:72px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px/1.45 Onest,"Noto Sans SC",sans-serif;background:var(--soft);color:var(--ink);resize:vertical}
+.heard{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:18px}
+.heard:empty{display:none}
+.res{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.res:empty{display:none}
+.res h3{margin:0 0 4px;font-size:14px;color:var(--mut);font-weight:600}
+.res .rd{font-size:clamp(22px,5.5vw,30px)}
+.tag{display:inline-block;font-weight:700;color:#fff;background:var(--ok);border-radius:8px;padding:2px 10px;margin-bottom:8px}
+.tag.lo{background:var(--red)}
+.res ul{margin:6px 0 0;padding-left:20px}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.note{font-size:14px;color:var(--mut);margin:12px 2px 0}
+h2{font-size:22px;margin:4px 0 12px}
+details.tp{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.tp>summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;min-height:52px;align-items:center}
+details.tp>summary::after{content:"+";font-size:22px;color:var(--mut)}
+details.tp[open]>summary::after{content:"−"}
+.qa{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:12px 16px;cursor:pointer}
+.qa b{font-size:18px}
+.qa .an{font-size:18px;margin-top:2px}
+.qa .an::before{content:"→ ";color:var(--red)}
+.qa small{display:block;color:var(--mut);font-size:14px}
+input[type=search]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:16px Onest,sans-serif;background:var(--card);color:var(--ink);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.grid button,.sp button{text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);cursor:pointer}
+.grid b,.sp b{display:block;font-size:19px}
+.grid .zh,.sp .zh{font-size:14px;color:var(--mut)}
+.sp{display:grid;gap:10px}
+.sp b{font-size:22px}
+</style>
+</head>
+<body>
+<header><div class="w hd">
+<h1>Устный китайский</h1>
+<div class="prog">Выучено <b id="done">0</b> из <b id="tot">0</b><div class="bar"><i id="bar"></i></div></div>
+</div></header>
+
+<main class="w">
+<section id="train">
+<div class="chips" id="chips"></div>
+<div class="card" id="card">
+<div class="meta"><span id="pos"></span><button class="b" id="hide" style="min-height:36px;padding:0 12px;font-size:14px">Только на слух</button></div>
+<div class="rd" id="qr"></div>
+<div class="hz zh" id="qh"></div>
+<div class="ru" id="qt"></div>
+<div class="row"><button class="b p" id="say">▶ Послушать вопрос</button><button class="b" id="show">Образец</button></div>
+<button class="mic" id="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micT">Ответить голосом</span></button>
+<div class="heard zh" id="heard" aria-live="polite"></div>
+<details class="type"><summary>Написать ответ текстом</summary><textarea id="ans" placeholder="Можно русскими буквами: во ши сюэшэн"></textarea></details>
+<div class="row"><button class="b p" id="chk">Проверить</button></div>
+<div class="res" id="res" aria-live="polite"></div>
+<div class="res" id="model" hidden>
+<h3>Образец ответа</h3>
+<div class="rd" id="ar"></div>
+<div class="hz zh" id="ah"></div>
+<div class="ru" id="at"></div>
+<div class="row"><button class="b" id="sayA">▶ Послушать</button><button class="b" id="know">Знаю</button><button class="b" id="again">Ещё повторить</button></div>
+</div>
+</div>
+<div class="nav2"><button class="b" id="prev">← Назад</button><button class="b p" id="next">Дальше →</button></div>
+<p class="note">Отвечай полным предложением: на «Ни ши сюэшэн ма?» говори «Ши, во ши сюэшэн», а не просто «ши». Буквы не передают тон, поэтому сначала послушай.</p>
+</section>
+
+<section id="list" hidden>
+<h2>Все вопросы</h2>
+<div id="topics"></div>
+<p class="note">Нажми на строку, чтобы услышать ответ.</p>
+</section>
+
+<section id="words" hidden>
+<h2>Слова</h2>
+<input type="search" id="q" placeholder="Найти: чай, мама, книга…" aria-label="Поиск слова">
+<div class="grid" id="wg"></div>
+</section>
+
+<section id="help" hidden>
+<h2>Если не понял</h2>
+<div class="sp" id="sp"></div>
+</section>
+</main>
+
+<nav aria-label="Разделы"><div class="w">
+<a href="#train" data-v="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Тренировка</a>
+<a href="#list" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Вопросы</a>
+<a href="#words" data-v="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM20 19v2H6"/></svg>Слова</a>
+<a href="#help" data-v="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg>Не понял</a>
+</div></nav>
+
+<script>
+{
+const D=[
+["Приветствие","你好！","Nǐ hǎo!","Здравствуй!","老师好！","Lǎoshī hǎo!","Здравствуйте, учитель!"],
+["Приветствие","你好吗？","Nǐ hǎo ma?","Как дела?","我很好，谢谢。你呢？","Wǒ hěn hǎo, xièxie. Nǐ ne?","У меня всё хорошо, спасибо. А у вас?"],
+["Приветствие","请进！","Qǐng jìn!","Входите, пожалуйста!","谢谢老师！","Xièxie lǎoshī!","Спасибо, учитель!"],
+["Приветствие","请坐！","Qǐng zuò!","Садитесь, пожалуйста!","谢谢！","Xièxie!","Спасибо!"],
+["Приветствие","谢谢！","Xièxie!","Спасибо!","不客气！","Bú kèqi!","Не за что!"],
+["Приветствие","再见！","Zàijiàn!","До свидания!","老师再见！我走了。","Lǎoshī zàijiàn! Wǒ zǒu le.","До свидания, учитель! Я пошла."],
+["Как тебя зовут","你叫什么名字？","Nǐ jiào shénme míngzi?","Как тебя зовут?","我叫＿＿。","Wǒ jiào ＿＿.","Меня зовут ＿＿."],
+["Как тебя зовут","你是哪国人？","Nǐ shì nǎ guó rén?","Из какой ты страны?","我是俄罗斯人。","Wǒ shì Éluósī rén.","Я россиянка."],
+["Как тебя зовут","你是中国人吗？","Nǐ shì Zhōngguó rén ma?","Ты китаянка?","不是，我是俄罗斯人。","Bú shì, wǒ shì Éluósī rén.","Нет, я россиянка."],
+["Как тебя зовут","他是谁？","Tā shì shéi?","Кто он?","他是我的朋友，他叫＿＿。","Tā shì wǒ de péngyou, tā jiào ＿＿.","Это мой друг, его зовут ＿＿."],
+["Кто ты","你是学生吗？","Nǐ shì xuésheng ma?","Ты студентка?","是，我是学生。","Shì, wǒ shì xuésheng.","Да, я студентка."],
+["Кто ты","你是老师吗？","Nǐ shì lǎoshī ma?","Ты учитель?","不是，我不是老师，我是学生。","Bú shì, wǒ bú shì lǎoshī, wǒ shì xuésheng.","Нет, я не учитель, я студентка."],
+["Кто ты","你是工人吗？","Nǐ shì gōngrén ma?","Ты рабочая?","不是，我是大学生。","Bú shì, wǒ shì dàxuéshēng.","Нет, я студентка университета."],
+["Кто ты","你学习什么？","Nǐ xuéxí shénme?","Что ты изучаешь?","我学习汉语。","Wǒ xuéxí Hànyǔ.","Я изучаю китайский."],
+["Кто ты","汉语难吗？","Hànyǔ nán ma?","Китайский трудный?","汉语很难，但是我很喜欢。","Hànyǔ hěn nán, dànshì wǒ hěn xǐhuan.","Китайский очень трудный, но мне очень нравится."],
+["Хороший или плохой","他是好人吗？","Tā shì hǎo rén ma?","Он хороший человек?","是，他是好人。","Shì, tā shì hǎo rén.","Да, он хороший человек."],
+["Хороший или плохой","你的老师好吗？","Nǐ de lǎoshī hǎo ma?","Твой учитель хороший?","我的老师很好。","Wǒ de lǎoshī hěn hǎo.","Мой учитель очень хороший."],
+["Хороший или плохой","这个好吗？","Zhège hǎo ma?","Это хорошее?","这个不好。","Zhège bù hǎo.","Это нехорошее."],
+["Что это, чьё это","这是什么？","Zhè shì shénme?","Что это?","这是书。","Zhè shì shū.","Это книга."],
+["Что это, чьё это","那是什么？","Nà shì shénme?","Что то?","那是我的手机。","Nà shì wǒ de shǒujī.","То мой телефон."],
+["Что это, чьё это","这是谁的书？","Zhè shì shéi de shū?","Чья это книга?","这是我的书。","Zhè shì wǒ de shū.","Это моя книга."],
+["Что это, чьё это","这是你的本子吗？","Zhè shì nǐ de běnzi ma?","Это твоя тетрадь?","不是，这是老师的本子。","Bú shì, zhè shì lǎoshī de běnzi.","Нет, это тетрадь учителя."],
+["Что это, чьё это","这是谁的笔？","Zhè shì shéi de bǐ?","Чья это ручка?","这是我朋友的笔。","Zhè shì wǒ péngyou de bǐ.","Это ручка моего друга."],
+["Какая это книга","这是什么书？","Zhè shì shénme shū?","Что это за книга?","这是汉语书。","Zhè shì Hànyǔ shū.","Это книга по китайскому."],
+["Какая это книга","这本书好吗？","Zhè běn shū hǎo ma?","Эта книга хорошая?","这本书很好。","Zhè běn shū hěn hǎo.","Эта книга очень хорошая."],
+["Какая это книга","这是黑色的书吗？","Zhè shì hēisè de shū ma?","Это чёрная книга?","是，这是一本黑色的好书。","Shì, zhè shì yì běn hēisè de hǎo shū.","Да, это хорошая чёрная книга."],
+["Какая это книга","你的书包是红色的吗？","Nǐ de shūbāo shì hóngsè de ma?","Твой рюкзак красный?","不是，我的书包是绿色的。","Bú shì, wǒ de shūbāo shì lǜsè de.","Нет, мой рюкзак зелёный."],
+["Какой это чай","这是什么茶？","Zhè shì shénme chá?","Что это за чай?","这是绿茶。","Zhè shì lǜchá.","Это зелёный чай."],
+["Какой это чай","这是中国茶吗？","Zhè shì Zhōngguó chá ma?","Это китайский чай?","是，这是中国茶，很好喝。","Shì, zhè shì Zhōngguó chá, hěn hǎohē.","Да, это китайский чай, очень вкусный."],
+["Какой это чай","你喜欢喝什么茶？","Nǐ xǐhuan hē shénme chá?","Какой чай ты любишь?","我喜欢喝红茶，也喜欢喝花茶。","Wǒ xǐhuan hē hóngchá, yě xǐhuan hē huāchá.","Я люблю чёрный чай, и цветочный тоже."],
+["Какой это чай","你喝咖啡吗？","Nǐ hē kāfēi ma?","Ты пьёшь кофе?","不喝，我喝茶。","Bù hē, wǒ hē chá.","Нет, я пью чай."],
+["Семья","你家有什么人？","Nǐ jiā yǒu shénme rén?","Кто есть в твоей семье?","我家有爸爸、妈妈、哥哥和我。","Wǒ jiā yǒu bàba, māma, gēge hé wǒ.","В моей семье папа, мама, старший брат и я."],
+["Семья","你有兄弟姐妹吗？","Nǐ yǒu xiōngdì jiěmèi ma?","У тебя есть братья и сёстры?","我有哥哥，没有姐姐。","Wǒ yǒu gēge, méiyǒu jiějie.","У меня есть старший брат, старшей сестры нет."],
+["Семья","你爸爸是工人吗？","Nǐ bàba shì gōngrén ma?","Твой папа рабочий?","是，我爸爸是工人，我妈妈是老师。","Shì, wǒ bàba shì gōngrén, wǒ māma shì lǎoshī.","Да, папа рабочий, а мама учитель."],
+["Семья","你有中国朋友吗？","Nǐ yǒu Zhōngguó péngyou ma?","У тебя есть друзья-китайцы?","没有，我有俄罗斯朋友。","Méiyǒu, wǒ yǒu Éluósī péngyou.","Нет, у меня друзья из России."]
+];
+const SP=[
+["对不起，请再说一遍。","Duìbuqǐ, qǐng zài shuō yí biàn.","Извините, повторите, пожалуйста."],
+["请说慢一点儿。","Qǐng shuō màn yìdiǎnr.","Говорите помедленнее."],
+["我不知道。","Wǒ bù zhīdào.","Я не знаю."],
+["……用汉语怎么说？","… yòng Hànyǔ zěnme shuō?","Как сказать … по-китайски?"]
+];
+const W=`我|wǒ|я
+你|nǐ|ты
+您|nín|Вы
+他|tā|он
+她|tā|она
+我们|wǒmen|мы
+你们|nǐmen|вы
+他们|tāmen|они
+这|zhè|это, этот
+那|nà|то, тот
+这儿|zhèr|здесь
+那儿|nàr|там
+哪儿|nǎr|где
+大家|dàjiā|все
+和|hé|и
+但是|dànshì|но
+不|bù|не
+没|méi|не, нет
+很|hěn|очень
+也|yě|тоже
+都|dōu|все
+对|duì|правильно
+是|shì|быть, являться
+有|yǒu|иметь
+没有|méiyǒu|не иметь
+叫|jiào|звать
+学习|xuéxí|учиться, изучать
+喜欢|xǐhuan|любить, нравиться
+进|jìn|входить
+坐|zuò|сидеть
+去|qù|идти
+看|kàn|смотреть, читать
+喝|hē|пить
+吃饭|chīfàn|есть
+谢谢|xièxie|спасибо
+家|jiā|семья, дом
+人|rén|человек
+爸爸|bàba|папа
+妈妈|māma|мама
+哥哥|gēge|старший брат
+弟弟|dìdi|младший брат
+姐姐|jiějie|старшая сестра
+妹妹|mèimei|младшая сестра
+朋友|péngyou|друг
+名字|míngzi|имя
+老师|lǎoshī|преподаватель
+工人|gōngrén|рабочий
+学生|xuésheng|студент
+大学|dàxué|университет
+汉字|Hànzì|иероглиф
+书|shū|книга
+课本|kèběn|учебник
+词典|cídiǎn|словарь
+本子|běnzi|тетрадь
+笔|bǐ|ручка
+书包|shūbāo|рюкзак
+手机|shǒujī|телефон
+茶|chá|чай
+红茶|hóngchá|чёрный чай
+绿茶|lǜchá|зелёный чай
+花茶|huāchá|цветочный чай
+咖啡|kāfēi|кофе
+好|hǎo|хороший
+不好|bù hǎo|плохой
+好喝|hǎohē|вкусный (о напитке)
+难|nán|трудный
+大|dà|большой
+小|xiǎo|маленький
+美|měi|красивый
+红色|hóngsè|красный
+绿色|lǜsè|зелёный
+黑色|hēisè|чёрный
+白色|báisè|белый
+中国人|Zhōngguó rén|китаец
+俄罗斯人|Éluósī rén|россиянин
+汉语|Hànyǔ|китайский язык
+俄语|Éyǔ|русский язык`.split("\n").map(l=>l.split("|"));
+const IC={zh:"чж",ch:"ч",sh:"ш",b:"б",p:"п",m:"м",f:"ф",d:"д",t:"т",n:"н",l:"л",g:"г",k:"к",h:"х",j:"цз",q:"ц",x:"с",r:"ж",z:"цз",c:"ц",s:"с"};
+const FC={a:"а",ai:"ай",an:"ань",ang:"ан",ao:"ао",e:"э",ei:"эй",en:"энь",eng:"эн",er:"эр",o:"о",ong:"ун",ou:"оу",i:"и",ia:"я",ian:"янь",iang:"ян",iao:"яо",ie:"е",in:"инь",ing:"ин",iong:"юн",iu:"ю",u:"у",ua:"уа",uai:"уай",uan:"уань",uang:"уан",ui:"уй",un:"унь",uo:"о",v:"юй",ve:"юэ",van:"юань",vn:"юнь"};
+const Z0={a:"а",ai:"ай",an:"ань",ang:"ан",ao:"ао",e:"э",ei:"эй",en:"энь",eng:"эн",er:"эр",o:"о",ou:"оу",yi:"и",ya:"я",yao:"яо",ye:"е",you:"ю",yan:"янь",yin:"инь",yang:"ян",ying:"ин",yong:"юн",yu:"юй",yue:"юэ",yuan:"юань",yun:"юнь",wu:"у",wa:"ва",wo:"во",wai:"вай",wei:"вэй",wan:"вань",wen:"вэнь",wang:"ван",weng:"вэн"};
+function syl(s){
+  if(Z0[s])return Z0[s];
+  const ini=["zh","ch","sh"].find(x=>s.startsWith(x))||(IC[s[0]]?s[0]:null);
+  if(!ini)return null;
+  let f=s.slice(ini.length);if(!f)return null;
+  if("jqx".includes(ini)&&f[0]==="u")f="v"+f.slice(1);
+  if(f==="i"&&"zcs".includes(ini))return IC[ini]+"ы";
+  if(f==="i"&&ini==="r")return "жи";
+  return FC[f]?IC[ini]+FC[f]:null;
+}
+function cyr(t){
+  t=String(t).normalize("NFD").replace(/u\u0308/g,"v").replace(/U\u0308/g,"V").replace(/[\u0300-\u036f]/g,"");
+  return t.replace(/[A-Za-z]+/g,w=>{
+    const lw=w.toLowerCase();let o="",i=0;
+    while(i<lw.length){let ok=0;for(let L=6;L>0;L--){const c=syl(lw.slice(i,i+L));if(c){if(/н$/.test(o)&&/^[яюе]/.test(c))o+="ъ";o+=c;i+=L;ok=1;break}}if(!ok){o+=lw[i]==="r"?"р":lw[i];i++}}
+    return /[A-Z]/.test(w[0])?o[0].toUpperCase()+o.slice(1):o;
+  });
+}
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const topics=["Все",...new Set(D.map(d=>d[0]))];
+let S={t:"Все",i:0,hide:false,v:"train"};
+let known={};try{known=JSON.parse(localStorage.getItem("zh-known2")||"{}")}catch(e){}
+const saveK=()=>{try{localStorage.setItem("zh-known2",JSON.stringify(known))}catch(e){}};
+const pool=()=>D.map((d,k)=>k).filter(k=>S.t==="Все"||D[k][0]===S.t);
+const cur=()=>D[pool()[S.i]];
+let tts=null,dict=null,sample=null;
+
+/* озвучка */
+let zhVoice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/^zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(t){
+  t=String(t).replace(/＿＿|…/g,"");
+  if(tts){tts.speak(t,{language:"zh-CN",rate:.85}).catch(()=>webSpeak(t));return}
+  webSpeak(t);
+}
+function webSpeak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";if(zhVoice)u.voice=zhVoice;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* вкладки */
+function view(v){
+  if(!["train","list","words","help"].includes(v))v="train";
+  S.v=v;
+  for(const s of document.querySelectorAll("main>section"))s.hidden=s.id!==v;
+  for(const a of document.querySelectorAll("nav a"))a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
+  scrollTo(0,0);
+}
+addEventListener("hashchange",()=>view(location.hash.slice(1)));
+
+/* тренировка */
+function stats(){
+  $("tot").textContent=D.length;
+  const n=Object.values(known).filter(Boolean).length;
+  $("done").textContent=n;$("bar").style.width=(n/D.length*100)+"%";
+}
+function render(){
+  const P=pool();if(S.i>=P.length)S.i=0;
+  const k=P[S.i],d=D[k];
+  $("chips").innerHTML=topics.map(t=>`<button aria-pressed="${t===S.t}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  $("pos").textContent=`${d[0]} · ${S.i+1} из ${P.length}${known[k]?" · знаю":""}`;
+  $("qr").textContent=cyr(d[2]);$("qh").textContent=d[1];$("qt").textContent=d[3];
+  $("ar").textContent=cyr(d[5]);$("ah").textContent=d[4];$("at").textContent=d[6];
+  $("card").classList.toggle("hid",S.hide);
+  $("hide").textContent=S.hide?"Показать текст":"Только на слух";
+  $("model").hidden=true;$("res").innerHTML="";$("heard").textContent="";$("ans").value="";
+  stats();
+}
+function go(n){const L=pool().length;S.i=(S.i+n+L)%L;render();if(S.hide)speak(cur()[1])}
+
+/* проверка без интернета: сравнение с образцом */
+const norm=s=>cyr(String(s)).toLowerCase().replace(/ё/g,"е").replace(/[^а-яa-z\u4e00-\u9fff]/g,"");
+function bigr(s){const m=new Map();for(let i=0;i<s.length-1;i++){const g=s.slice(i,i+2);m.set(g,(m.get(g)||0)+1)}return m}
+function sim(a,b){
+  if(!a||!b)return 0;if(a===b)return 1;
+  if(a.length<2||b.length<2)return b.includes(a)||a.includes(b)?.5:0;
+  const A=bigr(a),B=bigr(b);let x=0;for(const[g,c]of A)x+=Math.min(c,B.get(g)||0);
+  return 2*x/(a.length+b.length-2);
+}
+function localCheck(ans,d){
+  const hasZh=/[\u4e00-\u9fff]/.test(ans);
+  const target=hasZh?d[4]:d[5];
+  const p=Math.round(sim(norm(ans),norm(target.replace(/＿＿|…/g,"")))*100);
+  const good=p>=60;
+  $("res").innerHTML=`<span class="tag ${good?"":"lo"}">Похоже на образец на ${p}%</span><p style="margin:0">${good?"Хорошо. Сверь мелочи с образцом ниже.":"Сравни с образцом ниже и скажи ещё раз."}</p>`;
+  $("model").hidden=false;
+}
+async function check(){
+  const d=cur(),ans=($("heard").textContent+" "+$("ans").value).trim();
+  if(!ans){$("res").innerHTML=`<p class="note" style="margin:0">Сначала ответь: нажми «Ответить голосом» или напиши текстом.</p>`;return}
+  if(!sample){localCheck(ans,d);return}
+  $("chk").disabled=true;$("res").innerHTML=`<p class="note" style="margin:0">Проверяю…</p>`;
+  const prompt=`Ты преподаватель китайского на устном экзамене в российском вузе (самое начало, уроки 1–7: приветствия, 是/不是/吗, 这是什么/谁的, 的, 很+прилагательное, 有/没有, семья, книга, чай, цвета). Студент отвечает на вопрос. Ответ мог быть надиктован и распознан с ошибками, написан пиньинем или русскими буквами (чтение по Палладию, например «во ши сюэшэн») — оценивай смысл и грамматику, не придирайся к распознаванию.
+Вопрос: ${d[1]} (${d[3]})
+Ответ студента: ${ans}
+Верни JSON: {"score": целое 1-5, "fixed": исправленный ответ иероглифами (сохрани мысль студента, 1-2 очень простых предложения только из слов начального уровня), "pinyin": пиньинь латиницей с тонами для fixed, "tips": ["до 3 коротких замечаний по-русски: конкретная ошибка → как правильно; китайские слова в замечаниях пиши русскими буквами по Палладию, без пиньиня и без иероглифов"]}`;
+  try{
+    const r=await sample.json(prompt,{modelTier:"default"});
+    const sc=Math.max(1,Math.min(5,parseInt(r.score)||1));
+    const tips=(Array.isArray(r.tips)?r.tips:[]).map(t=>`<li>${esc(t)}</li>`).join("");
+    $("res").innerHTML=`<span class="tag ${sc<4?"lo":""}">${sc} из 5</span><h3>Как сказать правильно</h3><div class="rd">${esc(cyr(r.pinyin||""))}</div><div class="hz zh">${esc(r.fixed||"")}</div>${tips?`<ul>${tips}</ul>`:""}<div class="row"><button class="b" id="sayF">▶ Послушать</button></div>`;
+    $("sayF").onclick=()=>speak(r.fixed||"");
+    $("model").hidden=false;
+  }catch(e){localCheck(ans,d)}
+  finally{$("chk").disabled=false}
+}
+
+/* голос */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,on=false,base="";
+function micState(v){on=v;$("mic").dataset.on=v?"1":"0";$("micT").textContent=v?"Говори… нажми, чтобы закончить":"Ответить голосом"}
+function micClick(){
+  if(on){if(dict)dict.stop().catch(()=>{});else if(rec)rec.stop();return}
+  base="";$("heard").textContent="";
+  if(dict){
+    dict.start().catch(err=>{dict=null;if(SR)micClick();else $("heard").textContent="Микрофон не разрешён. Напиши ответ текстом."});
+    return;
+  }
+  if(!SR){$("heard").textContent="В этом браузере голосовой ввод не работает. Открой страницу в Chrome или Safari, или напиши ответ текстом.";return}
+  try{try{speechSynthesis.cancel()}catch(e){}
+    rec=new SR();rec.lang="zh-CN";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+    rec.onstart=()=>micState(true);
+    rec.onresult=e=>{let fin="",tmp="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else tmp+=t}base+=fin;$("heard").textContent=base+tmp};
+    rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")$("heard").textContent="Нет доступа к микрофону. Разреши его в настройках браузера.";else if(e.error==="no-speech")$("heard").textContent="Ничего не услышал. Нажми и скажи ещё раз."};
+    rec.onend=()=>{micState(false);if($("heard").textContent&&!/^[А-Я]/.test($("heard").textContent))check()};
+    rec.start();
+  }catch(e){micState(false);$("heard").textContent="Не получилось включить микрофон. Напиши ответ текстом."}
+}
+
+/* списки */
+function lists(){
+  const T=topics.slice(1);
+  $("topics").innerHTML=T.map(t=>`<details class="tp"><summary>${esc(t)}</summary>${D.map((d,k)=>d[0]===t?`<button class="qa" data-k="${k}"><b>${esc(cyr(d[2]))}</b><small>${esc(d[3])}</small><div class="an">${esc(cyr(d[5]))}</div><small>${esc(d[6])}</small></button>`:"").join("")}</details>`).join("");
+  $("sp").innerHTML=SP.map((s,i)=>`<button data-s="${i}"><b>${esc(cyr(s[1]))}</b><span class="ru">${esc(s[2])}</span><div class="zh">${esc(s[0])}</div></button>`).join("");
+  words("");
+}
+function words(f){
+  f=f.trim().toLowerCase();
+  $("wg").innerHTML=W.map((w,i)=>[w,i]).filter(([w])=>!f||w[2].toLowerCase().includes(f)||cyr(w[1]).toLowerCase().includes(f)).map(([w,i])=>`<button data-w="${i}"><b>${esc(cyr(w[1]))}</b><span class="ru">${esc(w[2])}</span><div class="zh">${esc(w[0])}</div></button>`).join("")||`<p class="note">Такого слова нет в списке.</p>`;
+}
+
+/* события */
+$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.t=b.dataset.t;S.i=0;render()};
+$("say").onclick=()=>speak(cur()[1]);
+$("hide").onclick=()=>{S.hide=!S.hide;render();if(S.hide)speak(cur()[1])};
+$("show").onclick=()=>{$("model").hidden=false};
+$("sayA").onclick=()=>speak(cur()[4]);
+$("chk").onclick=check;
+$("mic").onclick=micClick;
+$("next").onclick=()=>go(1);
+$("prev").onclick=()=>go(-1);
+$("know").onclick=()=>{known[pool()[S.i]]=true;saveK();go(1)};
+$("again").onclick=()=>{known[pool()[S.i]]=false;saveK();go(1)};
+$("topics").onclick=e=>{const b=e.target.closest(".qa");if(b)speak(D[b.dataset.k][4])};
+$("wg").onclick=e=>{const b=e.target.closest("button");if(b)speak(W[b.dataset.w][0])};
+$("sp").onclick=e=>{const b=e.target.closest("button");if(b)speak(SP[b.dataset.s][0])};
+$("q").oninput=e=>words(e.target.value);
+document.addEventListener("keydown",e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName)||S.v!=="train")return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+
+lists();
+const boot=d=>{if(d&&topics.includes(d.t)){S.t=d.t;S.i=d.i|0;S.hide=!!d.hide}render();view(location.hash.slice(1)||"train")};
+const h=window.claude&&window.claude.hot;
+if(h){h.snapshot(()=>S);h.ready?h.ready(boot):boot(h.data||{})}else boot({});
+
+if(window.claude&&window.claude.use){
+  claude.use("tts").then(t=>{if(t)tts=t}).catch(()=>{});
+  claude.use("sample").then(s=>{if(s)sample=s}).catch(()=>{});
+  claude.use("dictation").then(d=>{
+    if(!d)return;dict=d;
+    d.onState(({state})=>micState(state==="listening"));
+    d.onPartial(({text})=>{$("heard").textContent=base+text});
+    d.onFinal(({text})=>{base+=text;$("heard").textContent=base});
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
