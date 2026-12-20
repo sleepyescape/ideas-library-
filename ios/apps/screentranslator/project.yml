@@ -1,0 +1,52 @@
+# Переводчик экрана: приложение + расширение записи экрана (Broadcast Upload Extension).
+# Собирается в облаке (GitHub Actions, macOS) через XcodeGen, см. ios/README.md.
+name: screentranslator
+options:
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  screentranslator:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/App
+      - Sources/Shared
+    dependencies:
+      - target: ScreenBroadcast
+        embed: true
+    info:
+      path: Sources/App/Info.plist
+      properties:
+        CFBundleDisplayName: "Переводчик"
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.sleepyescape.screentranslator
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  ScreenBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Sources/Broadcast
+      - Sources/Shared
+    info:
+      path: Sources/Broadcast/Info.plist
+      properties:
+        CFBundleDisplayName: "Переводчик"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.sleepyescape.screentranslator.broadcast
