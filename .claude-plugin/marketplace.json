@@ -32,6 +32,12 @@
       "version": "0.1.0"
     },
     {
+      "name": "photo-to-3d",
+      "source": "./plugins/photo-to-3d",
+      "description": "Фото в 3D (Apple FLiTo через демо на Hugging Face): гауссианы .ply/.spz или .glb и поворотный ролик-превью",
+      "version": "0.1.0"
+    },
+    {
       "name": "raster-anim",
       "source": "./plugins/raster-anim",
       "description": "Рисованная растровая анимация: Claude рисует кадры кистью (карандаш, тушь, акварель, заливка), делает ключи и фазовки, line boil, и собирает GIF/MP4",
