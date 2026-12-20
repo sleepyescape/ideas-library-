@@ -70,7 +70,7 @@
 
 ## Уроки (что уже обжигало)
 
-- Демо на HF Spaces (ZeroGPU) без токена быстро отвечают «exceeded your ZeroGPU runs limit»: облачный IP общий. Лимит сбрасывается примерно через час.
+- Демо на HF Spaces (ZeroGPU) без токена быстро отвечают «exceeded your ZeroGPU runs limit»: облачный IP общий, и через час лимит может так и не сброситься (2026-12-20 не сбросился). Надёжно только с HF_TOKEN или если владелец сам откроет демо на телефоне.
 - GitHub Pages публикуются из ветки в Settings → Pages, не обязательно `main`. Проверка: `gh api repos/.../actions/runs`
   (ветка у «pages build and deployment») + `curl -o /dev/null -w %{http_code}` по ссылке. API `/pages` через прокси закрыт.
 
