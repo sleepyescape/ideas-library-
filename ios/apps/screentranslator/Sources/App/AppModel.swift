@@ -38,8 +38,8 @@ final class AppModel: ObservableObject {
         } else {
             settings = ScanSettings()
         }
-        showOriginal = defaults.object(forKey: "showOriginal") as? Bool ?? true
-        shape = WindowShape(rawValue: defaults.string(forKey: "shape") ?? "") ?? .wide
+        showOriginal = defaults.object(forKey: "showOriginal") as? Bool ?? false
+        shape = WindowShape(rawValue: defaults.string(forKey: "shape") ?? "") ?? .strip
     }
 
     func start() {

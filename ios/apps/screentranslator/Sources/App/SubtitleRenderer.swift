@@ -18,16 +18,30 @@ struct SubtitleContent: Equatable {
 
 /// Форма окна «картинка в картинке». Окно повторяет пропорции картинки.
 enum WindowShape: String, CaseIterable, Identifiable {
-    case wide, tall
+    /// Низкая полоса: встаёт над плашкой диалога и не закрывает лица.
+    case strip, wide, tall
     var id: String { rawValue }
-    var title: String { self == .wide ? "Широкое" : "Повыше" }
-    var size: CGSize { self == .wide ? CGSize(width: 1280, height: 400) : CGSize(width: 1200, height: 560) }
+    var title: String {
+        switch self {
+        case .strip: return "Полоса над диалогом"
+        case .wide: return "Широкое"
+        case .tall: return "Повыше"
+        }
+    }
+    var size: CGSize {
+        switch self {
+        case .strip: return CGSize(width: 1600, height: 320)
+        case .wide: return CGSize(width: 1280, height: 400)
+        case .tall: return CGSize(width: 1200, height: 560)
+        }
+    }
 }
 
 /// Рисует субтитр в кадр видео (CMSampleBuffer), который показывает окно «картинка в картинке».
 enum SubtitleRenderer {
-    static let background = UIColor(red: 0.055, green: 0.06, blue: 0.08, alpha: 1)
-    static let accent = UIColor(red: 1.0, green: 0.74, blue: 0.33, alpha: 1)
+    static let boxTop = UIColor(red: 0.08, green: 0.12, blue: 0.28, alpha: 1)
+    static let boxBottom = UIColor(red: 0.02, green: 0.04, blue: 0.12, alpha: 1)
+    static let tabColor = UIColor(red: 0.16, green: 0.34, blue: 0.68, alpha: 1)
 
     static func sampleBuffer(for content: SubtitleContent, size: CGSize) -> CMSampleBuffer? {
         let width = Int(size.width), height = Int(size.height)
@@ -83,45 +97,62 @@ enum SubtitleRenderer {
     }
 
     static func draw(_ content: SubtitleContent, in bounds: CGRect) {
-        background.setFill()
+        UIColor.black.setFill()
         UIRectFill(bounds)
 
-        let scale = bounds.height / 400
-        let padX = 44 * scale, padY = 30 * scale
-        var area = bounds.insetBy(dx: padX, dy: padY)
+        // Плашка в духе диалогового окна игры: тёмно-синий градиент, светлая рамка, табличка с именем.
+        let s = bounds.height / 400
+        let box = bounds.insetBy(dx: 6 * s, dy: 6 * s)
+        let path = UIBezierPath(roundedRect: box, cornerRadius: 18 * s)
+        if let context = UIGraphicsGetCurrentContext(),
+           let gradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
+                                     colors: [boxTop.cgColor, boxBottom.cgColor] as CFArray,
+                                     locations: [0, 1]) {
+            context.saveGState()
+            path.addClip()
+            context.drawLinearGradient(gradient, start: CGPoint(x: 0, y: box.minY),
+                                       end: CGPoint(x: 0, y: box.maxY), options: [])
+            context.restoreGState()
+        }
+        UIColor(white: 0.93, alpha: 0.95).setStroke()
+        path.lineWidth = 4 * s
+        path.stroke()
+
+        var area = box.insetBy(dx: 34 * s, dy: 24 * s)
 
         if let speaker = content.speaker, !speaker.isEmpty {
-            let font = UIFont.systemFont(ofSize: 30 * scale, weight: .bold)
-            let name = NSAttributedString(string: speaker, attributes: [.font: font, .foregroundColor: accent])
-            name.draw(at: CGPoint(x: area.minX, y: area.minY))
-            let used = font.lineHeight + 8 * scale
+            let font = UIFont.systemFont(ofSize: 28 * s, weight: .bold)
+            let name = NSAttributedString(string: speaker, attributes: [.font: font, .foregroundColor: UIColor.white])
+            let nameSize = name.size()
+            let tab = CGRect(x: box.minX + 22 * s, y: box.minY + 16 * s,
+                             width: nameSize.width + 36 * s, height: nameSize.height + 10 * s)
+            let tabPath = UIBezierPath(roundedRect: tab, cornerRadius: 10 * s)
+            tabColor.setFill()
+            tabPath.fill()
+            UIColor(white: 0.93, alpha: 0.95).setStroke()
+            tabPath.lineWidth = 2.5 * s
+            tabPath.stroke()
+            name.draw(at: CGPoint(x: tab.midX - nameSize.width / 2, y: tab.midY - nameSize.height / 2))
+            let used = tab.maxY + 10 * s - area.minY
             area.origin.y += used
             area.size.height -= used
         }
 
         var originalArea: CGRect?
         if let original = content.original, !original.isEmpty {
-            let share: CGFloat = 0.28
-            let h = area.height * share
+            let h = area.height * 0.28
             originalArea = CGRect(x: area.minX, y: area.maxY - h, width: area.width, height: h)
-            area.size.height -= h + 8 * scale
+            area.size.height -= h + 6 * s
         }
 
         let mainColor = content.isHint ? UIColor(white: 1, alpha: 0.55) : .white
-        let main = fitted(content.text, in: area.size, maxSize: 64 * scale, minSize: 16 * scale,
+        let main = fitted(content.text, in: area.size, maxSize: 54 * s, minSize: 14 * s,
                           weight: .semibold, color: mainColor)
-        let mainHeight = main.boundingRect(with: CGSize(width: area.width, height: .greatestFiniteMagnitude),
-                                           options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil).height
-        let mainRect = CGRect(x: area.minX, y: area.minY + max(0, (area.height - mainHeight) / 2),
-                              width: area.width, height: min(area.height, mainHeight + 2))
-        main.draw(with: mainRect, options: [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine], context: nil)
+        // Как в игре: текст прижат к верхнему левому углу.
+        main.draw(with: area, options: [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine], context: nil)
 
         if let originalArea, let original = content.original {
-            let line = UIBezierPath(rect: CGRect(x: originalArea.minX, y: originalArea.minY - 6 * scale,
-                                                 width: 60 * scale, height: 2 * scale))
-            UIColor(white: 1, alpha: 0.18).setFill()
-            line.fill()
-            let text = fitted(original, in: originalArea.size, maxSize: 26 * scale, minSize: 12 * scale,
+            let text = fitted(original, in: originalArea.size, maxSize: 24 * s, minSize: 11 * s,
                               weight: .regular, color: UIColor(white: 1, alpha: 0.5))
             text.draw(with: originalArea, options: [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine], context: nil)
         }
