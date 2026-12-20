@@ -1,4 +1,5 @@
 import AVKit
+import SwiftUI
 import UIKit
 
 /// Плавающее окно «картинка в картинке» с переводом. Это единственный способ в iOS

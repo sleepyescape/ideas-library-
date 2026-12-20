@@ -29,9 +29,14 @@ final class DirectTranslator: @unchecked Sendable {
             store(text, response.targetText)
             return response.targetText
         } catch {
-            lock.lock(); self.session = nil; lock.unlock()
+            resetSession()
             return nil
         }
+    }
+
+    private func resetSession() {
+        lock.lock(); defer { lock.unlock() }
+        session = nil
     }
 
     @available(iOS 26.0, *)
