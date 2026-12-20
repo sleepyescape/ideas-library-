@@ -27,13 +27,16 @@
 | чужие плагины | claude-code-setup, claude-mem, headroom, task-observer (`.claude/settings.json`) | — |
 | `design-atlas/` | база для презентаций/анимаций: `playbook.md`, `fonts.md`, `styles.md`, движок `starter/deck.html`, 3D `blender/atlas3d.py`, атлас-страница с кодами | заказ на презентацию → сначала playbook |
 | `video-prompts/` | 98 шаблонов промптов для роликов | `python3 tools/video_prompts.py` |
-| `ios/apps/` | iOS-приложения → неподписанный `.ipa` через Actions | см. CLAUDE.md |
+| `ios/apps/` | iOS-приложения → неподписанный `.ipa` через Actions (`hello`, `screentranslator` — переводчик экрана) | см. CLAUDE.md |
 | репо `KFU` | презентация «Становление Данила Никитина» + экспорт в pptx | его CLAUDE.md |
 | репо `yandex-space` | материалы по Яндекс Спейс (ролик, презентация, документ) | — |
 | репо `craft-anything` | Rust-приложение (свои строгие правила в его AGENTS.md) | — |
 | Blender | 5.3 headless, качается в scratchpad (Cycles); пример — интро «Призма» | — |
 
 ## Журнал (новое — сверху; 1–3 строки на задачу: что сделали, где лежит, что осталось)
+- **2026-12-20** iOS «Переводчик экрана» для Ace Attorney: `ios/apps/screentranslator/` (запись экрана ReplayKit → Vision OCR →
+  Apple Translation → окно «картинка в картинке»; связь приложение↔расширение по UDP 127.0.0.1, без App Group). Релиз `ipa-screentranslator`.
+  Владелец подписывает через SideStore. Осталось: проверить на телефоне (перевод в фоне, память расширения).
 - **2026-12-17** Учёба: ОГЭ, задание 9 (уравнения) — 2 презентации по 32 слайда: с пропусками https://claude.ai/artifact/BPYFcJwUcPgJe2g22N5TPB
   и заполненная с речью в заметках https://claude.ai/artifact/T3H3NqKcvjCD4gqy6VKP7G. Генератор обеих: `study/oge9/gen.py`
   (`[[ответ]]` → пропуск/ответ). Владелец просил: меньше «ИИ-шных» подписей и надзаголовков, заполнять слайд крупно.
