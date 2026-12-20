@@ -1,0 +1,8 @@
+{
+  "name": "photo-to-3d",
+  "description": "Фото в 3D (Apple FLiTo через демо на Hugging Face): гауссианы .ply/.spz или .glb и поворотный ролик-превью",
+  "version": "0.1.0",
+  "author": {
+    "name": "sleepyescape"
+  }
+}

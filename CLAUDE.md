@@ -82,4 +82,4 @@
 ## Подключено сейчас
 
 claude-code-setup (Anthropic), claude-mem, headroom, task-observer — из своих маркетплейсов;
-hello-ideas, cartoon-reel, audio-transcribe, web-agent, raster-anim, design-taste — свои, в `plugins/`. OmniRoute — только описан (это сервер).
+hello-ideas, cartoon-reel, audio-transcribe, web-agent, raster-anim, design-taste, photo-to-3d — свои, в `plugins/`. OmniRoute — только описан (это сервер).

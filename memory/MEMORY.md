@@ -23,6 +23,7 @@
 |---|---|---|
 | `plugins/raster-anim` | рисованная анимация: кисти, ключи/фазовки, ротоскоп `/roto`, аниме-сцены и персонажи, пиксель-арт `/pixel`, упражнения на 12 принципов (`scripts/principles.py`), конспект учебников `skills/anime-acting/ANIMATION_NOTES.md` | `/raster-anim <задумка>` |
 | `plugins/design-taste` | сайты/экраны «как дизайнер» (аналог Juice-1) + детектор шаблонного дизайна `scripts/slop_check.cjs` (балл 0–100, скриншоты) | `/design-taste <задача>` |
+| `plugins/photo-to-3d` | фото → 3D (Apple FLiTo через демо на HF, без своей видеокарты): `.ply`/`.spz`/`.glb` + превью-ролик | `/photo3d <фото>` |
 | `plugins/cartoon-reel`, `audio-transcribe`, `web-agent`, `hello-ideas` | мультролики; расшифровка аудио (Whisper); веб-агент | см. `plugins/README.md` |
 | чужие плагины | claude-code-setup, claude-mem, headroom, task-observer (`.claude/settings.json`) | — |
 | `design-atlas/` | база для презентаций/анимаций: `playbook.md`, `fonts.md`, `styles.md`, движок `starter/deck.html`, 3D `blender/atlas3d.py`, атлас-страница с кодами | заказ на презентацию → сначала playbook |
@@ -34,6 +35,9 @@
 | Blender | 5.3 headless, качается в scratchpad (Cycles); пример — интро «Призма» | — |
 
 ## Журнал (новое — сверху; 1–3 строки на задачу: что сделали, где лежит, что осталось)
+- **2026-12-20** Плагин `photo-to-3d`: фото → 3D через Apple FLiTo (https://huggingface.co/apple/FLiTo), скрипт
+  `plugins/photo-to-3d/scripts/flito.py` перебирает демо на HF. Кубик проверен; пробное селфи владельца упёрлось в анонимную
+  квоту ZeroGPU. Владелец не стал вводить HF-токен. Осталось: прогнать селфи после сброса квоты, проверить оси в превью.
 - **2026-12-17** Учёба: ОГЭ, задание 9 (уравнения) — 2 презентации по 32 слайда: с пропусками https://claude.ai/artifact/BPYFcJwUcPgJe2g22N5TPB
   и заполненная с речью в заметках https://claude.ai/artifact/T3H3NqKcvjCD4gqy6VKP7G. Генератор обеих: `study/oge9/gen.py`
   (`[[ответ]]` → пропуск/ответ). Владелец просил: меньше «ИИ-шных» подписей и надзаголовков, заполнять слайд крупно.
@@ -66,6 +70,7 @@
 
 ## Уроки (что уже обжигало)
 
+- Демо на HF Spaces (ZeroGPU) без токена быстро отвечают «exceeded your ZeroGPU runs limit»: облачный IP общий, и через час лимит может так и не сброситься (2026-12-20 не сбросился). Надёжно только с HF_TOKEN или если владелец сам откроет демо на телефоне.
 - GitHub Pages публикуются из ветки в Settings → Pages, не обязательно `main`. Проверка: `gh api repos/.../actions/runs`
   (ветка у «pages build and deployment») + `curl -o /dev/null -w %{http_code}` по ссылке. API `/pages` через прокси закрыт.
 
