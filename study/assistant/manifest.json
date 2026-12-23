@@ -1,0 +1,1 @@
+{"name":"Голосовой ассистент","short_name":"Ассистент","start_url":"./","scope":"./","display":"standalone","background_color":"#f3efe6","theme_color":"#f3efe6","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}

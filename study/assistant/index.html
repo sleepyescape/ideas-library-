@@ -1,0 +1,34 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Голосовой ассистент</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="theme-color" content="#f3efe6"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f3efe6;--ink:#1d2a2a;--dim:#5d6a68;--line:#d3cdbf;--acc:#0f5c55;--on:#fff;--rec:#b3402a}
+@media(prefers-color-scheme:dark){:root{--bg:#142020;--ink:#eee9dc;--dim:#a2afab;--line:#334443;--acc:#7cc7ba;--on:#10201e;--rec:#f08a70}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 Georgia,'PT Serif',serif;display:flex;flex-direction:column;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:22px 20px 12px;overflow:auto}
+h1{font-size:30px;line-height:1.15;margin:0 0 12px;font-weight:600}h2{font-size:24px;line-height:1.25;margin:4px 0 12px}
+p{margin:0 0 12px}.dim{color:var(--dim)}.q{color:var(--dim);font-style:italic}
+#text p{padding:4px 10px;margin:0 -10px 6px;border-radius:8px}#text p.now{background:color-mix(in srgb,var(--acc) 16%,transparent)}#text h3{font-size:19px;margin:18px 0 6px}
+button{font:600 18px/1.2 system-ui,sans-serif;color:var(--acc);background:none;border:2px solid var(--acc);border-radius:14px;padding:14px 18px;min-height:52px;cursor:pointer}
+button.main{background:var(--acc);color:var(--on)}button:disabled{opacity:.45}button.rec{background:var(--rec);border-color:var(--rec);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+.step{border-top:1px solid var(--line);padding:18px 0}.step button{width:100%}
+footer{width:100%;max-width:640px;margin:0 auto;padding:12px 20px 16px;border-top:1px solid var(--line)}
+.row{display:flex;gap:10px}.row>*{flex:1}#ask{width:100%;min-height:76px;font-size:22px;margin-bottom:10px}
+form{display:flex;gap:10px;margin-top:10px}input[type=text]{flex:1;min-width:0;font:17px system-ui,sans-serif;padding:12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink)}
+ol{padding-left:26px}li{margin:0 0 4px}li button{all:unset;cursor:pointer;padding:6px 0;display:block}
+progress{width:100%;accent-color:var(--acc)}[hidden]{display:none!important}
+</style></head><body>
+<main>
+<section id="setup" hidden><h1>Голосовой ассистент</h1><p>Спрашиваете вслух, он находит ответ в вашей базе и рассказывает. После настройки интернет не нужен.</p>
+<div class="step"><p id="sMsg">Распознавание речи, 45 МБ. Скачивается один раз.</p><progress id="bar" hidden></progress><button id="bModel">Скачать распознавание</button></div>
+<div class="step"><p id="bMsg">База билетов: файл baza-biletov.json. Она хранится только на этом телефоне.</p><button id="bBase">Выбрать файл базы</button><input id="file" type="file" hidden></div></section>
+<section id="home" hidden><h1>О чём рассказать?</h1><p class="dim">Например: «расскажи о миграции в постсоветской России», «билет пять», «что такое демографическая нагрузка».</p><ol id="list"></ol><p><button id="reset">Заменить базу</button></p></section>
+<section id="ans" hidden><p class="q" id="heard"></p><h2 id="title"></h2><div id="text"></div></section>
+</main>
+<footer id="foot" hidden><p id="status" class="dim" role="status" hidden></p><button id="ask" class="main">Спросить</button>
+<div class="row"><button id="stop" disabled>Стоп</button><button id="next" disabled>Дальше</button><button id="homeB">Билеты</button></div>
+<form id="f"><input id="typed" type="text" placeholder="или напишите вопрос" aria-label="Вопрос текстом" enterkeyhint="search"><button>Найти</button></form></footer>
+<script src="search.js"></script><script src="vosk.js"></script><script src="app.js"></script></body></html>
